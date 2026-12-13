@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `jcodemodel` is a fork of `com.sun.codemodel` 2.7-SNAPSHOT, repackaged under `com.helger.jcodemodel` to avoid classpath conflicts. It is a Java library for programmatically generating Java source code (classes, methods, expressions, statements, annotations, etc.). Java 17 is required since v4.0.0.
 
+The library version is available at runtime via `com.helger.jcodemodel.CJCodeModelVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via ph-commons `BuildVersionInfo` (12.9.2+) from `jcodemodel/src/main/resources/jcodemodel-version.properties`, which Maven fills with `${project.version}` and `${maven.build.timestamp}`; `jcodemodel/pom.xml` filters `*.properties` resources only - do not add other `.properties` files there containing `${...}` that must stay literal.
+
 ## Repository layout (Maven multi-module)
 
 The root `pom.xml` declares four modules:

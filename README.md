@@ -37,6 +37,7 @@ Add the following to your pom.xml to use this artifact (where `x.y.z` denotes th
 # News and noteworthy
 
 v4.5.0 - work in progress
+* Requires at least ph-commons 12.9.2
 * Fixed the missing semicolon in arrow `case` blocks of `JSwitchExpression` with a single assignment statement, which produced invalid code.
   See [#201](https://github.com/phax/jcodemodel/issues/201) and [#202](https://github.com/phax/jcodemodel/pull/202) - thx @glelouet
 * Added the new formatter settings `wrap.switchExpression.labels` and `wrap.switchExpression.singleLine` (class `SwitchExpression`) to control the wrapping of switch labels and single statement cases
@@ -45,6 +46,7 @@ v4.5.0 - work in progress
   Generated code may differ from previous versions
 * `JBlock` now enables braces and indentation for statements inserted at an index greater than 0; `JLambdaBlock` starts without braces and indentation
 * Removed the unimplemented, protected `JSwitchExpression.generatePre25 ()`
+* Added the new class `CJCodeModelVersion` in `jcodemodel` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `jcodemodel-version.properties`
 
 v4.4.1 - 2026-09-25
 * `JOp.EPrecedence` derives the binding strength from the declaration order (`ordinal ()`) again, instead of from an explicitly assigned level.
