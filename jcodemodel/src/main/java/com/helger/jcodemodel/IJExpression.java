@@ -772,15 +772,27 @@ public interface IJExpression extends IVariableInitializer
   }
 
   /// @return `this::sMethod`
-  default JLambdaMethodRef methodRef (String sMethod)
+  default JLambdaMethodRef methodRef (@NonNull final String sMethod)
   {
     return new JLambdaMethodRef (this, sMethod);
   }
 
   /// @return `this::aMethod`
-  default JLambdaMethodRef methodRef (JMethod aMethod)
+  default JLambdaMethodRef methodRef (@NonNull final JMethod aMethod)
   {
     return new JLambdaMethodRef (this, aMethod);
+  }
+
+  /// @return `this.sName`
+  default JFieldRef fieldRef (@NonNull final String sName)
+  {
+    return new JFieldRef (this, sName);
+  }
+
+  /// @return `this.aVar`
+  default JFieldRef fieldRef (@NonNull final JVar aVar)
+  {
+    return new JFieldRef (this, aVar);
   }
 
   /**
