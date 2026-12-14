@@ -364,6 +364,12 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
     return JExpr._new (this);
   }
 
+  /// @return `this::sMethod`
+  public JLambdaMethodRef methodRef (@NonNull final String sMethod)
+  {
+    return new JLambdaMethodRef (this, sMethod);
+  }
+
   @Override
   public String toString ()
   {

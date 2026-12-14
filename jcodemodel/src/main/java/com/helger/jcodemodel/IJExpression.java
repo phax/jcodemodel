@@ -771,6 +771,18 @@ public interface IJExpression extends IVariableInitializer
     return JExpr.ref (this, sField);
   }
 
+  /// @return `this::sMethod`
+  default JLambdaMethodRef methodRef (@NonNull final String sMethod)
+  {
+    return new JLambdaMethodRef (this, sMethod);
+  }
+
+  /// @return `this::aMethod`
+  default JLambdaMethodRef methodRef (@NonNull final JMethod aMethod)
+  {
+    return new JLambdaMethodRef (this, aMethod);
+  }
+
   /**
    * @param aIndex
    *        array index
