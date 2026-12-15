@@ -40,6 +40,8 @@
  */
 package com.helger.jcodemodel.patterns;
 
+import java.util.EnumSet;
+
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -109,9 +111,13 @@ public class JLazy implements IJDeclaration, IJOwned
     return sMethodName;
   }
 
+  private static final EnumSet <EClassType> ALLOWED_CLASS_TYPES = EnumSet.of (EClassType.CLASS, EClassType.ENUM);
+
   public JLazy (final JDefinedClass clazz, final AbstractJClass expressionType, final String methodName)
   {
     ValueEnforcer.isTrue (JJavaName.isJavaIdentifier (methodName), () -> "Illegal variable name '" + methodName + "'");
+    ValueEnforcer.isTrue (ALLOWED_CLASS_TYPES.contains (clazz.getClassType ()),
+                          () -> "Can only apply lazy pattern to class type " + ALLOWED_CLASS_TYPES);
     m_aClazz = clazz;
     m_aExpressionType = expressionType;
     m_sMethodName = methodName;
