@@ -47,6 +47,7 @@ v4.5.0 - work in progress
 * `JBlock` now enables braces and indentation for statements inserted at an index greater than 0; `JLambdaBlock` starts without braces and indentation
 * Removed the unimplemented, protected `JSwitchExpression.generatePre25 ()`
 * Added the new class `CJCodeModelVersion` in `jcodemodel` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `jcodemodel-version.properties`
+* Downgraded the Eclipse dependencies `org.eclipse.jdt.core` to 3.47.0 and `org.eclipse.core.resources` to 3.24.100, because newer versions require Java 25
 
 v4.4.1 - 2026-09-25
 * `JOp.EPrecedence` derives the binding strength from the declaration order (`ordinal ()`) again, instead of from an explicitly assigned level.
