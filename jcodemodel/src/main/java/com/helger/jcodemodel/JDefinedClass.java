@@ -52,6 +52,7 @@ import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.constructors.JConstructor;
 import com.helger.jcodemodel.modifiers.EMod;
+import com.helger.jcodemodel.patterns.JLazy;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.writer.JFormatter;
 
@@ -667,6 +668,20 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
                                           sNewName +
                                           "'");
     m_aFields.put (sNewName, aField);
+  }
+
+  /// @return a new lazy-initiliazed value.
+  /// This will fail for non- [EClassType.CLASS] class.
+  public JLazy lazy (final AbstractJClass expressionType, final String methodName)
+  {
+    return new JLazy (this, expressionType, methodName);
+  }
+
+  /// @return a new lazy-initiliazed value.
+  /// This will fail for non- [EClassType.CLASS] class.
+  public JLazy lazy (final Class <?> expressionType, final String methodName)
+  {
+    return new JLazy (this, expressionType, methodName);
   }
 
   /**

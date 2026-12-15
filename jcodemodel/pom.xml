@@ -77,7 +77,7 @@
       <dependency>
         <groupId>org.eclipse.platform</groupId>
         <artifactId>org.eclipse.core.resources</artifactId>
-        <version>3.25.0</version>
+        <version>3.24.100</version>
       </dependency>
       <dependency>
         <groupId>org.eclipse.platform</groupId>
@@ -92,7 +92,7 @@
       <dependency>
         <groupId>org.eclipse.jdt</groupId>
         <artifactId>org.eclipse.jdt.core</artifactId>
-        <version>3.48.0</version>
+        <version>3.47.0</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
