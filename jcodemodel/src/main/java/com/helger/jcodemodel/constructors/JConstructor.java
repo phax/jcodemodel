@@ -117,6 +117,7 @@ public class JConstructor extends JMethod
   @Override
   protected void declareInstructions (@NonNull IJFormatter f)
   {
+    JBlock cpBlock = new JBlock ();
     if (!prologue.isEmpty ())
     {
       if (f.getJavaFeature () < 25)
@@ -127,14 +128,15 @@ public class JConstructor extends JMethod
       }
       else
       {
-        f.statement (prologue);
+        cpBlock.contentsMutable ().addAll (prologue.getContents ());
       }
     }
     if (explicitCall != null)
     {
-      f.statement (explicitCall);
+      cpBlock.add (explicitCall);
     }
-    super.declareInstructions (f);
+    cpBlock.contentsMutable ().addAll (body ().getContents ());
+    f.statement (cpBlock);
   }
 
 }

@@ -722,7 +722,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return Newly created {@link JMethod}
    */
   @NonNull
-  public JMethod constructor (final int nMods)
+  public JConstructor constructor (final int nMods)
   {
     final JConstructor c = new JConstructor (nMods, this);
     m_aConstructors.add (c);
