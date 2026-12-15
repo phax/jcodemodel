@@ -112,6 +112,8 @@ public class JLazy implements IJDeclaration, IJOwned
   public JLazy (final JDefinedClass clazz, final AbstractJClass expressionType, final String methodName)
   {
     ValueEnforcer.isTrue (JJavaName.isJavaIdentifier (methodName), () -> "Illegal variable name '" + methodName + "'");
+    ValueEnforcer.isTrue (clazz.getClassType () == EClassType.CLASS,
+                          () -> "Can only apply lazy pattern to CLASS class");
     m_aClazz = clazz;
     m_aExpressionType = expressionType;
     m_sMethodName = methodName;
