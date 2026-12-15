@@ -27,7 +27,7 @@ What this script does  :
 
 #### Eclipse
 
-For eclipse, a formatter xml and a cleanup xml are present in the meta/formatter/eclipse/ directory. You can load them from the "project properties > java code style" settings. Check "Enable project specific settings", then load them.
+For eclipse, a formatter xml and a cleanup xml are present in the [meta](../meta/formatter/eclipse/) directory. You can load them from the "project properties > java code style" settings. Check "Enable project specific settings", then load them.
 
 NOTE : you also need to change the save actions to make them meet the clean up actions. Save actions are done even when they are not present in the clean up.
 
