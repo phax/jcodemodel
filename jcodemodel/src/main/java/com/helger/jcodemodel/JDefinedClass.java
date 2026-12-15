@@ -41,16 +41,7 @@
 package com.helger.jcodemodel;
 
 import java.lang.annotation.Annotation;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 import java.util.stream.Stream;
 
 import org.jspecify.annotations.NonNull;
@@ -59,6 +50,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.style.ReturnsImmutableObject;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.jcodemodel.constructors.JConstructor;
 import com.helger.jcodemodel.modifiers.EMod;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.writer.JFormatter;
@@ -126,7 +118,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
   /**
    * Set of constructors for this class, if any
    */
-  private final List <JMethod> m_aConstructors = new ArrayList <> ();
+  private final List <JConstructor> m_aConstructors = new ArrayList <> ();
 
   /**
    * Set of methods that are members of this class
@@ -717,7 +709,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
   @NonNull
   public JMethod constructor (final int nMods)
   {
-    final JMethod c = new JMethod (nMods, this);
+    final JConstructor c = new JConstructor (nMods, this);
     m_aConstructors.add (c);
     return c;
   }
@@ -726,7 +718,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return an iterator that walks the constructors defined in this class.
    */
   @NonNull
-  public Iterator <JMethod> constructors ()
+  public Iterator <JConstructor> constructors ()
   {
     return m_aConstructors.iterator ();
   }
@@ -734,7 +726,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
   /**
    * @return a stream of the declared constructors
    */
-  public Stream <JMethod> constructorsStream ()
+  public Stream <JConstructor> constructorsStream ()
   {
     return m_aConstructors.stream ();
   }

@@ -622,7 +622,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
       f.print ("default ");
       f.generable (m_aDefaultValue);
     }
-    if (m_aBody != null)
+    if (hasInstructions ())
     {
       if (!f.settings ().wrap.disabled)
       {
@@ -640,7 +640,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
            .outdent (f.settings ().wrap.method.bracket.indent);
         }
       }
-      f.statement (m_aBody);
+      declareInstructions (f);
     }
     else
     {
@@ -675,6 +675,18 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
         f.statement (new JBlock ());
       }
     }
+  }
+
+  /// this method is present to be overriden in Constructors, which have more than the main body
+  protected boolean hasInstructions ()
+  {
+    return m_aBody != null;
+  }
+
+  /// this method is present to be overriden in Constructors, which have more than the main body
+  protected void declareInstructions (@NonNull final IJFormatter f)
+  {
+    f.statement (m_aBody);
   }
 
   /// legacy params printing.
