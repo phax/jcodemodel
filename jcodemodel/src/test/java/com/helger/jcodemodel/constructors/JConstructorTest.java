@@ -21,7 +21,7 @@ public class JConstructorTest
   private static Function <NonBlockingStringWriter, JFormatter> CREATOR_J25 = CodeModelTestsHelper.creator (25);
 
   @Test
-  public void testExplicitThisBody () throws JCodeModelException
+  public void testExplicitThis () throws JCodeModelException
   {
     JCodeModel jcm = new JCodeModel ();
     JDefinedClass jcl = jcm._class ("Test");
@@ -42,10 +42,21 @@ public class JConstructorTest
         """, CodeModelTestsHelper.toString (cs, CREATOR_J25));
     Assert.assertThrows (IllegalStateException.class, () -> cs.callThis ());
     Assert.assertThrows (IllegalStateException.class, () -> cs.callSuper ());
+
+    // this time with a prologue assignment
+    cs.prologue ().assign (JExpr.ref ("pro"), JExpr.lit ("logue"));
+    Assert.assertThrows (IllegalStateException.class, () -> CodeModelTestsHelper.toString (cs, CREATOR_J17));
+    Assert.assertEquals ("""
+        public Test() {
+            pro = "logue";
+            this("abc");
+            a = 0;
+        }
+        """, CodeModelTestsHelper.toString (cs, CREATOR_J25));
   }
 
   @Test
-  public void testExplicitSuperBody () throws JCodeModelException
+  public void testExplicitSuper () throws JCodeModelException
   {
     JCodeModel jcm = new JCodeModel ();
     JDefinedClass jcl = jcm._class ("Test");
@@ -66,6 +77,17 @@ public class JConstructorTest
         """, CodeModelTestsHelper.toString (cs, CREATOR_J25));
     Assert.assertThrows (IllegalStateException.class, () -> cs.callThis ());
     Assert.assertThrows (IllegalStateException.class, () -> cs.callSuper ());
+
+    // this time with a prologue assignment
+    cs.prologue ().assign (JExpr.ref ("pro"), JExpr.lit ("tozoaire"));
+    Assert.assertThrows (IllegalStateException.class, () -> CodeModelTestsHelper.toString (cs, CREATOR_J17));
+    Assert.assertEquals ("""
+        public Test() {
+            pro = "tozoaire";
+            super('v');
+            b = 'b';
+        }
+        """, CodeModelTestsHelper.toString (cs, CREATOR_J25));
   }
 
 

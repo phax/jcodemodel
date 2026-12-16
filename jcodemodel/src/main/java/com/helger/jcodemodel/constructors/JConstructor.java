@@ -128,14 +128,14 @@ public class JConstructor extends JMethod
       }
       else
       {
-        cpBlock.contentsMutable ().addAll (prologue.getContents ());
+        cpBlock.addAll (prologue.getContents ());
       }
     }
     if (explicitCall != null)
     {
       cpBlock.add (explicitCall);
     }
-    cpBlock.contentsMutable ().addAll (body ().getContents ());
+    cpBlock.addAll (body ().getContents ());
     f.statement (cpBlock);
   }
 
