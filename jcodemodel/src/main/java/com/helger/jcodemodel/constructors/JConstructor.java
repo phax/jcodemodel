@@ -33,6 +33,17 @@ public class JConstructor extends JMethod
   ///
   /// The prologue is a JBlock, but must be empty when java VERSION<25
   ///
+  /// the statements it contains are executed while `this` is being constructed, therefore they
+  /// should
+  /// **never** contain
+  /// - `this` reference
+  /// - instance field access for reading
+  /// - instance methods calls or reference
+  /// - super field or method access or reference.
+  /// - nested class creation
+  /// - explicit constructor call (`this(…)` or `super(…)`) as those should only be in the explicit
+  /// call part.
+  ///
 
   @NonNull
   private JBlock prologue = new JBlock ();
@@ -53,6 +64,12 @@ public class JConstructor extends JMethod
   ///
 
   private static final Set <String> ALLOWED_EXPLICIT_METHODS = Set.of ("this", "super");
+
+  /// present here to be overriden in sub record
+  protected Set <String> allowedExplicitMethods ()
+  {
+    return ALLOWED_EXPLICIT_METHODS;
+  }
 
   /// the explicit call, when specified
   @Nullable
@@ -79,25 +96,29 @@ public class JConstructor extends JMethod
                                        this.explicitCall +
                                        " ; reset it to null before setting it again");
     }
-    if (explicitCall._methodName () == null || !ALLOWED_EXPLICIT_METHODS.contains (explicitCall._methodName ()))
+    if (explicitCall._methodName () == null || !allowedExplicitMethods ().contains (explicitCall._methodName ()))
     {
       throw new IllegalArgumentException ("can't add a constructor's explicit call to " +
                                           explicitCall._methodName () +
                                           " : only allowed are " +
-                                          ALLOWED_EXPLICIT_METHODS);
+                                          allowedExplicitMethods ());
     }
     this.explicitCall = explicitCall;
     return this.explicitCall;
   }
 
-  /// set the explicit call to `this(…)` and return it. Fails if the explicit call is already set.
+  /// set the explicit call to `this(…)` and return it. Fails if the explicit call is already set,
+  /// even to a `this`.
+  /// @return the new used `this()` call, for chaining (eg adding arguments)
   @NonNull
   public JInvocation callThis ()
   {
     return explicitCall (JExpr.invoke ("this"));
   }
 
-  /// set the explicit call to `super(…)` and return it. Fails if the explicit call is already set.
+  /// set the explicit call to `super(…)` and return it. Fails if the explicit call is already set,
+  /// even to a `super`.
+  /// @return the new used `super()` call, for chaining (eg adding arguments)
   @NonNull
   public JInvocation callSuper ()
   {

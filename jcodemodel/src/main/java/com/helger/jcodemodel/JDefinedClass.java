@@ -51,6 +51,7 @@ import com.helger.annotation.style.ReturnsImmutableObject;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.constructors.JConstructor;
+import com.helger.jcodemodel.constructors.JRecordConstructor;
 import com.helger.jcodemodel.modifiers.EMod;
 import com.helger.jcodemodel.patterns.JLazy;
 import com.helger.jcodemodel.util.ClassNameComparator;
@@ -714,6 +715,10 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
     return m_aInstanceInit;
   }
 
+  private static final EnumSet <EClassType> CONSTRUCTOR_ALLOWED_TYPES = EnumSet.of (EClassType.CLASS,
+                                                                                    EClassType.ENUM,
+                                                                                    EClassType.RECORD);
+
   /**
    * Adds a constructor to this class.
    *
@@ -724,7 +729,20 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
   @NonNull
   public JConstructor constructor (final int nMods)
   {
-    final JConstructor c = new JConstructor (nMods, this);
+    if (!CONSTRUCTOR_ALLOWED_TYPES.contains (getClassType ()))
+    {
+      throw new IllegalStateException ("cant create a constructor for class " +
+                                       fullName () +
+                                       " type " +
+                                       getClassType () +
+                                       ", allowed types : " +
+                                       CONSTRUCTOR_ALLOWED_TYPES);
+    }
+    final JConstructor c = switch (getClassType ())
+    {
+      case RECORD -> new JRecordConstructor (nMods, this);
+      default -> new JConstructor (nMods, this);
+    };
     m_aConstructors.add (c);
     return c;
   }
