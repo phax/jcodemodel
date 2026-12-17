@@ -51,6 +51,7 @@ import com.helger.annotation.style.ReturnsImmutableObject;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.constructors.JConstructor;
+import com.helger.jcodemodel.constructors.JEnumConstructor;
 import com.helger.jcodemodel.constructors.JRecordConstructor;
 import com.helger.jcodemodel.modifiers.EMod;
 import com.helger.jcodemodel.patterns.JLazy;
@@ -741,6 +742,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
     final JConstructor c = switch (getClassType ())
     {
       case RECORD -> new JRecordConstructor (nMods, this);
+      case ENUM -> new JEnumConstructor (nMods, this);
       default -> new JConstructor (nMods, this);
     };
     m_aConstructors.add (c);
