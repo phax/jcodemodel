@@ -678,6 +678,8 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
   }
 
   /// this method is present to be overriden in Constructors, which have more than the main body
+  ///
+  /// @return true if there is at least one statement to be processed when declaring the body
   protected boolean hasInstructions ()
   {
     return m_aBody != null;

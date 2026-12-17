@@ -14,10 +14,10 @@ import com.helger.jcodemodel.JMethod;
 
 /// general constructor class, representing a constructor method in a [JDEfinedClass]
 /// 
-/// A constructor has, in addition to the body of a method, a prologue that is itself a list of statements.
-/// It also has an explicit call which is the sole source of this/super call 
+/// A constructor has, in addition to the same body a method has, a prologue that is itself a list of statements.
+/// It also has an explicit call which is the sole source of this/super call.
 /// 
-/// constructor = (prologue) (explicitcall) (epilogue)
+/// constructor = (prologue) (explicitcall) (epilogue) ; (all 3 optional)
 /// 
 /// Note that in java VERSION<25 the prologue MUST be empty. Generating a source for VERSION<25 with non-empty prologue will fail at generation time.
 public class JConstructor extends JMethod
@@ -34,15 +34,13 @@ public class JConstructor extends JMethod
   /// The prologue is a JBlock, but must be empty when java VERSION<25
   ///
   /// the statements it contains are executed while `this` is being constructed, therefore they
-  /// should
-  /// **never** contain
+  /// should **never** contain
   /// - `this` reference
-  /// - instance field access for reading
-  /// - instance methods calls or reference
+  /// - instance field read access
+  /// - instance methods call or reference
   /// - super field or method access or reference.
-  /// - nested class creation
-  /// - explicit constructor call (`this(…)` or `super(…)`) as those should only be in the explicit
-  /// call part.
+  /// - nested instance class creation
+  /// - `this(…)` or `super(…)` constructor call as those should only be in the dedicated field.
   ///
 
   @NonNull
@@ -63,9 +61,10 @@ public class JConstructor extends JMethod
   /// against bugs.
   ///
 
+  ///
   private static final Set <String> ALLOWED_EXPLICIT_METHODS = Set.of ("this", "super");
 
-  /// present here to be overriden in sub record
+  /// present here to be overriden in sub classes
   protected Set <String> allowedExplicitMethods ()
   {
     return ALLOWED_EXPLICIT_METHODS;
@@ -81,8 +80,9 @@ public class JConstructor extends JMethod
     return explicitCall;
   }
 
-  /// will throw an exception if the explicit call is already set
+  /// will throw an exception if the explicit call is already set (non null)
   /// @return the explicitCall, for chaining.
+  @Nullable
   public JInvocation explicitCall (@Nullable JInvocation explicitCall)
   {
     if (explicitCall == null)
@@ -107,7 +107,7 @@ public class JConstructor extends JMethod
     return this.explicitCall;
   }
 
-  /// set the explicit call to `this(…)` and return it. Fails if the explicit call is already set,
+  /// set the explicit call to `this()` and return it. Fails if the explicit call is already set,
   /// even to a `this`.
   /// @return the new used `this()` call, for chaining (eg adding arguments)
   @NonNull
@@ -116,7 +116,7 @@ public class JConstructor extends JMethod
     return explicitCall (JExpr.invoke ("this"));
   }
 
-  /// set the explicit call to `super(…)` and return it. Fails if the explicit call is already set,
+  /// set the explicit call to `super()` and return it. Fails if the explicit call is already set,
   /// even to a `super`.
   /// @return the new used `super()` call, for chaining (eg adding arguments)
   @NonNull
@@ -135,6 +135,8 @@ public class JConstructor extends JMethod
     return super.hasInstructions () || explicitCall != null || !prologue.isEmpty ();
   }
 
+  /// instead of declaring the body, we create a new block that contains all the statement present,
+  /// and declare it.
   @Override
   protected void declareInstructions (@NonNull IJFormatter f)
   {
