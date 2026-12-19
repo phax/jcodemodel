@@ -50,6 +50,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Function;
 
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.jdt.core.compiler.IProblem;
@@ -71,7 +72,6 @@ import com.helger.base.string.StringReplace;
 import com.helger.collection.iterator.IteratorHelper;
 import com.helger.jcodemodel.IJDeclaration;
 import com.helger.jcodemodel.IJExpression;
-import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.IJGenerable;
 import com.helger.jcodemodel.IJStatement;
 import com.helger.jcodemodel.JCodeModel;
@@ -97,9 +97,14 @@ public final class CodeModelTestsHelper
   private static final Logger LOGGER = LoggerFactory.getLogger (CodeModelTestsHelper.class);
 
   @NonNull
-  private static IJFormatter _createFormatter (@NonNull final NonBlockingStringWriter aWriter)
+  private static JFormatter _createFormatter (@NonNull final NonBlockingStringWriter aWriter)
   {
     return new JFormatter (new SourcePrintWriter (aWriter, JCMWriter.DEFAULT_NEW_LINE), new FormatterSettings ());
+  }
+
+  public static Function <NonBlockingStringWriter, JFormatter> creator (int javaFeature)
+  {
+    return nbsw -> _createFormatter (nbsw).setJavaFeature (javaFeature);
   }
 
   /** Hidden constructor. */
@@ -119,14 +124,24 @@ public final class CodeModelTestsHelper
     ValueEnforcer.notNull (aGenerable, "Generable");
 
     try (final NonBlockingStringWriter aSW = new NonBlockingStringWriter ();
-         final IJFormatter aFormatter = _createFormatter (aSW))
+         final JFormatter aFormatter = _createFormatter (aSW))
     {
       aGenerable.generate (aFormatter);
       return aSW.getAsString ();
     }
-    catch (final IOException ex)
+  }
+
+  @NonNull
+  public static String toString (@NonNull final IJDeclaration aDeclaration,
+                                 Function <NonBlockingStringWriter, JFormatter> creator)
+  {
+    ValueEnforcer.notNull (aDeclaration, "Declaration");
+
+    try (final NonBlockingStringWriter aSW = new NonBlockingStringWriter ();
+         final JFormatter aFormatter = creator.apply (aSW))
     {
-      throw new UncheckedIOException (ex);
+      aDeclaration.declare (aFormatter);
+      return aSW.getAsString ();
     }
   }
 
@@ -140,18 +155,7 @@ public final class CodeModelTestsHelper
   @NonNull
   public static String toString (@NonNull final IJDeclaration aDeclaration)
   {
-    ValueEnforcer.notNull (aDeclaration, "Declaration");
-
-    try (final NonBlockingStringWriter aSW = new NonBlockingStringWriter ();
-         final IJFormatter aFormatter = _createFormatter (aSW))
-    {
-      aDeclaration.declare (aFormatter);
-      return aSW.getAsString ();
-    }
-    catch (final IOException ex)
-    {
-      throw new UncheckedIOException (ex);
-    }
+    return toString (aDeclaration, CodeModelTestsHelper::_createFormatter);
   }
 
   /**
@@ -167,14 +171,10 @@ public final class CodeModelTestsHelper
     ValueEnforcer.notNull (aStatement, "Statement");
 
     try (final NonBlockingStringWriter aSW = new NonBlockingStringWriter ();
-         final IJFormatter aFormatter = _createFormatter (aSW))
+         final JFormatter aFormatter = _createFormatter (aSW))
     {
       aStatement.state (aFormatter);
       return aSW.getAsString ();
-    }
-    catch (final IOException ex)
-    {
-      throw new UncheckedIOException (ex);
     }
   }
 
@@ -184,14 +184,10 @@ public final class CodeModelTestsHelper
     ValueEnforcer.notNull (aDeclaration, "Declaration");
 
     try (final NonBlockingStringWriter aSW = new NonBlockingStringWriter ();
-         final IJFormatter aFormatter = _createFormatter (aSW))
+         final JFormatter aFormatter = _createFormatter (aSW))
     {
       aDeclaration.declare (aFormatter);
       return aSW.getAsString ();
-    }
-    catch (final IOException ex)
-    {
-      throw new UncheckedIOException (ex);
     }
   }
 
@@ -201,14 +197,10 @@ public final class CodeModelTestsHelper
     ValueEnforcer.notNull (aGenerable, "Generable");
 
     try (final NonBlockingStringWriter aSW = new NonBlockingStringWriter ();
-         final IJFormatter aFormatter = _createFormatter (aSW))
+         final JFormatter aFormatter = _createFormatter (aSW))
     {
       aGenerable.generate (aFormatter);
       return aSW.getAsString ();
-    }
-    catch (final IOException ex)
-    {
-      throw new UncheckedIOException (ex);
     }
   }
 

@@ -159,6 +159,19 @@ public class JBlock implements IJGenerable, IJStatement
     return internalInsertAt (m_nPos, aStatementOrDeclaration);
   }
 
+  public void add (IJObject ijo)
+  {
+    internalInsert (ijo);
+  }
+
+  public void addAll (Iterable <? extends IJObject> ijos)
+  {
+    for (IJObject ijo : ijos)
+    {
+      add (ijo);
+    }
+  }
+
   @NonNull
   protected final <T extends IJObject> T internalInsertAt (final int nIndex, @NonNull final T aStatementOrDeclaration)
   {

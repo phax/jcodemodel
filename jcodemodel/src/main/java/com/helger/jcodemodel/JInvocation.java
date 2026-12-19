@@ -375,7 +375,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
   }
 
   @Nullable
-  private String _methodName ()
+  public String _methodName ()
   {
     return m_aMethod != null ? m_aMethod.name () : m_sMethodName;
   }

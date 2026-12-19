@@ -258,6 +258,8 @@ public interface IJFormatter extends Closeable
   @NonNull
   IJFormatter declaration (@NonNull IJDeclaration aObj);
 
+  public int getJavaFeature ();
+
   FormatterSettings settings ();
 
   public interface IContextCloser extends AutoCloseable
