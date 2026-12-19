@@ -359,4 +359,16 @@ public class JVar implements IJAssignmentTarget, IJDeclaration, IJAnnotatable, I
   {
     return ";";
   }
+
+  /// @return `this::sMethod`
+  public JLambdaMethodRef methodRef (@NonNull final String sMethod)
+  {
+    return new JLambdaMethodRef (this, sMethod);
+  }
+
+  /// @return `this::aMethod`
+  public JLambdaMethodRef methodRef (@NonNull final JMethod aMethod)
+  {
+    return new JLambdaMethodRef (this, aMethod);
+  }
 }

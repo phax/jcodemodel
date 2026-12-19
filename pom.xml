@@ -20,7 +20,7 @@
   <parent>
     <groupId>com.helger</groupId>
     <artifactId>parent-pom</artifactId>
-    <version>3.1.0</version>
+    <version>3.2.0</version>
   </parent>
 
   <groupId>com.helger.jcodemodel</groupId>
@@ -123,10 +123,17 @@
       <!-- parent modules-->
       <dependency>
         <groupId>com.helger.commons</groupId>
-        <artifactId>ph-commons-parent-pom</artifactId>
-        <version>12.5.0</version>
+        <artifactId>ph-commons-bom</artifactId>
+        <version>12.9.3</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>${junit4.version}</version>
+        <scope>test</scope>
       </dependency>
 
       <!-- sub modules-->

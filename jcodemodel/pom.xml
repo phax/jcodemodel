@@ -67,12 +67,12 @@
       <dependency>
         <groupId>org.eclipse.platform</groupId>
         <artifactId>org.eclipse.equinox.common</artifactId>
-        <version>3.21.0</version>
+        <version>3.21.100</version>
       </dependency>
       <dependency>
         <groupId>org.eclipse.platform</groupId>
         <artifactId>org.eclipse.core.runtime</artifactId>
-        <version>3.35.0</version>
+        <version>3.35.100</version>
       </dependency>
       <dependency>
         <groupId>org.eclipse.platform</groupId>
@@ -87,7 +87,7 @@
       <dependency>
         <groupId>org.eclipse.platform</groupId>
         <artifactId>org.eclipse.core.contenttype</artifactId>
-        <version>3.9.900</version>
+        <version>3.9.1000</version>
       </dependency>
       <dependency>
         <groupId>org.eclipse.jdt</groupId>
@@ -120,7 +120,7 @@
     <dependency>
       <groupId>com.github.javaparser</groupId>
       <artifactId>javaparser-core</artifactId>
-      <version>3.28.2</version>
+      <version>3.29.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -131,6 +131,24 @@
   </dependencies>
   
   <build>
+    <resources>
+      <!-- Don't specify the targetPath because this leads to a broken JAR file 
+        in combination with the bundle plugin (absolute file paths in ZIP file) -->
+      <resource>
+        <directory>${basedir}/src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>**/*.properties</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>${basedir}/src/main/resources</directory>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>**/*.properties</exclude>
+        </excludes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>de.thetaphi</groupId>
@@ -140,7 +158,7 @@
             <signaturesArtifact>
               <groupId>com.helger</groupId>
               <artifactId>ph-forbidden-apis</artifactId>
-              <version>1.1.1</version>
+              <version>1.1.2</version>
               <type>jar</type>
               <path>forbidden-apis-java9.txt</path>
             </signaturesArtifact>

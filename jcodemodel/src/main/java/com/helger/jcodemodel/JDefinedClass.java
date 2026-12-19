@@ -41,16 +41,7 @@
 package com.helger.jcodemodel;
 
 import java.lang.annotation.Annotation;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 import java.util.stream.Stream;
 
 import org.jspecify.annotations.NonNull;
@@ -60,6 +51,7 @@ import com.helger.annotation.style.ReturnsImmutableObject;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.modifiers.EMod;
+import com.helger.jcodemodel.patterns.JLazy;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.vars.JFieldVar;
 import com.helger.jcodemodel.writer.JFormatter;
@@ -676,6 +668,20 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
                                           sNewName +
                                           "'");
     m_aFields.put (sNewName, aField);
+  }
+
+  /// @return a new lazy-initiliazed value.
+  /// This will fail for non- [EClassType.CLASS] class.
+  public JLazy lazy (final AbstractJClass expressionType, final String methodName)
+  {
+    return new JLazy (this, expressionType, methodName);
+  }
+
+  /// @return a new lazy-initiliazed value.
+  /// This will fail for non- [EClassType.CLASS] class.
+  public JLazy lazy (final Class <?> expressionType, final String methodName)
+  {
+    return new JLazy (this, expressionType, methodName);
   }
 
   /**

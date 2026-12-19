@@ -768,4 +768,10 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
   {
     return mods ().isEMod (emods);
   }
+
+  /// @return `ThisClass::this`
+  public JLambdaMethodRef ref ()
+  {
+    return new JLambdaMethodRef (this);
+  }
 }
