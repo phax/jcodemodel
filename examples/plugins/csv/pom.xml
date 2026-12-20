@@ -133,7 +133,7 @@ limitations under the License.
                 ABC,c,char
                 Redirected,,,private,redirect
                 Redirected,abc,ABC,set
-                Redirected,jCatchBlock,com.helger.jcodemodel.JCatchBlock,set
+                Redirected,jCatchBlock,com.helger.jcodemodel.components.JCatchBlock,set
                 
                 ClassRedirect,e,java.lang.ArrayIndexOutOfBoundsException,set,redirect
               </data>
