@@ -54,6 +54,11 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.expressions.JArrayInit;
 import com.helger.jcodemodel.components.expressions.JInstanceOfVar;
+import com.helger.jcodemodel.components.literals.JAtomDouble;
+import com.helger.jcodemodel.components.literals.JAtomFloat;
+import com.helger.jcodemodel.components.literals.JAtomInt;
+import com.helger.jcodemodel.components.literals.JAtomLong;
+import com.helger.jcodemodel.components.literals.JStringLiteral;
 
 /**
  * Factory methods that generate various {@link IJExpression}s.

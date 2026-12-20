@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.literals;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
@@ -46,6 +46,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.JOp.EPrecedence;
 
 /**
@@ -60,7 +61,7 @@ public class JAtomFloat implements IJExpression
 
   private final float m_fWhat;
 
-  protected JAtomFloat (final float fWhat)
+  public JAtomFloat (final float fWhat)
   {
     m_fWhat = fWhat;
   }

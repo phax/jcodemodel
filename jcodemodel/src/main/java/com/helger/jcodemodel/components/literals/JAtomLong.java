@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.literals;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
@@ -46,9 +46,8 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.JOp.EPrecedence;
-import com.helger.jcodemodel.components.literals.AIntegerRepresented;
-import com.helger.jcodemodel.components.literals.IntegerRepresentation;
 
 /**
  * A special atom for long values
@@ -58,7 +57,7 @@ public class JAtomLong extends AIntegerRepresented <JAtomLong> implements IJExpr
 
   private final long m_nValue;
 
-  protected JAtomLong (final long nWhat)
+  public JAtomLong (final long nWhat)
   {
     m_nValue = nWhat;
   }

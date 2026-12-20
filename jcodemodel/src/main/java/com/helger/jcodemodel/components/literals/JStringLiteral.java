@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.literals;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
@@ -47,6 +47,8 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.JExpr;
 
 /**
  * String literal.
@@ -57,7 +59,7 @@ public class JStringLiteral implements IJExpression
 {
   private String m_sWhat;
 
-  protected JStringLiteral (@NonNull final String sWhat)
+  public JStringLiteral (@NonNull final String sWhat)
   {
     what (sWhat);
   }

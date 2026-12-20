@@ -163,23 +163,25 @@ public enum EIntegerBase
   private static final char SEP_CHAR = '_';
   private static final String SEP_STRING = String.valueOf (SEP_CHAR);
 
-  /// Append a source with inserted separators into a stringbuilder.
+  /// Append a source with inserted separators into a [StringBuilder].
   ///
+  /// The separator format is applied when non null ; otherwise, the sepEvery and sepSize are used,
+  /// if both >0.
   ///
   /// ## Separator format
   ///
-  /// The separator format is applied when non null ; otherwise, the sepEvery and sepSize are used.
-  ///
-  /// Each '_' in it specifies before which char (from the end) and in which quantity to insert
-  /// separator ( '_' ) ; other chars mean to copy from source. Last char is always assumed to be
-  /// non-separator, as terminating sep is not allowed in the body.
+  /// Each '_' (underscore) in the format specifies before which char (from the end) and in which
+  /// quantity to insert separator ( '_' ) ; any other character means to copy from source. Last
+  /// char is always assumed to be non-separator, as a terminating sep is not allowed in the body.
   ///
   /// For example, a format "c__l" means to insert 2 underscore before the last char, denoted with
   /// 'l'. In that example, the 'c' character is useless so this is functionally the same as "__l",
-  /// or "cc__a".
+  /// or "cccc__l". Note the characters have no other meaning than this explanation.
   ///
-  /// The format "__" means to insert a single sep before the last char. This is because the last
-  /// format char is always assumed to be non-sep ; so this is functionally the same as "_X"
+  /// Another example could be "987_654_321" to add a separator before each triplet of digit.
+  ///
+  /// Since the last format char is always considered a non-sep, the format "__" means to insert a
+  /// single sep before the last char. So this format is functionally the same as "_X"
   ///
   /// ## Separate every, size
   ///

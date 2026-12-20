@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.literals;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
@@ -46,48 +46,55 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.JOp.EPrecedence;
-import com.helger.jcodemodel.components.literals.AIntegerRepresented;
-import com.helger.jcodemodel.components.literals.IntegerRepresentation;
 
 /**
- * A special atom for int values
+ * A special atom for double values
  */
-public class JAtomInt extends AIntegerRepresented <JAtomInt> implements IJExpression
+public class JAtomDouble implements IJExpression
 {
+  public static final String JAVA_LANG_DOUBLE_NEGATIVE_INFINITY = "java.lang.Double.NEGATIVE_INFINITY";
+  public static final String JAVA_LANG_DOUBLE_POSITIVE_INFINITY = "java.lang.Double.POSITIVE_INFINITY";
+  public static final String JAVA_LANG_DOUBLE_NAN = "java.lang.Double.NaN";
 
-  private final int m_nValue;
+  private final double m_dWhat;
 
-  public JAtomInt (final int nWhat)
+  public JAtomDouble (final double dWhat)
   {
-    m_nValue = nWhat;
+    m_dWhat = dWhat;
   }
 
-  public JAtomInt (final int nWhat, IntegerRepresentation representation)
+  public double what ()
   {
-    m_nValue = nWhat;
-    representation (representation);
+    return m_dWhat;
   }
 
-  public int what ()
+  @NonNull
+  private String _getAsString ()
   {
-    return m_nValue;
+    if (m_dWhat == Double.NEGATIVE_INFINITY)
+      return JAVA_LANG_DOUBLE_NEGATIVE_INFINITY;
+    if (m_dWhat == Double.POSITIVE_INFINITY)
+      return JAVA_LANG_DOUBLE_POSITIVE_INFINITY;
+    if (Double.isNaN (m_dWhat))
+      return JAVA_LANG_DOUBLE_NAN;
+    return Double.toString (m_dWhat);
   }
 
   public void generate (@NonNull final IJFormatter f)
   {
-    f.print (representation ().base ().format (m_nValue, new StringBuilder (), representation ()).toString ());
+    f.print (_getAsString ());
   }
 
   @Override
   @NonNull
   public EPrecedence operatorPrecedence ()
   {
-    // A negative value is printed with a leading "-" and an explicit positive sign with a leading
-    // "+", so the literal is textually a unary expression and not a plain token. JLS 15.16 forbids
-    // such an operand for a cast to a reference type - "(Integer) -1" would be parsed as a
-    // subtraction - and "-1.toString ()" is not a valid dereference either
-    return m_nValue < 0 || representation ().positiveSign () ? EPrecedence.UNARY : EPrecedence.TOKEN;
+    // A negative value is printed with a leading "-", so the literal is textually a unary
+    // expression and not a plain token. JLS 15.16 forbids such an operand for a cast to a
+    // reference type - "(Double) -1.0" would be parsed as a subtraction
+    return _getAsString ().charAt (0) == '-' ? EPrecedence.UNARY : EPrecedence.TOKEN;
   }
 
   @Override
@@ -97,13 +104,13 @@ public class JAtomInt extends AIntegerRepresented <JAtomInt> implements IJExpres
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JAtomInt rhs = (JAtomInt) o;
-    return EqualsHelper.equals (m_nValue, rhs.m_nValue);
+    final JAtomDouble rhs = (JAtomDouble) o;
+    return EqualsHelper.equals (m_dWhat, rhs.m_dWhat);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, Integer.valueOf (m_nValue));
+    return getHashCode (this, Double.valueOf (m_dWhat));
   }
 }
