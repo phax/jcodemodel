@@ -48,6 +48,14 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JBlock;
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JExpr;
+import com.helger.jcodemodel.components.JInvocation;
+import com.helger.jcodemodel.components.JLambdaMethodRef;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JMod;
+import com.helger.jcodemodel.components.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 

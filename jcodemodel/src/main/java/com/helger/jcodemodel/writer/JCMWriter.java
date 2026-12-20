@@ -55,12 +55,12 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonempty;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.JAnnotationUse;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JDocComment;
-import com.helger.jcodemodel.JPackage;
-import com.helger.jcodemodel.JResourceDir;
+import com.helger.jcodemodel.components.JAnnotationUse;
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JDocComment;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.JResourceDir;
 import com.helger.jcodemodel.fmt.AbstractJResourceFile;
 import com.helger.jcodemodel.writer.ProgressCodeWriter.IProgressTracker;
 

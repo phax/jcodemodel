@@ -51,14 +51,14 @@ import org.jspecify.annotations.NonNull;
 import org.junit.Test;
 
 import com.helger.base.io.nonblocking.NonBlockingStringWriter;
-import com.helger.jcodemodel.IJAssignmentTarget;
-import com.helger.jcodemodel.IJExpression;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JLambda;
-import com.helger.jcodemodel.JOp;
-import com.helger.jcodemodel.JOp.EPrecedence;
+import com.helger.jcodemodel.components.IJAssignmentTarget;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.JExpr;
+import com.helger.jcodemodel.components.JLambda;
+import com.helger.jcodemodel.components.JOp;
+import com.helger.jcodemodel.components.JOp.EPrecedence;
 import com.helger.jcodemodel.writer.settings.Parentheses.EParenthesesStrategy;
 
 /**

@@ -14,20 +14,10 @@
  */
 package com.helger.jcodemodel.tests.format.parentheses;
 
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JDoLoop;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JForLoop;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JOp;
-import com.helger.jcodemodel.JPackage;
-import com.helger.jcodemodel.JSwitch;
-import com.helger.jcodemodel.JVar;
-import com.helger.jcodemodel.JWhileLoop;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.variables.JBlockVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
-import com.helger.jcodemodel.vars.JBlockVar;
 import com.helger.jcodemodel.writer.FormatterSettings;
 import com.helger.jcodemodel.writer.settings.Parentheses.EParenthesesStrategy;
 

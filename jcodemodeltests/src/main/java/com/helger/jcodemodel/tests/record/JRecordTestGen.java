@@ -20,14 +20,14 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JRecordComponent;
-import com.helger.jcodemodel.JTypeVar;
-import com.helger.jcodemodel.JVar;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JExpr;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JMod;
+import com.helger.jcodemodel.components.JRecordComponent;
+import com.helger.jcodemodel.components.JTypeVar;
+import com.helger.jcodemodel.components.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM

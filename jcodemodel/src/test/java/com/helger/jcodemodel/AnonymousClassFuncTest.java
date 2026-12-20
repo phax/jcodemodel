@@ -46,6 +46,11 @@ import java.util.Iterator;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JAnonymousClass;
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JExpr;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JMod;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

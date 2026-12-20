@@ -19,7 +19,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.JMod;
+import com.helger.jcodemodel.components.JMod;
 
 /**
  * visibility to set when constructing a field

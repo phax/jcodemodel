@@ -44,6 +44,9 @@ import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JAtomDouble;
+import com.helger.jcodemodel.components.JAtomFloat;
+import com.helger.jcodemodel.components.JExpr;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

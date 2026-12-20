@@ -46,12 +46,12 @@ import java.util.Map;
 import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JEnumConstant;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JSwitch;
-import com.helger.jcodemodel.JVar;
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JEnumConstant;
+import com.helger.jcodemodel.components.JExpr;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JSwitch;
+import com.helger.jcodemodel.components.JVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

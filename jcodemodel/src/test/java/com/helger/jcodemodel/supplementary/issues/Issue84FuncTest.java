@@ -45,10 +45,10 @@ import java.util.List;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.JAnonymousClass;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
+import com.helger.jcodemodel.components.JAnonymousClass;
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JExpr;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

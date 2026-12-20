@@ -61,9 +61,9 @@ import com.helger.annotation.WillNotClose;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
 import com.helger.base.io.nonblocking.NonBlockingBufferedWriter;
-import com.helger.jcodemodel.AbstractJClass;
-import com.helger.jcodemodel.JPackage;
-import com.helger.jcodemodel.JTypeVar;
+import com.helger.jcodemodel.components.AbstractJClass;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.JTypeVar;
 import com.helger.jcodemodel.util.JCSecureLoader;
 
 /**

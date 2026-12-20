@@ -56,11 +56,11 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.jcodemodel.AbstractJClass;
-import com.helger.jcodemodel.AbstractJType;
-import com.helger.jcodemodel.IJAnnotatable;
-import com.helger.jcodemodel.JAnnotationArrayMember;
-import com.helger.jcodemodel.JAnnotationUse;
+import com.helger.jcodemodel.components.AbstractJClass;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.IJAnnotatable;
+import com.helger.jcodemodel.components.JAnnotationArrayMember;
+import com.helger.jcodemodel.components.JAnnotationUse;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;

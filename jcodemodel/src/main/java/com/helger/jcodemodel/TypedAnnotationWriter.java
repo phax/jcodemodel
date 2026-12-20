@@ -54,6 +54,10 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.base.reflection.GenericReflection;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.IJAnnotatable;
+import com.helger.jcodemodel.components.JAnnotationArrayMember;
+import com.helger.jcodemodel.components.JAnnotationUse;
 import com.helger.jcodemodel.util.JCSecureLoader;
 
 /**
@@ -309,6 +313,7 @@ public class TypedAnnotationWriter <ANNOTYPE extends Annotation, WRITERTYPE exte
    * Creates a new typed annotation writer.
    */
   @NonNull
+  public
   static <W extends IJAnnotationWriter <? extends Annotation>> W create (@NonNull final Class <W> aWriterType,
                                                                          @NonNull final IJAnnotatable aAnnotatable)
   {

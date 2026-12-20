@@ -49,6 +49,9 @@ import java.nio.charset.StandardCharsets;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JMod;
+import com.helger.jcodemodel.components.JResourceDir;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JResourceAlreadyExistsException;

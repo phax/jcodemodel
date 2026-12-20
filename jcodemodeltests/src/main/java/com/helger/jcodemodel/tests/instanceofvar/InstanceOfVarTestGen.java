@@ -17,10 +17,10 @@ package com.helger.jcodemodel.tests.instanceofvar;
 import java.util.Collection;
 import java.util.Map;
 
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JPackage;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.JExpr;
+import com.helger.jcodemodel.components.JMod;
+import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM

@@ -45,7 +45,7 @@ import java.io.IOException;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.JPackage;
+import com.helger.jcodemodel.components.JPackage;
 
 /**
  * Writes all the source files under the specified file folder and inserts a file prolog comment in

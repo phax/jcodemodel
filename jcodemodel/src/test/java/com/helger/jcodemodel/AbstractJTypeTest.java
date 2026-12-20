@@ -51,6 +51,10 @@ import org.jspecify.annotations.NonNull;
 import org.junit.After;
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.AbstractJClass;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.JNarrowedClass;
+
 /**
  * Test class for class {@link AbstractJType}
  *
