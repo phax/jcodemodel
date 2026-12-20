@@ -38,72 +38,42 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.fmt;
+package com.helger.jcodemodel.components.resources;
 
-import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillNotClose;
-import com.helger.jcodemodel.util.JCSecureLoader;
+import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 
 /**
- * Allows an application to copy a resource file to the output.
+ * Allows the application to use OutputStream to define data that will be stored into a file.
  *
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JStaticFile extends AbstractJResourceFile
+public class JBinaryFile extends AbstractJResourceFile
 {
-  private final ClassLoader m_aClassLoader;
-  private final String m_sResourceName;
-  private final boolean m_bIsResource;
+  private final NonBlockingByteArrayOutputStream m_aBAOS = new NonBlockingByteArrayOutputStream ();
 
-  public JStaticFile (@NonNull final String sResourceName)
+  public JBinaryFile (@NonNull final String sName)
   {
-    this (sResourceName, !sResourceName.endsWith (".java"));
-  }
-
-  public JStaticFile (@NonNull final String sResourceName, final boolean bIsResource)
-  {
-    this (JCSecureLoader.getClassClassLoader (JStaticFile.class), sResourceName, bIsResource);
+    super (sName);
   }
 
   /**
-   * @param aClassLoader
-   *        Class loader to use. May not be <code>null</code>.
-   * @param sResourceName
-   *        Path to use for loading via resource. May not be <code>null</code>.
-   * @param bIsResource
-   *        <code>false</code> if this is a Java source file. <code>true</code> if this is other
-   *        resource files.
+   * @return Data written to the returned output stream will be written to the file.
    */
-  public JStaticFile (@NonNull final ClassLoader aClassLoader,
-                      @NonNull final String sResourceName,
-                      final boolean bIsResource)
+  @NonNull
+  public OutputStream getDataStore ()
   {
-    super (sResourceName.substring (sResourceName.lastIndexOf ('/') + 1));
-    m_aClassLoader = aClassLoader;
-    m_sResourceName = sResourceName;
-    m_bIsResource = bIsResource;
-  }
-
-  @Override
-  public final boolean isResource ()
-  {
-    return m_bIsResource;
+    return m_aBAOS;
   }
 
   @Override
   public void build (@NonNull @WillNotClose final OutputStream aOS) throws IOException
   {
-    try (final DataInputStream dis = new DataInputStream (m_aClassLoader.getResourceAsStream (m_sResourceName)))
-    {
-      final byte [] buf = new byte [256];
-      int sz;
-      while ((sz = dis.read (buf)) > 0)
-        aOS.write (buf, 0, sz);
-    }
+    m_aBAOS.writeTo (aOS);
   }
 }

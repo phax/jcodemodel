@@ -52,10 +52,10 @@ import org.junit.Test;
 import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JMod;
 import com.helger.jcodemodel.components.JResourceDir;
+import com.helger.jcodemodel.components.resources.JTextFile;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JResourceAlreadyExistsException;
-import com.helger.jcodemodel.fmt.JTextFile;
 import com.helger.jcodemodel.util.EFileSystemConvention;
 
 /**

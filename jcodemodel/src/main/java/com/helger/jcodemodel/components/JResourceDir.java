@@ -57,11 +57,11 @@ import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringReplace;
 import com.helger.io.file.FilenameHelper;
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.components.resources.AbstractJResourceFile;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;
 import com.helger.jcodemodel.exceptions.JResourceAlreadyExistsException;
-import com.helger.jcodemodel.fmt.AbstractJResourceFile;
 import com.helger.jcodemodel.util.FSName;
 
 /**

@@ -38,42 +38,59 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.fmt;
+package com.helger.jcodemodel.components.resources;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.Map;
 
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillNotClose;
-import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
+import com.helger.base.rt.NonBlockingProperties;
 
 /**
- * Allows the application to use OutputStream to define data that will be stored into a file.
- *
- * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
+ * A property file.
  */
-public class JBinaryFile extends AbstractJResourceFile
+public class JPropertyFile extends AbstractJResourceFile
 {
-  private final NonBlockingByteArrayOutputStream m_aBAOS = new NonBlockingByteArrayOutputStream ();
+  private final NonBlockingProperties m_aProps = new NonBlockingProperties ();
 
-  public JBinaryFile (@NonNull final String sName)
+  public JPropertyFile (@NonNull final String sName)
   {
     super (sName);
   }
 
   /**
-   * @return Data written to the returned output stream will be written to the file.
+   * Adds key/value pair into the property file. If you call this method twice with the same key,
+   * the old one is overridden by the new one.
+   *
+   * @param sKey
+   *        Properties key
+   * @param sValue
+   *        Properties value
    */
-  @NonNull
-  public OutputStream getDataStore ()
+  public void add (@NonNull final String sKey, @NonNull final String sValue)
   {
-    return m_aBAOS;
+    m_aProps.put (sKey, sValue);
+  }
+
+  /**
+   * Adds 0-n key/value pairs into the property file. If you call this method twice with the same
+   * key, the old one is overridden by the new one.
+   *
+   * @param aValues
+   *        Properties to be added. May not be <code>null</code>.
+   * @since 3.4.0
+   */
+  public void addAll (@NonNull final Map <? extends String, ? extends String> aValues)
+  {
+    m_aProps.putAll (aValues);
   }
 
   @Override
   public void build (@NonNull @WillNotClose final OutputStream aOS) throws IOException
   {
-    m_aBAOS.writeTo (aOS);
+    m_aProps.store (aOS, null);
   }
 }

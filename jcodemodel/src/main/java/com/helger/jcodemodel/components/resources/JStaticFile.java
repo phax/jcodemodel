@@ -38,59 +38,72 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.fmt;
+package com.helger.jcodemodel.components.resources;
 
+import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.Map;
 
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillNotClose;
-import com.helger.base.rt.NonBlockingProperties;
+import com.helger.jcodemodel.util.JCSecureLoader;
 
 /**
- * A property file.
+ * Allows an application to copy a resource file to the output.
+ *
+ * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JPropertyFile extends AbstractJResourceFile
+public class JStaticFile extends AbstractJResourceFile
 {
-  private final NonBlockingProperties m_aProps = new NonBlockingProperties ();
+  private final ClassLoader m_aClassLoader;
+  private final String m_sResourceName;
+  private final boolean m_bIsResource;
 
-  public JPropertyFile (@NonNull final String sName)
+  public JStaticFile (@NonNull final String sResourceName)
   {
-    super (sName);
+    this (sResourceName, !sResourceName.endsWith (".java"));
+  }
+
+  public JStaticFile (@NonNull final String sResourceName, final boolean bIsResource)
+  {
+    this (JCSecureLoader.getClassClassLoader (JStaticFile.class), sResourceName, bIsResource);
   }
 
   /**
-   * Adds key/value pair into the property file. If you call this method twice with the same key,
-   * the old one is overridden by the new one.
-   *
-   * @param sKey
-   *        Properties key
-   * @param sValue
-   *        Properties value
+   * @param aClassLoader
+   *        Class loader to use. May not be <code>null</code>.
+   * @param sResourceName
+   *        Path to use for loading via resource. May not be <code>null</code>.
+   * @param bIsResource
+   *        <code>false</code> if this is a Java source file. <code>true</code> if this is other
+   *        resource files.
    */
-  public void add (@NonNull final String sKey, @NonNull final String sValue)
+  public JStaticFile (@NonNull final ClassLoader aClassLoader,
+                      @NonNull final String sResourceName,
+                      final boolean bIsResource)
   {
-    m_aProps.put (sKey, sValue);
+    super (sResourceName.substring (sResourceName.lastIndexOf ('/') + 1));
+    m_aClassLoader = aClassLoader;
+    m_sResourceName = sResourceName;
+    m_bIsResource = bIsResource;
   }
 
-  /**
-   * Adds 0-n key/value pairs into the property file. If you call this method twice with the same
-   * key, the old one is overridden by the new one.
-   *
-   * @param aValues
-   *        Properties to be added. May not be <code>null</code>.
-   * @since 3.4.0
-   */
-  public void addAll (@NonNull final Map <? extends String, ? extends String> aValues)
+  @Override
+  public final boolean isResource ()
   {
-    m_aProps.putAll (aValues);
+    return m_bIsResource;
   }
 
   @Override
   public void build (@NonNull @WillNotClose final OutputStream aOS) throws IOException
   {
-    m_aProps.store (aOS, null);
+    try (final DataInputStream dis = new DataInputStream (m_aClassLoader.getResourceAsStream (m_sResourceName)))
+    {
+      final byte [] buf = new byte [256];
+      int sz;
+      while ((sz = dis.read (buf)) > 0)
+        aOS.write (buf, 0, sz);
+    }
   }
 }
