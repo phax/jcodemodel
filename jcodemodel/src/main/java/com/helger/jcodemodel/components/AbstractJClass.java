@@ -52,7 +52,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
-import com.helger.jcodemodel.*;
+import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.expressions.JInvocation;

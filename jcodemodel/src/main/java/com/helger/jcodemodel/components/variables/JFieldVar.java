@@ -84,11 +84,7 @@ public class JFieldVar extends JBlockVar implements IJDocCommentable
    *        Name of this variable
    * @param aInit
    *        Value to initialize this variable to
-   * @deprecated use
-   *             {@link com.helger.jcodemodel.components.variables.JFieldVar#JFieldVar(JDefinedClass, JMods, AbstractJType, String, IVariableInitializer)}
-   *             instead
    */
-  @Deprecated (forRemoval = true, since = "4.4.0")
   public JFieldVar (@NonNull final JDefinedClass aOwnerClass,
                     @NonNull final JMods aMods,
                     @NonNull final AbstractJType aType,

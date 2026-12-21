@@ -69,7 +69,7 @@ public class JAssignment implements IJExpressionStatement
    * @param rhs
    *        right
    */
-  protected JAssignment (@NonNull final IJAssignmentTarget lhs, @NonNull final IJExpression rhs)
+  public JAssignment (@NonNull final IJAssignmentTarget lhs, @NonNull final IJExpression rhs)
   {
     this (lhs, rhs, "");
   }
@@ -84,7 +84,7 @@ public class JAssignment implements IJExpressionStatement
    * @param sOperator
    *        additional operator
    */
-  protected JAssignment (@NonNull final IJAssignmentTarget lhs,
+  public JAssignment (@NonNull final IJAssignmentTarget lhs,
                          @NonNull final IJExpression rhs,
                          @NonNull final String sOperator)
   {

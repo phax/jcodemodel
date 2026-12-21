@@ -35,7 +35,14 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.string.StringHelper;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.AbstractJClass;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.JBlock;
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JNarrowedClass;
+import com.helger.jcodemodel.components.JPrimitiveType;
+import com.helger.jcodemodel.components.JReferencedClass;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JInvocation;
 import com.helger.jcodemodel.components.modifiers.JMod;

@@ -49,7 +49,8 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.base.enforce.ValueEnforcer;
-import com.helger.jcodemodel.*;
+import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JInvocation;
 import com.helger.jcodemodel.components.modifiers.JMod;
@@ -752,7 +753,7 @@ public class JBlock implements IJGenerable, IJStatement
    * @since 4.2.0
    */
   @NonNull
-  public JThrow _throw (@NonNull final AbstractJClass aThrowClass, @NonNull final IJExpression @Nullable... aParams)
+  public JThrow _throw (@NonNull final AbstractJClass aThrowClass, @NonNull final IJExpression ... aParams)
   {
     final JInvocation aCtor = JExpr._new (aThrowClass);
     if (aParams != null)
