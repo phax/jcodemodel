@@ -51,7 +51,7 @@ import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IJDeclaration;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.IJStatement;
-import com.helger.jcodemodel.components.JVar;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.writer.FormatterSettings;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;
 import com.helger.jcodemodel.writer.settings.Wrap.WordWrapping.EWordWrapStrategy;

@@ -61,6 +61,7 @@ import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JArgVar;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.components.variables.JVarArgVar;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.writer.settings.Wrap.WordWrapping.EWordWrapStrategy;

@@ -46,7 +46,6 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.JVar;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 

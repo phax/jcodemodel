@@ -38,6 +38,7 @@ import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.*;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.variables.JFieldVar;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.plugin.maven.ICodeModelBuilder;
 import com.helger.jcodemodel.plugin.maven.ISourcedInputStream;

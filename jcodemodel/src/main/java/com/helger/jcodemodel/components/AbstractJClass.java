@@ -53,6 +53,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.*;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * Represents a Java reference type, such as a class, an interface, an enum, an array type, a

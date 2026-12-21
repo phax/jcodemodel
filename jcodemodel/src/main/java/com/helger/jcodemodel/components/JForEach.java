@@ -47,6 +47,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JForEachVar;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * ForEach Statement This will generate the code for statement based on the new j2se 1.5 j.l.s.

@@ -46,6 +46,7 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JBlockVar;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * This class represents a single resources that is used in try-with-resources statement. See

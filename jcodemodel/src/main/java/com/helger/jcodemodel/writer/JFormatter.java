@@ -68,7 +68,7 @@ import com.helger.jcodemodel.components.JAnonymousClass;
 import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JNarrowedClass;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.JVar;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.util.NullWriter;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;

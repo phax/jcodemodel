@@ -51,6 +51,7 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.JOp.EPrecedence;
 import com.helger.jcodemodel.components.JOp.ESide;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * Field Reference

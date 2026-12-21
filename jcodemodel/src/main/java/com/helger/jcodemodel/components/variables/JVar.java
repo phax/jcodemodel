@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.variables;
 
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
@@ -54,10 +54,10 @@ import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JJavaName;
+import com.helger.jcodemodel.components.*;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.modifiers.JMods;
-import com.helger.jcodemodel.components.variables.JFieldVar;
 
 /**
  * Variables and fields.

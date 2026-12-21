@@ -53,6 +53,7 @@ import com.helger.jcodemodel.components.*;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JFieldVar;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /// Create an expression initialized at most once from another expression.
 ///

@@ -23,9 +23,9 @@ import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.JOp;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.JSwitchExpression;
-import com.helger.jcodemodel.components.JVar;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.switchexpression.JCaseStatic;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM

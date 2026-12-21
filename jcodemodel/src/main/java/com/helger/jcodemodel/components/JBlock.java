@@ -53,6 +53,7 @@ import com.helger.jcodemodel.*;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JBlockVar;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * A block of Java code, which may contain statements and local declarations.

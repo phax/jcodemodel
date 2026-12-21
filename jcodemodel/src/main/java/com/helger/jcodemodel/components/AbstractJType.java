@@ -46,6 +46,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.*;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * A representation of a type in codeModel. A type is always either primitive (

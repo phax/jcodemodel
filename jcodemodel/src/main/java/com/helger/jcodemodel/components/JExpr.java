@@ -59,6 +59,7 @@ import com.helger.jcodemodel.components.literals.JAtomFloat;
 import com.helger.jcodemodel.components.literals.JAtomInt;
 import com.helger.jcodemodel.components.literals.JAtomLong;
 import com.helger.jcodemodel.components.literals.JStringLiteral;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * Factory methods that generate various {@link IJExpression}s.

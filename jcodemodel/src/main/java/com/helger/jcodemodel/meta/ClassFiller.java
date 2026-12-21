@@ -59,7 +59,7 @@ import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.JTypeVar;
-import com.helger.jcodemodel.components.JVar;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;

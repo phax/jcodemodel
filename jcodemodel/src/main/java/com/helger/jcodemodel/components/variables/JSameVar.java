@@ -46,7 +46,6 @@ import com.helger.annotation.Nonnegative;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IVariableInitializer;
-import com.helger.jcodemodel.components.JVar;
 
 /// vars that are the same as another one.
 ///
