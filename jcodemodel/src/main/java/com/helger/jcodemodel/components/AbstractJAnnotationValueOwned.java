@@ -42,9 +42,7 @@ package com.helger.jcodemodel.components;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.base.enforce.ValueEnforcer;
-import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.util.JCNameUtilities;
+import com.helger.jcodemodel.components.expressions.AnnotationValueFullClass;
 
 /**
  * Things that can be values of an annotation element and have an owning code model (see
@@ -54,52 +52,15 @@ import com.helger.jcodemodel.util.JCNameUtilities;
  */
 public abstract class AbstractJAnnotationValueOwned extends AbstractJAnnotationValue implements IJOwned
 {
-  protected final class JEnumConstantExpr implements IJExpression
-  {
-    private final Enum <?> m_aEnumConstant;
-
-    protected JEnumConstantExpr (@NonNull final Enum <?> aEnumConstant)
-    {
-      m_aEnumConstant = ValueEnforcer.notNull (aEnumConstant, "EnumConstant");
-    }
-
-    @Override
-    public void generate (@NonNull final IJFormatter f)
-    {
-      f.type (owner ().ref (m_aEnumConstant.getDeclaringClass ())).print ('.').print (m_aEnumConstant.name ());
-    }
-
-    public Enum <?> getEnumConstant ()
-    {
-      return m_aEnumConstant;
-    }
-  }
-
-  protected static final class FullClassNameExpr implements IJExpression
-  {
-    private final Class <?> m_aClass;
-
-    protected FullClassNameExpr (@NonNull final Class <?> aClass)
-    {
-      m_aClass = ValueEnforcer.notNull (aClass, "Class");
-    }
-
-    @Override
-    public void generate (@NonNull final IJFormatter f)
-    {
-      f.print (JCNameUtilities.getFullName (m_aClass)).print (".class");
-    }
-  }
-
   @NonNull
   public AbstractJAnnotationValue wrap (@NonNull final Enum <?> aEnumConstant)
   {
-    return new JAnnotationStringValue (new JEnumConstantExpr (aEnumConstant), aEnumConstant);
+    return new JAnnotationStringValue (new JEnumConstantExpr (this, aEnumConstant), aEnumConstant);
   }
 
   @NonNull
   public AbstractJAnnotationValue wrap (@NonNull final Class <?> aClass)
   {
-    return new JAnnotationStringValue (new FullClassNameExpr (aClass), aClass);
+    return new JAnnotationStringValue (new AnnotationValueFullClass (aClass), aClass);
   }
 }
