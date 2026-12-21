@@ -44,6 +44,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLConnection;
 import java.net.URLStreamHandler;
@@ -164,11 +166,11 @@ public class DynamicClassLoader extends ClassLoader
     if (aBAOS != null)
       try
       {
-        return new URL ("memory", null, 0, sName, m_aURLStreamHandler);
+        return URL.of (new URI ("memory:" + sName), m_aURLStreamHandler);
       }
-      catch (final MalformedURLException e)
+      catch (final MalformedURLException | URISyntaxException e)
       {
-        throw new UnsupportedOperationException (e);
+        throw new IllegalStateException (e);
       }
 
     return super.findResource (sName);
