@@ -38,13 +38,16 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

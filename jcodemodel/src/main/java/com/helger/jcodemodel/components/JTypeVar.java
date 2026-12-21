@@ -64,7 +64,7 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
   private final String m_sName;
   private final List <AbstractJClass> m_aBounds = new ArrayList <> ();
 
-  protected JTypeVar (@NonNull final JCodeModel aOwner, @NonNull final String sName)
+  public JTypeVar (@NonNull final JCodeModel aOwner, @NonNull final String sName)
   {
     super (aOwner);
     m_sName = ValueEnforcer.notEmpty (sName, "Name");

@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
@@ -49,8 +49,13 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
-import com.helger.jcodemodel.components.JOp.ESide;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.IJAssignmentTarget;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.IJGenerable;
+import com.helger.jcodemodel.components.IJOwnedMaybe;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JOp.ESide;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**
@@ -90,12 +95,12 @@ public class JFieldRef implements IJAssignmentTarget, IJOwnedMaybe
    * @param sName
    *        Name of field to access. May not be <code>null</code>.
    */
-  protected JFieldRef (@Nullable final IJExpression aObject, @NonNull final String sName)
+  public JFieldRef (@Nullable final IJExpression aObject, @NonNull final String sName)
   {
     this (null, aObject, sName, (JVar) null, false);
   }
 
-  protected JFieldRef (@Nullable final IJExpression aObject, @NonNull final JVar aVar)
+  public JFieldRef (@Nullable final IJExpression aObject, @NonNull final JVar aVar)
   {
     this (null, aObject, (String) null, aVar, false);
   }

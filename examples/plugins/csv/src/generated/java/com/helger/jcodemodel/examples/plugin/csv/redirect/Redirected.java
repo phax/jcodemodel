@@ -17,7 +17,7 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.AbstractJClass;
 import com.helger.jcodemodel.components.JBlock;
 import com.helger.jcodemodel.components.JCatchBlock;
-import com.helger.jcodemodel.components.JOp;
+import com.helger.jcodemodel.components.expressions.JOp;
 import com.helger.jcodemodel.components.variables.JCatchFormalParameter;
 
 public class Redirected {

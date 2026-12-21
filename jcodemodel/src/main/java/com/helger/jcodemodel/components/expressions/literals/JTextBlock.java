@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions.literals;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -54,6 +54,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringReplace;
 import com.helger.cache.regex.RegExHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.IJExpression;
 
 /**
  * Represents a text block declaration, one line at a time.
@@ -81,7 +82,7 @@ import com.helger.jcodemodel.IJFormatter;
  * <ul>
  * <li>when false(default), the content of the <b>file</b> will be the one added. Adding
  * <code> a </code> will result in the textblock containing it, thus the resulting line will be
- * <code>a</code> because of whitespaces strupping in textblocks</li>
+ * <code>a</code> because of whitespaces stripping in textblocks</li>
  * <li>when true, the content of the <b>parsed string</b> will be the one added. Adding
  * <code>  a  </code> will result in the textblock containing instead <code>\040 a \040</code> to
  * ensure the parsed string will be <code>  a  </code>.</li>

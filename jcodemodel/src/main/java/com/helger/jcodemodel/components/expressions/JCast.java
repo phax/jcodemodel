@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.literals;
+package com.helger.jcodemodel.components.expressions;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
@@ -46,47 +46,68 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JOp.ESide;
 
 /**
- * A special atom for long values
+ * A cast operation.
  */
-public class JAtomLong extends AIntegerRepresented <JAtomLong> implements IJExpression
+public class JCast implements IJExpression
 {
+  /**
+   * JType to which the expression is to be cast.
+   */
+  private final AbstractJType m_aType;
 
-  private final long m_nValue;
+  /**
+   * JExpression to be cast.
+   */
+  private final IJExpression m_aObject;
 
-  public JAtomLong (final long nWhat)
+  /**
+   * JCast constructor
+   *
+   * @param aType
+   *        JType to which the expression is cast
+   * @param aObject
+   *        JExpression for the object upon which the cast is applied
+   */
+  protected JCast (@NonNull final AbstractJType aType, @NonNull final IJExpression aObject)
   {
-    m_nValue = nWhat;
+    m_aType = aType;
+    m_aObject = aObject;
   }
 
-  public JAtomLong (final long nWhat, IntegerRepresentation representation)
+  @NonNull
+  public AbstractJType type ()
   {
-    m_nValue = nWhat;
-    representation (representation);
+    return m_aType;
   }
 
-  public long what ()
+  @NonNull
+  public IJExpression object ()
   {
-    return m_nValue;
+    return m_aObject;
   }
 
   public void generate (@NonNull final IJFormatter f)
   {
-    f.print (representation ().base ().format (m_nValue, new StringBuilder (), representation ()).toString ());
-  }
+    // JLS 15.16: the operand of a cast to a reference type must be a unary expression that does
+    // not start with "+" or "-", so everything binding looser than a postfix expression must be
+    // grouped - "(T) -a" would otherwise be parsed as a subtraction
+    final boolean bParentheses = JOp.needsParentheses (f.settings ().parentheses.global,
+                                                       EPrecedence.POSTFIX,
+                                                       m_aObject.operatorPrecedence (),
+                                                       ESide.RIGHT);
 
-  @Override
-  @NonNull
-  public EPrecedence operatorPrecedence ()
-  {
-    // A negative value is printed with a leading "-" and an explicit positive sign with a leading
-    // "+", so the literal is textually a unary expression and not a plain token. JLS 15.16 forbids
-    // such an operand for a cast to a reference type - "(Long) -1L" would be parsed as a
-    // subtraction - and "-1L.toString ()" is not a valid dereference either
-    return m_nValue < 0 || representation ().positiveSign () ? EPrecedence.UNARY : EPrecedence.TOKEN;
+    f.print ('(').generable (m_aType).print (')');
+    if (bParentheses)
+      f.print ('(');
+    f.generable (m_aObject);
+    if (bParentheses)
+      f.print (')');
   }
 
   @Override
@@ -96,13 +117,21 @@ public class JAtomLong extends AIntegerRepresented <JAtomLong> implements IJExpr
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JAtomLong rhs = (JAtomLong) o;
-    return EqualsHelper.equals (m_nValue, rhs.m_nValue);
+    final JCast rhs = (JCast) o;
+    return EqualsHelper.equals (m_aType.fullName (), rhs.m_aType.fullName ()) &&
+           EqualsHelper.equals (m_aObject, rhs.m_aObject);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, Long.valueOf (m_nValue));
+    return getHashCode (this, m_aType.fullName (), m_aObject);
+  }
+
+  @Override
+  @NonNull
+  public EPrecedence operatorPrecedence ()
+  {
+    return EPrecedence.CAST;
   }
 }

@@ -38,108 +38,77 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
-import com.helger.jcodemodel.components.JOp.ESide;
+import com.helger.jcodemodel.components.IJAssignmentTarget;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JOp.ESide;
 
 /**
- * Assignment statements, which are also expressions.
+ * array component reference.
  */
-public class JAssignment implements IJExpressionStatement
+public class JArrayCompRef implements IJAssignmentTarget
 {
-  private final IJAssignmentTarget m_aLhs;
-  private final String m_sOperator;
-  private final IJExpression m_aRhs;
+  /**
+   * JArray expression upon which this component will be accessed.
+   */
+  private final IJExpression m_aArray;
 
   /**
-   * Constructor for "=" operator
+   * Integer expression representing index of the component
+   */
+  private final IJExpression m_aIndex;
+
+  /**
+   * JArray component reference constructor given an array expression and index.
    *
-   * @param lhs
-   *        left
-   * @param rhs
-   *        right
+   * @param aArray
+   *        JExpression for the array upon which the component will be accessed,
+   * @param aIndex
+   *        JExpression for index of component to access
    */
-  protected JAssignment (@NonNull final IJAssignmentTarget lhs, @NonNull final IJExpression rhs)
+  protected JArrayCompRef (@NonNull final IJExpression aArray, @NonNull final IJExpression aIndex)
   {
-    this (lhs, rhs, "");
-  }
-
-  /**
-   * Constructor for <code>op + "="</code> operator
-   *
-   * @param lhs
-   *        left
-   * @param rhs
-   *        right
-   * @param sOperator
-   *        additional operator
-   */
-  protected JAssignment (@NonNull final IJAssignmentTarget lhs,
-                         @NonNull final IJExpression rhs,
-                         @NonNull final String sOperator)
-  {
-    m_aLhs = lhs;
-    m_aRhs = rhs;
-    m_sOperator = sOperator;
+    ValueEnforcer.notNull (aArray, "Array");
+    ValueEnforcer.notNull (aIndex, "Index");
+    m_aArray = aArray;
+    m_aIndex = aIndex;
   }
 
   @NonNull
-  public IJAssignmentTarget lhs ()
+  public IJExpression array ()
   {
-    return m_aLhs;
+    return m_aArray;
   }
 
   @NonNull
-  public IJExpression rhs ()
+  public IJExpression index ()
   {
-    return m_aRhs;
-  }
-
-  /**
-   * @return The additional operator (without the "=")
-   */
-  @NonNull
-  public String op ()
-  {
-    return m_sOperator;
-  }
-
-  /**
-   * @return The additional operator (with the "=")
-   */
-  @NonNull
-  public String opFull ()
-  {
-    return m_sOperator + '=';
+    return m_aIndex;
   }
 
   public void generate (@NonNull final IJFormatter f)
   {
-    // The left hand side is an assignment target, so only the right hand side can ever need
-    // parentheses
+    // The index is enclosed by "[" and "]" and can therefore never become ambiguous
     final boolean bParentheses = JOp.needsParentheses (f.settings ().parentheses.global,
-                                                       EPrecedence.ASSIGNMENT,
-                                                       m_aRhs.operatorPrecedence (),
-                                                       ESide.RIGHT);
+                                                       EPrecedence.DEREF,
+                                                       m_aArray.operatorPrecedence (),
+                                                       ESide.LEFT);
 
-    f.generable (m_aLhs).print (opFull ());
     if (bParentheses)
       f.print ('(');
-    f.generable (m_aRhs);
+    f.generable (m_aArray);
     if (bParentheses)
       f.print (')');
-  }
-
-  public void state (@NonNull final IJFormatter f)
-  {
-    f.generable (this).print (';').newline ();
+    f.print ('[').generable (m_aIndex).print (']');
   }
 
   @Override
@@ -149,22 +118,20 @@ public class JAssignment implements IJExpressionStatement
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JAssignment rhs = (JAssignment) o;
-    return EqualsHelper.equals (m_aLhs, rhs.m_aLhs) &&
-           EqualsHelper.equals (m_aRhs, rhs.m_aRhs) &&
-           EqualsHelper.equals (m_sOperator, rhs.m_sOperator);
+    final JArrayCompRef rhs = (JArrayCompRef) o;
+    return EqualsHelper.equals (m_aArray, rhs.m_aArray) && EqualsHelper.equals (m_aIndex, rhs.m_aIndex);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, m_aLhs, m_aRhs, m_sOperator);
+    return getHashCode (this, m_aArray, m_aIndex);
   }
 
   @Override
   @NonNull
   public EPrecedence operatorPrecedence ()
   {
-    return EPrecedence.ASSIGNMENT;
+    return EPrecedence.DEREF;
   }
 }

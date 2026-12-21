@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
@@ -47,6 +47,8 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.AbstractJClass;
+import com.helger.jcodemodel.components.IJExpression;
 
 /**
  * Enum Constant reference. When used as an {@link IJExpression}, this object represents a reference

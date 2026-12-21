@@ -47,6 +47,9 @@ import java.util.function.Supplier;
 import org.junit.Test;
 
 import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JLambda;
+import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JVar;

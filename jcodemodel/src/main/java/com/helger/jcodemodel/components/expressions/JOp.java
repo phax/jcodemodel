@@ -38,14 +38,16 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
-import com.helger.jcodemodel.components.JOpBinary.EBinaryOp;
-import com.helger.jcodemodel.components.JOpTernary.ETernaryOp;
-import com.helger.jcodemodel.components.JOpUnary.EUnaryOp;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.expressions.JOpBinary.EBinaryOp;
+import com.helger.jcodemodel.components.expressions.JOpTernary.ETernaryOp;
+import com.helger.jcodemodel.components.expressions.JOpUnary.EUnaryOp;
 import com.helger.jcodemodel.writer.settings.Parentheses.EParenthesesStrategy;
 
 /**

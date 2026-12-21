@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.literals;
+package com.helger.jcodemodel.components.expressions.literals;
 
 import java.util.Locale;
 import java.util.function.IntFunction;

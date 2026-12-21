@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.literals;
+package com.helger.jcodemodel.components.expressions.literals;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
@@ -47,29 +47,28 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.JOp;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 
 /**
- * A special atom for int values
+ * A special atom for long values
  */
-public class JAtomInt extends AIntegerRepresented <JAtomInt> implements IJExpression
+public class JAtomLong extends AIntegerRepresented <JAtomLong> implements IJExpression
 {
 
-  private final int m_nValue;
+  private final long m_nValue;
 
-  public JAtomInt (final int nWhat)
+  public JAtomLong (final long nWhat)
   {
     m_nValue = nWhat;
   }
 
-  public JAtomInt (final int nWhat, IntegerRepresentation representation)
+  public JAtomLong (final long nWhat, IntegerRepresentation representation)
   {
     m_nValue = nWhat;
     representation (representation);
   }
 
-  public int what ()
+  public long what ()
   {
     return m_nValue;
   }
@@ -85,8 +84,8 @@ public class JAtomInt extends AIntegerRepresented <JAtomInt> implements IJExpres
   {
     // A negative value is printed with a leading "-" and an explicit positive sign with a leading
     // "+", so the literal is textually a unary expression and not a plain token. JLS 15.16 forbids
-    // such an operand for a cast to a reference type - "(Integer) -1" would be parsed as a
-    // subtraction - and "-1.toString ()" is not a valid dereference either
+    // such an operand for a cast to a reference type - "(Long) -1L" would be parsed as a
+    // subtraction - and "-1L.toString ()" is not a valid dereference either
     return m_nValue < 0 || representation ().positiveSign () ? EPrecedence.UNARY : EPrecedence.TOKEN;
   }
 
@@ -97,13 +96,13 @@ public class JAtomInt extends AIntegerRepresented <JAtomInt> implements IJExpres
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JAtomInt rhs = (JAtomInt) o;
+    final JAtomLong rhs = (JAtomLong) o;
     return EqualsHelper.equals (m_nValue, rhs.m_nValue);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, Integer.valueOf (m_nValue));
+    return getHashCode (this, Long.valueOf (m_nValue));
   }
 }

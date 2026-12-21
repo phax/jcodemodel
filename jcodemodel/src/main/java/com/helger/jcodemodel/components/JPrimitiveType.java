@@ -45,6 +45,7 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.components.expressions.JExpr;
 
 /**
  * Java built-in primitive types. Instances of this class can be obtained as constants of

@@ -48,7 +48,6 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IVariableInitializer;
-import com.helger.jcodemodel.components.JExpr;
 
 /// Represents the initialization of an array variable.
 /// 

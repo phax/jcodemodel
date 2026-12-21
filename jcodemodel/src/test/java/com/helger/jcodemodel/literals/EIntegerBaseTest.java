@@ -43,7 +43,7 @@ package com.helger.jcodemodel.literals;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.literals.EIntegerBase;
+import com.helger.jcodemodel.components.expressions.literals.EIntegerBase;
 
 public class EIntegerBaseTest
 {

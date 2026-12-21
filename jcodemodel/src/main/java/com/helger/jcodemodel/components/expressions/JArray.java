@@ -38,75 +38,126 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
-import org.jspecify.annotations.NonNull;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-import com.helger.base.enforce.ValueEnforcer;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
-import com.helger.jcodemodel.components.JOp.ESide;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.IJExpression;
 
 /**
- * array component reference.
+ * array creation and initialization.
  */
-public class JArrayCompRef implements IJAssignmentTarget
+public class JArray implements IJExpression
 {
-  /**
-   * JArray expression upon which this component will be accessed.
-   */
-  private final IJExpression m_aArray;
+  private final AbstractJType m_aType;
+  private final IJExpression m_aSize;
+  private List <IJExpression> m_aExprs;
+
+  protected JArray (@NonNull final AbstractJType aType, @Nullable final IJExpression aSize)
+  {
+    m_aType = aType;
+    m_aSize = aSize;
+  }
+
+  @NonNull
+  public AbstractJType type ()
+  {
+    return m_aType;
+  }
+
+  @Nullable
+  public IJExpression size ()
+  {
+    return m_aSize;
+  }
 
   /**
-   * Integer expression representing index of the component
-   */
-  private final IJExpression m_aIndex;
-
-  /**
-   * JArray component reference constructor given an array expression and index.
+   * Add an element to the array initializer
    *
-   * @param aArray
-   *        JExpression for the array upon which the component will be accessed,
-   * @param aIndex
-   *        JExpression for index of component to access
+   * @param aExpr
+   *        Expression to be added to the array
+   * @return this
    */
-  protected JArrayCompRef (@NonNull final IJExpression aArray, @NonNull final IJExpression aIndex)
+  @NonNull
+  public JArray add (@NonNull final IJExpression aExpr)
   {
-    ValueEnforcer.notNull (aArray, "Array");
-    ValueEnforcer.notNull (aIndex, "Index");
-    m_aArray = aArray;
-    m_aIndex = aIndex;
+    if (m_aExprs == null)
+      m_aExprs = new ArrayList <> ();
+    m_aExprs.add (aExpr);
+    return this;
+  }
+
+  /**
+   * Remove all elements from the array initializer
+   *
+   * @return this
+   */
+  @NonNull
+  public JArray removeAll ()
+  {
+    m_aExprs = null;
+    return this;
   }
 
   @NonNull
-  public IJExpression array ()
+  public List <IJExpression> exprsMutable ()
   {
-    return m_aArray;
+    if (m_aExprs == null)
+      m_aExprs = new ArrayList <> ();
+    return m_aExprs;
   }
 
   @NonNull
-  public IJExpression index ()
+  public List <IJExpression> exprs ()
   {
-    return m_aIndex;
+    return Collections.unmodifiableList (exprsMutable ());
+  }
+
+  public boolean hasExprs ()
+  {
+    return m_aExprs != null && !m_aExprs.isEmpty ();
   }
 
   public void generate (@NonNull final IJFormatter f)
   {
-    // The index is enclosed by "[" and "]" and can therefore never become ambiguous
-    final boolean bParentheses = JOp.needsParentheses (f.settings ().parentheses.global,
-                                                       EPrecedence.DEREF,
-                                                       m_aArray.operatorPrecedence (),
-                                                       ESide.LEFT);
+    // generally we produce new T[x], but when T is an array type (T=T'[])
+    // then new T'[][x] is wrong. It has to be new T'[x][].
+    int arrayCount = 0;
+    AbstractJType t = m_aType;
+    final boolean hasExprs = hasExprs ();
 
-    if (bParentheses)
-      f.print ('(');
-    f.generable (m_aArray);
-    if (bParentheses)
-      f.print (')');
-    f.print ('[').generable (m_aIndex).print (']');
+    while (t.isArray ())
+    {
+      t = t.elementType ();
+      arrayCount++;
+    }
+
+    f.print ("new").generable (t).print ('[');
+    if (m_aSize != null)
+      f.generable (m_aSize);
+    f.print (']');
+
+    for (int i = 0; i < arrayCount; i++)
+      f.print ("[]");
+
+    if (m_aSize == null || hasExprs)
+      f.print ('{');
+    if (hasExprs)
+      f.generable (m_aExprs);
+    else
+      f.print (' ');
+    if (m_aSize == null || hasExprs)
+      f.print ('}');
   }
 
   @Override
@@ -116,20 +167,15 @@ public class JArrayCompRef implements IJAssignmentTarget
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JArrayCompRef rhs = (JArrayCompRef) o;
-    return EqualsHelper.equals (m_aArray, rhs.m_aArray) && EqualsHelper.equals (m_aIndex, rhs.m_aIndex);
+    final JArray rhs = (JArray) o;
+    return EqualsHelper.equals (m_aType.fullName (), rhs.m_aType.fullName ()) &&
+           EqualsHelper.equals (m_aSize, rhs.m_aSize) &&
+           EqualsHelper.equals (m_aExprs, rhs.m_aExprs);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, m_aArray, m_aIndex);
-  }
-
-  @Override
-  @NonNull
-  public EPrecedence operatorPrecedence ()
-  {
-    return EPrecedence.DEREF;
+    return getHashCode (this, m_aType.fullName (), m_aSize, m_aExprs);
   }
 }

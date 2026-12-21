@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.JDefinedClass;
-import com.helger.jcodemodel.components.JExpr;
+import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.plugin.maven.ICodeModelBuilder;

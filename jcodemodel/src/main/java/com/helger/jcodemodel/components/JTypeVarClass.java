@@ -43,6 +43,8 @@ package com.helger.jcodemodel.components;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.jcodemodel.components.expressions.JInvocation;
+
 /**
  * A special type variable that is used inside {@link JInvocation} objects if the parameter type is
  * an {@link AbstractJClass}
@@ -53,7 +55,7 @@ public class JTypeVarClass extends JTypeVar
 {
   private final AbstractJClass m_aClass;
 
-  protected JTypeVarClass (@NonNull final AbstractJClass aClass)
+  public JTypeVarClass (@NonNull final AbstractJClass aClass)
   {
     super (aClass.owner (), aClass.name ());
     m_aClass = aClass;

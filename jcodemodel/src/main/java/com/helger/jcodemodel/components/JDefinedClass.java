@@ -970,7 +970,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @param f
    *        Formatter to use
    */
-  protected void declareBody (@NonNull final IJFormatter f)
+  public void declareBody (@NonNull final IJFormatter f)
   {
     f.print ('{').newline ().indent ();
     boolean bFirst = true;

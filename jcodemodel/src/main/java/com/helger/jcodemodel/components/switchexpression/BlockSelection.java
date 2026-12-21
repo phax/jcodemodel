@@ -48,10 +48,10 @@ import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJStatement;
 import com.helger.jcodemodel.components.JBlock;
-import com.helger.jcodemodel.components.JExpr;
-import com.helger.jcodemodel.components.JInvocation;
 import com.helger.jcodemodel.components.JThrow;
 import com.helger.jcodemodel.components.JYield;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JInvocation;
 
 ///
 /// represents a list of blocks to which add statements, with syntaxic sugar for yield. Made specifically for switch (and yield)

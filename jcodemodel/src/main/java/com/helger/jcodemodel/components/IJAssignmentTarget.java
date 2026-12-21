@@ -42,6 +42,9 @@ package com.helger.jcodemodel.components;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.jcodemodel.components.expressions.JAssignment;
+import com.helger.jcodemodel.components.expressions.JExpr;
+
 /**
  * Marker interface for code components that can be placed to the left of '=' in an assignment. A
  * left hand value can always be a right hand value, so this interface derives from

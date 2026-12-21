@@ -53,7 +53,7 @@ import com.helger.jcodemodel.components.IJDocCommentable;
 import com.helger.jcodemodel.components.IVariableInitializer;
 import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JDocComment;
-import com.helger.jcodemodel.components.JFieldRef;
+import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;

@@ -38,47 +38,63 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.literals;
+package com.helger.jcodemodel.components.expressions.literals;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.JExpr;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 
 /**
- * String literal.
- *
- * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
+ * A special atom for double values
  */
-public class JStringLiteral implements IJExpression
+public class JAtomDouble implements IJExpression
 {
-  private String m_sWhat;
+  public static final String JAVA_LANG_DOUBLE_NEGATIVE_INFINITY = "java.lang.Double.NEGATIVE_INFINITY";
+  public static final String JAVA_LANG_DOUBLE_POSITIVE_INFINITY = "java.lang.Double.POSITIVE_INFINITY";
+  public static final String JAVA_LANG_DOUBLE_NAN = "java.lang.Double.NaN";
 
-  public JStringLiteral (@NonNull final String sWhat)
+  private final double m_dWhat;
+
+  public JAtomDouble (final double dWhat)
   {
-    what (sWhat);
+    m_dWhat = dWhat;
+  }
+
+  public double what ()
+  {
+    return m_dWhat;
   }
 
   @NonNull
-  public String what ()
+  private String _getAsString ()
   {
-    return m_sWhat;
-  }
-
-  public final void what (@NonNull final String sWhat)
-  {
-    ValueEnforcer.notNull (sWhat, "What");
-    m_sWhat = sWhat;
+    if (m_dWhat == Double.NEGATIVE_INFINITY)
+      return JAVA_LANG_DOUBLE_NEGATIVE_INFINITY;
+    if (m_dWhat == Double.POSITIVE_INFINITY)
+      return JAVA_LANG_DOUBLE_POSITIVE_INFINITY;
+    if (Double.isNaN (m_dWhat))
+      return JAVA_LANG_DOUBLE_NAN;
+    return Double.toString (m_dWhat);
   }
 
   public void generate (@NonNull final IJFormatter f)
   {
-    f.print (JExpr.quotify ('"', m_sWhat));
+    f.print (_getAsString ());
+  }
+
+  @Override
+  @NonNull
+  public EPrecedence operatorPrecedence ()
+  {
+    // A negative value is printed with a leading "-", so the literal is textually a unary
+    // expression and not a plain token. JLS 15.16 forbids such an operand for a cast to a
+    // reference type - "(Double) -1.0" would be parsed as a subtraction
+    return _getAsString ().charAt (0) == '-' ? EPrecedence.UNARY : EPrecedence.TOKEN;
   }
 
   @Override
@@ -88,13 +104,13 @@ public class JStringLiteral implements IJExpression
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JStringLiteral rhs = (JStringLiteral) o;
-    return EqualsHelper.equals (m_sWhat, rhs.m_sWhat);
+    final JAtomDouble rhs = (JAtomDouble) o;
+    return EqualsHelper.equals (m_dWhat, rhs.m_dWhat);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, m_sWhat);
+    return getHashCode (this, Double.valueOf (m_dWhat));
   }
 }

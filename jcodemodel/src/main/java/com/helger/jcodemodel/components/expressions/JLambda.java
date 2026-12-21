@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,7 +49,11 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.JLambdaBlock;
+import com.helger.jcodemodel.components.JLambdaParam;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 
 /**
  * This is a single Java 8 lambda expression. It consists of 0-n parameters and a body statement.

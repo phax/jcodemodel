@@ -43,9 +43,9 @@ package com.helger.jcodemodel;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.literals.EIntegerBase;
-import com.helger.jcodemodel.components.literals.IntegerRepresentation;
-import com.helger.jcodemodel.components.literals.JAtomInt;
+import com.helger.jcodemodel.components.expressions.literals.EIntegerBase;
+import com.helger.jcodemodel.components.expressions.literals.IntegerRepresentation;
+import com.helger.jcodemodel.components.expressions.literals.JAtomInt;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 public class JAtomIntTest

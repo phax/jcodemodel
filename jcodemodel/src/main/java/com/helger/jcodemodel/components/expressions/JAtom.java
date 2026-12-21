@@ -38,74 +38,43 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
-import com.helger.jcodemodel.components.JOp.ESide;
+import com.helger.jcodemodel.components.IJExpression;
 
 /**
- * A cast operation.
+ * JAtoms: Simple code components that merely generate themselves.
  */
-public class JCast implements IJExpression
+public class JAtom implements IJExpression
 {
-  /**
-   * JType to which the expression is to be cast.
-   */
-  private final AbstractJType m_aType;
+  private final String m_sWhat;
 
-  /**
-   * JExpression to be cast.
-   */
-  private final IJExpression m_aObject;
-
-  /**
-   * JCast constructor
-   *
-   * @param aType
-   *        JType to which the expression is cast
-   * @param aObject
-   *        JExpression for the object upon which the cast is applied
-   */
-  protected JCast (@NonNull final AbstractJType aType, @NonNull final IJExpression aObject)
+  protected JAtom (@NonNull final String sWhat)
   {
-    m_aType = aType;
-    m_aObject = aObject;
+    ValueEnforcer.notNull (sWhat, "What");
+    m_sWhat = sWhat;
   }
 
+  /**
+   * @return The text representation of this atom content. The same as what as passed in the
+   *         constructor.
+   */
   @NonNull
-  public AbstractJType type ()
+  public String what ()
   {
-    return m_aType;
-  }
-
-  @NonNull
-  public IJExpression object ()
-  {
-    return m_aObject;
+    return m_sWhat;
   }
 
   public void generate (@NonNull final IJFormatter f)
   {
-    // JLS 15.16: the operand of a cast to a reference type must be a unary expression that does
-    // not start with "+" or "-", so everything binding looser than a postfix expression must be
-    // grouped - "(T) -a" would otherwise be parsed as a subtraction
-    final boolean bParentheses = JOp.needsParentheses (f.settings ().parentheses.global,
-                                                       EPrecedence.POSTFIX,
-                                                       m_aObject.operatorPrecedence (),
-                                                       ESide.RIGHT);
-
-    f.print ('(').generable (m_aType).print (')');
-    if (bParentheses)
-      f.print ('(');
-    f.generable (m_aObject);
-    if (bParentheses)
-      f.print (')');
+    f.print (m_sWhat);
   }
 
   @Override
@@ -115,21 +84,13 @@ public class JCast implements IJExpression
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JCast rhs = (JCast) o;
-    return EqualsHelper.equals (m_aType.fullName (), rhs.m_aType.fullName ()) &&
-           EqualsHelper.equals (m_aObject, rhs.m_aObject);
+    final JAtom rhs = (JAtom) o;
+    return EqualsHelper.equals (m_sWhat, rhs.m_sWhat);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, m_aType.fullName (), m_aObject);
-  }
-
-  @Override
-  @NonNull
-  public EPrecedence operatorPrecedence ()
-  {
-    return EPrecedence.CAST;
+    return getHashCode (this, m_sWhat);
   }
 }

@@ -18,8 +18,8 @@ import java.util.Collection;
 import java.util.Map;
 
 import com.helger.jcodemodel.compile.annotation.TestJCM;
-import com.helger.jcodemodel.components.JExpr;
 import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 

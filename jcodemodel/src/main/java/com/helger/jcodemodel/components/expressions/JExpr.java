@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import java.nio.CharBuffer;
 import java.util.function.Function;
@@ -52,13 +52,13 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonnegative;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.expressions.JArrayInit;
-import com.helger.jcodemodel.components.expressions.JInstanceOfVar;
-import com.helger.jcodemodel.components.literals.JAtomDouble;
-import com.helger.jcodemodel.components.literals.JAtomFloat;
-import com.helger.jcodemodel.components.literals.JAtomInt;
-import com.helger.jcodemodel.components.literals.JAtomLong;
-import com.helger.jcodemodel.components.literals.JStringLiteral;
+import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.expressions.literals.JAtomDouble;
+import com.helger.jcodemodel.components.expressions.literals.JAtomFloat;
+import com.helger.jcodemodel.components.expressions.literals.JAtomInt;
+import com.helger.jcodemodel.components.expressions.literals.JAtomLong;
+import com.helger.jcodemodel.components.expressions.literals.JStringLiteral;
+import com.helger.jcodemodel.components.expressions.literals.JTextBlock;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

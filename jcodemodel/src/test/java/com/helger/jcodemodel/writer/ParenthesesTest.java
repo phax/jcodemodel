@@ -55,10 +55,10 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.IJAssignmentTarget;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.JExpr;
-import com.helger.jcodemodel.components.JLambda;
-import com.helger.jcodemodel.components.JOp;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JLambda;
+import com.helger.jcodemodel.components.expressions.JOp;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 import com.helger.jcodemodel.writer.settings.Parentheses.EParenthesesStrategy;
 
 /**

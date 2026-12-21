@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -52,8 +52,9 @@ import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
-import com.helger.jcodemodel.components.JOp.ESide;
+import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JOp.ESide;
 
 /**
  * {@link JMethod} invocation
@@ -94,7 +95,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
    */
   private List <JTypeVar> m_aTypeVariables;
 
-  protected JInvocation (@Nullable final JCodeModel aOwner,
+  public JInvocation (@Nullable final JCodeModel aOwner,
                          @Nullable final IJGenerable aObject,
                          @NonNull final String sName)
   {
@@ -108,7 +109,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
     m_aConstructorType = null;
   }
 
-  protected JInvocation (@NonNull final JCodeModel aOwner,
+  public JInvocation (@NonNull final JCodeModel aOwner,
                          @Nullable final IJGenerable aObject,
                          @NonNull final JMethod aMethod)
   {
@@ -130,7 +131,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
    *        treated as array initializer. Thus you can create an expression like
    *        <code>new int[]{1,2,3,4,5}</code>.
    */
-  protected JInvocation (@NonNull final AbstractJType aConstructorType)
+  public JInvocation (@NonNull final AbstractJType aConstructorType)
   {
     ValueEnforcer.notNull (aConstructorType, "ConstructorType");
     m_aOwner = aConstructorType.owner ();

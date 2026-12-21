@@ -42,6 +42,8 @@ package com.helger.jcodemodel.components;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.jcodemodel.components.expressions.JExpr;
+
 /**
  * Things that can be values of an annotation element.
  *

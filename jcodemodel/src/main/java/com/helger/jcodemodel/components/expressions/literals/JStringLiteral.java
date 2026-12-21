@@ -38,64 +38,47 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.literals;
+package com.helger.jcodemodel.components.expressions.literals;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JExpr;
 
 /**
- * A special atom for float values
+ * String literal.
+ *
+ * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JAtomFloat implements IJExpression
+public class JStringLiteral implements IJExpression
 {
-  public static final String JAVA_LANG_FLOAT_NEGATIVE_INFINITY = "java.lang.Float.NEGATIVE_INFINITY";
-  public static final String JAVA_LANG_FLOAT_POSITIVE_INFINITY = "java.lang.Float.POSITIVE_INFINITY";
-  public static final String JAVA_LANG_FLOAT_NAN = "java.lang.Float.NaN";
-  public static final String SUFFIX_FLOAT = "F";
+  private String m_sWhat;
 
-  private final float m_fWhat;
-
-  public JAtomFloat (final float fWhat)
+  public JStringLiteral (@NonNull final String sWhat)
   {
-    m_fWhat = fWhat;
-  }
-
-  public float what ()
-  {
-    return m_fWhat;
+    what (sWhat);
   }
 
   @NonNull
-  private String _getAsString ()
+  public String what ()
   {
-    if (m_fWhat == Float.NEGATIVE_INFINITY)
-      return JAVA_LANG_FLOAT_NEGATIVE_INFINITY;
-    if (m_fWhat == Float.POSITIVE_INFINITY)
-      return JAVA_LANG_FLOAT_POSITIVE_INFINITY;
-    if (Float.isNaN (m_fWhat))
-      return JAVA_LANG_FLOAT_NAN;
-    return Float.toString (m_fWhat) + SUFFIX_FLOAT;
+    return m_sWhat;
+  }
+
+  public final void what (@NonNull final String sWhat)
+  {
+    ValueEnforcer.notNull (sWhat, "What");
+    m_sWhat = sWhat;
   }
 
   public void generate (@NonNull final IJFormatter f)
   {
-    f.print (_getAsString ());
-  }
-
-  @Override
-  @NonNull
-  public EPrecedence operatorPrecedence ()
-  {
-    // A negative value is printed with a leading "-", so the literal is textually a unary
-    // expression and not a plain token. JLS 15.16 forbids such an operand for a cast to a
-    // reference type - "(Float) -1.0F" would be parsed as a subtraction
-    return _getAsString ().charAt (0) == '-' ? EPrecedence.UNARY : EPrecedence.TOKEN;
+    f.print (JExpr.quotify ('"', m_sWhat));
   }
 
   @Override
@@ -105,13 +88,13 @@ public class JAtomFloat implements IJExpression
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JAtomFloat rhs = (JAtomFloat) o;
-    return EqualsHelper.equals (m_fWhat, rhs.m_fWhat);
+    final JStringLiteral rhs = (JStringLiteral) o;
+    return EqualsHelper.equals (m_sWhat, rhs.m_sWhat);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, Float.valueOf (m_fWhat));
+    return getHashCode (this, m_sWhat);
   }
 }

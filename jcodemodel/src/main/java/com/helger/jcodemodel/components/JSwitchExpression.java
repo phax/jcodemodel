@@ -47,6 +47,7 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.switchexpression.JCaseArrow;
 import com.helger.jcodemodel.components.switchexpression.JCaseSpecialSelector;
 import com.helger.jcodemodel.components.switchexpression.JCaseStatic;

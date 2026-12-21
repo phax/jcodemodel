@@ -48,8 +48,8 @@ import org.jspecify.annotations.NonNull;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.JEnumConstant;
-import com.helger.jcodemodel.components.JEnumConstantRef;
 import com.helger.jcodemodel.components.JSwitchExpression;
+import com.helger.jcodemodel.components.expressions.JEnumConstantRef;
 
 ///
 /// Switch case using static value(s) for selection

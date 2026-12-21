@@ -38,124 +38,64 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.expressions.literals;
 
 import static com.helger.jcodemodel.util.JCHashCodeGenerator.getHashCode;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 
 /**
- * array creation and initialization.
+ * A special atom for float values
  */
-public class JArray implements IJExpression
+public class JAtomFloat implements IJExpression
 {
-  private final AbstractJType m_aType;
-  private final IJExpression m_aSize;
-  private List <IJExpression> m_aExprs;
+  public static final String JAVA_LANG_FLOAT_NEGATIVE_INFINITY = "java.lang.Float.NEGATIVE_INFINITY";
+  public static final String JAVA_LANG_FLOAT_POSITIVE_INFINITY = "java.lang.Float.POSITIVE_INFINITY";
+  public static final String JAVA_LANG_FLOAT_NAN = "java.lang.Float.NaN";
+  public static final String SUFFIX_FLOAT = "F";
 
-  protected JArray (@NonNull final AbstractJType aType, @Nullable final IJExpression aSize)
+  private final float m_fWhat;
+
+  public JAtomFloat (final float fWhat)
   {
-    m_aType = aType;
-    m_aSize = aSize;
+    m_fWhat = fWhat;
+  }
+
+  public float what ()
+  {
+    return m_fWhat;
   }
 
   @NonNull
-  public AbstractJType type ()
+  private String _getAsString ()
   {
-    return m_aType;
-  }
-
-  @Nullable
-  public IJExpression size ()
-  {
-    return m_aSize;
-  }
-
-  /**
-   * Add an element to the array initializer
-   *
-   * @param aExpr
-   *        Expression to be added to the array
-   * @return this
-   */
-  @NonNull
-  public JArray add (@NonNull final IJExpression aExpr)
-  {
-    if (m_aExprs == null)
-      m_aExprs = new ArrayList <> ();
-    m_aExprs.add (aExpr);
-    return this;
-  }
-
-  /**
-   * Remove all elements from the array initializer
-   *
-   * @return this
-   */
-  @NonNull
-  public JArray removeAll ()
-  {
-    m_aExprs = null;
-    return this;
-  }
-
-  @NonNull
-  public List <IJExpression> exprsMutable ()
-  {
-    if (m_aExprs == null)
-      m_aExprs = new ArrayList <> ();
-    return m_aExprs;
-  }
-
-  @NonNull
-  public List <IJExpression> exprs ()
-  {
-    return Collections.unmodifiableList (exprsMutable ());
-  }
-
-  public boolean hasExprs ()
-  {
-    return m_aExprs != null && !m_aExprs.isEmpty ();
+    if (m_fWhat == Float.NEGATIVE_INFINITY)
+      return JAVA_LANG_FLOAT_NEGATIVE_INFINITY;
+    if (m_fWhat == Float.POSITIVE_INFINITY)
+      return JAVA_LANG_FLOAT_POSITIVE_INFINITY;
+    if (Float.isNaN (m_fWhat))
+      return JAVA_LANG_FLOAT_NAN;
+    return Float.toString (m_fWhat) + SUFFIX_FLOAT;
   }
 
   public void generate (@NonNull final IJFormatter f)
   {
-    // generally we produce new T[x], but when T is an array type (T=T'[])
-    // then new T'[][x] is wrong. It has to be new T'[x][].
-    int arrayCount = 0;
-    AbstractJType t = m_aType;
-    final boolean hasExprs = hasExprs ();
+    f.print (_getAsString ());
+  }
 
-    while (t.isArray ())
-    {
-      t = t.elementType ();
-      arrayCount++;
-    }
-
-    f.print ("new").generable (t).print ('[');
-    if (m_aSize != null)
-      f.generable (m_aSize);
-    f.print (']');
-
-    for (int i = 0; i < arrayCount; i++)
-      f.print ("[]");
-
-    if (m_aSize == null || hasExprs)
-      f.print ('{');
-    if (hasExprs)
-      f.generable (m_aExprs);
-    else
-      f.print (' ');
-    if (m_aSize == null || hasExprs)
-      f.print ('}');
+  @Override
+  @NonNull
+  public EPrecedence operatorPrecedence ()
+  {
+    // A negative value is printed with a leading "-", so the literal is textually a unary
+    // expression and not a plain token. JLS 15.16 forbids such an operand for a cast to a
+    // reference type - "(Float) -1.0F" would be parsed as a subtraction
+    return _getAsString ().charAt (0) == '-' ? EPrecedence.UNARY : EPrecedence.TOKEN;
   }
 
   @Override
@@ -165,15 +105,13 @@ public class JArray implements IJExpression
       return true;
     if (o == null || getClass () != o.getClass ())
       return false;
-    final JArray rhs = (JArray) o;
-    return EqualsHelper.equals (m_aType.fullName (), rhs.m_aType.fullName ()) &&
-           EqualsHelper.equals (m_aSize, rhs.m_aSize) &&
-           EqualsHelper.equals (m_aExprs, rhs.m_aExprs);
+    final JAtomFloat rhs = (JAtomFloat) o;
+    return EqualsHelper.equals (m_fWhat, rhs.m_fWhat);
   }
 
   @Override
   public int hashCode ()
   {
-    return getHashCode (this, m_aType.fullName (), m_aSize, m_aExprs);
+    return getHashCode (this, Float.valueOf (m_fWhat));
   }
 }

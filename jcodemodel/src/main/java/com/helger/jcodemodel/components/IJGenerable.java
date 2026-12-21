@@ -43,7 +43,7 @@ package com.helger.jcodemodel.components;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.JOp.EPrecedence;
+import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 
 /**
  * Common interface for code components that can generate uses of themselves.
