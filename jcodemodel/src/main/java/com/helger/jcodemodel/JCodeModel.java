@@ -74,6 +74,7 @@ import com.helger.base.string.StringReplace;
 import com.helger.io.file.FilenameHelper;
 import com.helger.jcodemodel.components.*;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.resources.JResourceDir;
 import com.helger.jcodemodel.exceptions.JCaseSensitivityChangeException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;

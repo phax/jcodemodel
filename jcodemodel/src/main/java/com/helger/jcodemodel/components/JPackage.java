@@ -61,6 +61,7 @@ import com.helger.base.string.StringReplace;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.JJavaName;
+import com.helger.jcodemodel.components.resources.JResourceDir;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JResourceAlreadyExistsException;

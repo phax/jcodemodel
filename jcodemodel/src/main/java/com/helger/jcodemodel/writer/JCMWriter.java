@@ -60,8 +60,8 @@ import com.helger.jcodemodel.components.JAnnotationUse;
 import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JDocComment;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.JResourceDir;
 import com.helger.jcodemodel.components.resources.AbstractJResourceFile;
+import com.helger.jcodemodel.components.resources.JResourceDir;
 import com.helger.jcodemodel.writer.ProgressCodeWriter.IProgressTracker;
 
 /**

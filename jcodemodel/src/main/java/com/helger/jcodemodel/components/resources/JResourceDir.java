@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.resources;
 
 import java.io.File;
 import java.io.Serializable;
@@ -57,7 +57,9 @@ import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringReplace;
 import com.helger.io.file.FilenameHelper;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.resources.AbstractJResourceFile;
+import com.helger.jcodemodel.components.IJOwned;
+import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;
