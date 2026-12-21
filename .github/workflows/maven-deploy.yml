@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [ 17 ]
+        java: [ 25 ]
     name: Java ${{ matrix.java }} build
 
     steps:
@@ -26,10 +26,10 @@ jobs:
         server-id: central
         server-username: MAVEN_USERNAME
         server-password: MAVEN_PASSWORD
-    - name: Set up Maven 3.9.16
+    - name: Set up Maven 3.10.3
       uses: stCarolas/setup-maven@v5
       with:
-        maven-version: 3.9.16
+        maven-version: 3.10.3
     - name: Publish to the Maven Central Repository
       if: github.repository == 'phax/jcodemodel'
       run: mvn --batch-mode --update-snapshots -ntp -P release-snapshot deploy
