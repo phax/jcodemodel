@@ -50,11 +50,21 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IVariableInitializer;
 import com.helger.jcodemodel.components.JExpr;
 
+/// Represents the initialization of an array variable.
+/// 
+/// It is the right part of the initialization in eg :
+/// ```java
+/// String [] stringArray = { "h", "e", "l", "l" };
+/// ```
 public class JArrayInit implements IVariableInitializer
 {
   @NonNull
   private final List <IVariableInitializer> m_aElements;
 
+  /// @param elements
+  ///        The expressions to initialize an array with. If null or empty, none is added ; otherwise
+  ///        non null elements are added, and null elements are replaced with the
+  ///        [null expression][JExpr#_null()]
   public JArrayInit (@Nullable final IVariableInitializer... elements)
   {
     m_aElements = convertElements (elements);

@@ -47,7 +47,20 @@ import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.variables.JPatternVar;
 
-/// test if an expression is instance of a type, and produce a new pattern variable when so.
+/// Represents whether an [IJExpression] is instance of a [AbstractJType], to use it as a
+/// [JPatternVar] afterwards.
+/// 
+/// eg in
+/// ```java
+/// if(myObject instanceOf String s){   
+///  IO.print(s);
+/// }
+/// ```
+/// This component represents both the [test expression][#expr()] of the `if`, and the `s`
+/// [variable][#var()] that is used.
+/// 
+/// TODO add `IJExpression.instanceOfVar` to call constructor (syntaxic sugar)
+/// 
 public class JInstanceOfVar implements IJExpression
 {
 
@@ -63,11 +76,13 @@ public class JInstanceOfVar implements IJExpression
     m_aVar = new JPatternVar (false, type, name);
   }
 
+  /// @return the expression part of this component
   public IJExpression expr ()
   {
     return m_aExpr;
   }
 
+  /// @return the variable part of this component
   public JPatternVar var ()
   {
     return m_aVar;
