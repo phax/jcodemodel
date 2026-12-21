@@ -57,7 +57,6 @@ import org.jspecify.annotations.Nullable;
 import com.helger.jcodemodel.components.AbstractJClass;
 import com.helger.jcodemodel.components.JAnnotatedClass;
 import com.helger.jcodemodel.components.JDefinedClass;
-import com.helger.jcodemodel.components.JMod;
 import com.helger.jcodemodel.components.JNarrowedClass;
 import com.helger.jcodemodel.components.JReferencedClass;
 

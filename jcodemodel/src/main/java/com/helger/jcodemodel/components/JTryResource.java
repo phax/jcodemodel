@@ -43,6 +43,8 @@ package com.helger.jcodemodel.components;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JBlockVar;
 
 /**

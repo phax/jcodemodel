@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.modifiers;
 
 import com.helger.annotation.concurrent.Immutable;
 

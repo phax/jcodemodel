@@ -48,7 +48,7 @@ import com.helger.jcodemodel.components.JAnonymousClass;
 import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JExpr;
 import com.helger.jcodemodel.components.JMethod;
-import com.helger.jcodemodel.components.JMod;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl.ValueHolderInstanceImpl;

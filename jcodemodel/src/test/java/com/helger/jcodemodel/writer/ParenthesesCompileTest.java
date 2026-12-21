@@ -70,6 +70,7 @@ import com.helger.jcodemodel.*;
 import com.helger.jcodemodel.compile.DynamicClassLoader;
 import com.helger.jcodemodel.compile.MemoryCodeWriter;
 import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.variables.JBlockVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.writer.settings.Parentheses.EParenthesesStrategy;

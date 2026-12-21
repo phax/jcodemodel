@@ -17,9 +17,9 @@ package com.helger.jcodemodel.tests.issues.issue201;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
 import com.helger.jcodemodel.components.JAssignment;
 import com.helger.jcodemodel.components.JExpr;
-import com.helger.jcodemodel.components.JMod;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.JSwitchExpression;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 /// https://github.com/phax/jcodemodel/issues/201

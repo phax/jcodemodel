@@ -19,8 +19,8 @@ import java.util.Map;
 
 import com.helger.jcodemodel.compile.annotation.TestJCM;
 import com.helger.jcodemodel.components.JExpr;
-import com.helger.jcodemodel.components.JMod;
 import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM

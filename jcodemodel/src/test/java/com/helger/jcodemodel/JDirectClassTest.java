@@ -51,9 +51,9 @@ import com.helger.jcodemodel.components.JDirectClass;
 import com.helger.jcodemodel.components.JExpr;
 import com.helger.jcodemodel.components.JFieldRef;
 import com.helger.jcodemodel.components.JMethod;
-import com.helger.jcodemodel.components.JMod;
 import com.helger.jcodemodel.components.JNarrowedClass;
 import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

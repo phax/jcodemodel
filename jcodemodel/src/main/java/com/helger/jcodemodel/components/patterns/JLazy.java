@@ -50,6 +50,8 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.JJavaName;
 import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 
 /// Create an expression initialized at most once from another expression.

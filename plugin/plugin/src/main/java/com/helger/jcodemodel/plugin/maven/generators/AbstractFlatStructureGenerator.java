@@ -36,6 +36,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.string.StringHelper;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.plugin.maven.ICodeModelBuilder;

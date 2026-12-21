@@ -16,6 +16,7 @@ package com.helger.jcodemodel.tests.format.parentheses;
 
 import com.helger.jcodemodel.compile.annotation.TestJCM;
 import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.variables.JBlockVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.writer.FormatterSettings;

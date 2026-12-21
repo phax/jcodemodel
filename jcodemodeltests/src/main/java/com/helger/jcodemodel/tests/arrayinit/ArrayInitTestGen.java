@@ -17,8 +17,8 @@ package com.helger.jcodemodel.tests.arrayinit;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
 import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JExpr;
-import com.helger.jcodemodel.components.JMod;
 import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 

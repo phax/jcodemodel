@@ -45,9 +45,9 @@ import org.jspecify.annotations.NonNull;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.JAnnotationUse;
-import com.helger.jcodemodel.components.JMod;
-import com.helger.jcodemodel.components.JMods;
 import com.helger.jcodemodel.components.JVar;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.modifiers.JMods;
 
 ///
 /// A variable that is declared in the signature of a method

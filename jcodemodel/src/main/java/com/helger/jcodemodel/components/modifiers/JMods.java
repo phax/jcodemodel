@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.modifiers;
 
 import java.util.Set;
 import java.util.stream.Stream;
@@ -47,7 +47,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.modifiers.EMod;
+import com.helger.jcodemodel.components.IJGenerable;
 
 /**
  * Modifier groups.

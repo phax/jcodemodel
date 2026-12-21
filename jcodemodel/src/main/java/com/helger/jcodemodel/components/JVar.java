@@ -56,6 +56,7 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JJavaName;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.IJModified;
+import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 
 /**

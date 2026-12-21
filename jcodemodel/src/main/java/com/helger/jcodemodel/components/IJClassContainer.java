@@ -44,6 +44,7 @@ import java.util.Collection;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 /**

@@ -20,11 +20,11 @@ import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JEnumConstant;
 import com.helger.jcodemodel.components.JExpr;
 import com.helger.jcodemodel.components.JMethod;
-import com.helger.jcodemodel.components.JMod;
 import com.helger.jcodemodel.components.JOp;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.JSwitchExpression;
 import com.helger.jcodemodel.components.JVar;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.switchexpression.JCaseStatic;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
