@@ -55,6 +55,7 @@ import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.EClassType;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.components.variables.JVar;

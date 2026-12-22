@@ -53,11 +53,11 @@ import java.util.Map;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.EClassType;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.resources.JTextFile;
 import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.EClassType;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JCaseSensitivityChangeException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;

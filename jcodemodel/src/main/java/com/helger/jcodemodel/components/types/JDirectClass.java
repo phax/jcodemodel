@@ -50,7 +50,6 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.EClassType;
 import com.helger.jcodemodel.components.IJClassContainer;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.EMod;
