@@ -54,11 +54,11 @@ import javax.lang.model.type.TypeMirror;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJClass;
 import com.helger.jcodemodel.components.AbstractJType;
-import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JMethod;
-import com.helger.jcodemodel.components.JTypeVar;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.JTypeVar;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

@@ -68,9 +68,9 @@
  * </pre>
  * <p>
  * You build this tree mostly from top-down. So, you first create a new
- * {@link com.helger.jcodemodel.components.JDefinedClass} from {@link com.helger.jcodemodel.JCodeModel}, then
+ * {@link com.helger.jcodemodel.components.types.JDefinedClass} from {@link com.helger.jcodemodel.JCodeModel}, then
  * you create a {@link com.helger.jcodemodel.components.JMethod} from
- * {@link com.helger.jcodemodel.components.JDefinedClass}, and so on.
+ * {@link com.helger.jcodemodel.components.types.JDefinedClass}, and so on.
  * <p>
  * This design brings the following benefits:
  * <ul>

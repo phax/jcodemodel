@@ -48,11 +48,11 @@ import java.util.Set;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;

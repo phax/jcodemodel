@@ -43,12 +43,12 @@ package com.helger.jcodemodel.supplementary.issues;
 import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJClass;
-import com.helger.jcodemodel.components.JAnonymousClass;
-import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JAnonymousClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl.ValueHolderInstanceImpl;

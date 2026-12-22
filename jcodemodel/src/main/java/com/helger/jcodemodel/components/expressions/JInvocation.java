@@ -55,6 +55,11 @@ import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.*;
 import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 import com.helger.jcodemodel.components.expressions.JOp.ESide;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JAnonymousClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.JTypeVarClass;
 
 /**
  * {@link JMethod} invocation

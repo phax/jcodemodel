@@ -46,6 +46,8 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JTypeVar;
 
 /**
  * Implementation of {@link IJGenerifiable}.

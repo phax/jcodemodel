@@ -47,6 +47,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJAnnotationWriter;
 import com.helger.jcodemodel.TypedAnnotationWriter;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 
 /**
  * Annotatable program elements.

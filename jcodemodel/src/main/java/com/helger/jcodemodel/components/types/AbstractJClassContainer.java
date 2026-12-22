@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -50,6 +50,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.components.EClassType;
+import com.helger.jcodemodel.components.IJClassContainer;
+import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;

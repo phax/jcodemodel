@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import java.util.Collections;
 import java.util.Iterator;
@@ -48,6 +48,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.components.JPackage;
 
 /**
  * Special class object that represents the type of "null".

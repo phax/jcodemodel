@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import java.lang.annotation.Annotation;
 import java.util.*;
@@ -53,6 +53,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.JJavaName;
+import com.helger.jcodemodel.components.*;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
@@ -184,7 +185,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
     }
   };
 
-  protected JDefinedClass (@NonNull final IJClassContainer <?> aParent,
+  public JDefinedClass (@NonNull final IJClassContainer <?> aParent,
                            final int nMods,
                            @Nullable final String sName,
                            @NonNull final EClassType eClassType)

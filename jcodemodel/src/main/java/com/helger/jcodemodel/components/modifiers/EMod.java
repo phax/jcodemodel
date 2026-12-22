@@ -54,11 +54,11 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.components.AbstractJClass;
-import com.helger.jcodemodel.components.JAnnotatedClass;
-import com.helger.jcodemodel.components.JDefinedClass;
-import com.helger.jcodemodel.components.JNarrowedClass;
-import com.helger.jcodemodel.components.JReferencedClass;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JAnnotatedClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.JNarrowedClass;
+import com.helger.jcodemodel.components.types.JReferencedClass;
 
 /**
  * Modifiers applied to declared/defined elements, ordered by name ascending.

@@ -53,6 +53,7 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 
 /**
  * Enum Constant. When used as an {@link IJExpression}, this object represents a reference to the
@@ -87,7 +88,7 @@ public class JEnumConstant implements IJExpression, IJDeclaration, IJAnnotatable
    */
   private List <IJExpression> m_aArgs;
 
-  protected JEnumConstant (@NonNull final AbstractJClass aType, @NonNull final String sName)
+  public JEnumConstant (@NonNull final AbstractJClass aType, @NonNull final String sName)
   {
     m_aType = ValueEnforcer.notNull (aType, "Type");
     m_sName = ValueEnforcer.notNull (sName, "Name");

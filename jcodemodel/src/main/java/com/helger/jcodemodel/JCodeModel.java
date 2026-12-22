@@ -77,6 +77,7 @@ import com.helger.jcodemodel.components.expressions.JEnumConstantRef;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.resources.JResourceDir;
+import com.helger.jcodemodel.components.types.*;
 import com.helger.jcodemodel.exceptions.JCaseSensitivityChangeException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;

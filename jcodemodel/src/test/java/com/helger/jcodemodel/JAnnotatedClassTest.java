@@ -50,14 +50,14 @@ import java.util.List;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.AbstractJClass;
-import com.helger.jcodemodel.components.JAnnotatedClass;
 import com.helger.jcodemodel.components.JAnnotationUse;
-import com.helger.jcodemodel.components.JArrayClass;
-import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JAnnotatedClass;
+import com.helger.jcodemodel.components.types.JArrayClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 

@@ -44,6 +44,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 import com.helger.jcodemodel.components.variables.JCatchFormalParameter;
 
 /**

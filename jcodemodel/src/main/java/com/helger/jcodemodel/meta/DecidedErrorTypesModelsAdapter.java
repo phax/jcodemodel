@@ -60,12 +60,12 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJClass;
 import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.EClassType;
-import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 

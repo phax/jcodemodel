@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
@@ -54,6 +54,13 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.EWildcardBoundMode;
+import com.helger.jcodemodel.components.IJAnnotatable;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.JAnnotationUse;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.expressions.JInvocation;
@@ -688,7 +695,7 @@ public abstract class AbstractJClass extends AbstractJType
    * @param f
    *        Formatter to be used
    */
-  void printLink (@NonNull final IJFormatter f)
+  public void printLink (@NonNull final IJFormatter f)
   {
     f.print ("{@link ").generable (this).print ('}');
   }

@@ -38,64 +38,53 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.components.expressions.JInvocation;
+import com.helger.jcodemodel.IJFormatter;
 
 /**
- * A special type variable that is used inside {@link JInvocation} objects if the parameter type is
- * an {@link AbstractJClass}
+ * Anonymous class quick hack.
  *
- * @author Philip Helger
+ * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JTypeVarClass extends JTypeVar
+public class JAnonymousClass extends JDefinedClass
 {
-  private final AbstractJClass m_aClass;
+  /**
+   * Base interface/class from which this anonymous class is built.
+   */
+  private final AbstractJClass m_aBaseClass;
 
-  public JTypeVarClass (@NonNull final AbstractJClass aClass)
+  public JAnonymousClass (@NonNull final AbstractJClass aBaseClass)
   {
-    super (aClass.owner (), aClass.name ());
-    m_aClass = aClass;
+    super (aBaseClass.owner (), 0, null);
+    m_aBaseClass = aBaseClass;
   }
 
-  public AbstractJClass getRefClass ()
-  {
-    return m_aClass;
-  }
-
-  @Override
+  /**
+   * @return The base class to be used.
+   */
   @NonNull
-  public String name ()
+  public AbstractJClass base ()
   {
-    // This method is used for the main printing
-    if (m_aClass instanceof JDefinedClass)
-    {
-      final JTypeVar [] aTypeParams = ((JDefinedClass) m_aClass).typeParams ();
-      if (aTypeParams.length > 0)
-        // We need the type params here!
-        return new JNarrowedClass (m_aClass, aTypeParams).name ();
-    }
-    return m_aClass.name ();
+    return m_aBaseClass;
   }
 
   @Override
   @NonNull
   public String fullName ()
   {
-    // This method is e.g. used for import statements
-    if (m_aClass instanceof JNarrowedClass)
-      // Avoid the type parameters
-      return ((JNarrowedClass) m_aClass).erasure ().fullName ();
-    return m_aClass.fullName ();
+    // TODO I think this is incorrect! Some "$1" or the like is missing
+    return m_aBaseClass.fullName ();
   }
 
   @Override
-  @Nullable
-  public JPackage _package ()
+  public void generate (final IJFormatter f)
   {
-    return m_aClass._package ();
+    if (true)
+      m_aBaseClass.generate (f);
+    else
+      f.type (m_aBaseClass);
   }
 }

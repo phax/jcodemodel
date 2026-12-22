@@ -59,6 +59,8 @@ import com.helger.jcodemodel.components.expressions.literals.JAtomInt;
 import com.helger.jcodemodel.components.expressions.literals.JAtomLong;
 import com.helger.jcodemodel.components.expressions.literals.JStringLiteral;
 import com.helger.jcodemodel.components.expressions.literals.JTextBlock;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JNarrowedClass;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

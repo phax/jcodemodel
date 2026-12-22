@@ -42,7 +42,7 @@ package com.helger.jcodemodel;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

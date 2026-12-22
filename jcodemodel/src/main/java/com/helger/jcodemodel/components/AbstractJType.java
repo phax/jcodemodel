@@ -50,6 +50,13 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.expressions.JInvocation;
 import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JArrayClass;
+import com.helger.jcodemodel.components.types.JErrorClass;
+import com.helger.jcodemodel.components.types.JNullType;
+import com.helger.jcodemodel.components.types.JPrimitiveType;
+import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.JTypeWildcard;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

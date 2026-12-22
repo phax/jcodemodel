@@ -49,6 +49,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,6 +51,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.JPackage;
 
 /**
  * Represents X&lt;Y&gt;. TODO: consider separating the decl and the use.
@@ -189,7 +190,7 @@ public class JNarrowedClass extends AbstractJClass
   }
 
   @Override
-  void printLink (final IJFormatter f)
+  public void printLink (final IJFormatter f)
   {
     m_aBasis.printLink (f);
     f.print ("{@code <}");

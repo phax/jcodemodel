@@ -43,8 +43,8 @@ package com.helger.jcodemodel.exceptions;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.base.enforce.ValueEnforcer;
-import com.helger.jcodemodel.components.AbstractJClass;
-import com.helger.jcodemodel.components.JDefinedClass;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 
 /**
  * Indicates that the class is already created.<br>

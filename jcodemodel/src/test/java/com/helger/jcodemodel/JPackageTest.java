@@ -47,9 +47,9 @@ import static org.junit.Assert.fail;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.AbstractJClass;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 
 /**
  * {@link JPackage} tests.

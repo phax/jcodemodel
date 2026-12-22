@@ -61,6 +61,8 @@ import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JArgVar;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.components.variables.JVarArgVar;
@@ -157,7 +159,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @param aClass
    *        Class containing this constructor. May not be <code>null</code>.
    */
-  protected JMethod (final int nMods, @NonNull final JDefinedClass aClass)
+  public JMethod (final int nMods, @NonNull final JDefinedClass aClass)
   {
     ValueEnforcer.notNull (aClass, "Class");
     m_aMods = JMods.forMethod (nMods);

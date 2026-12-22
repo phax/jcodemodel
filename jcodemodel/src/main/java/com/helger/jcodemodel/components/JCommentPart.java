@@ -47,6 +47,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 
 /**
  * A part is a part of a javadoc comment, and it is a list of values.

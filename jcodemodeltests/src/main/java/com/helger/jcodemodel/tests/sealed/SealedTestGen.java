@@ -17,9 +17,9 @@ package com.helger.jcodemodel.tests.sealed;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.compile.annotation.TestJCM;
-import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM

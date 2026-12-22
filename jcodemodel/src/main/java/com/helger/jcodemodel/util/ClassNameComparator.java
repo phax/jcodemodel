@@ -45,7 +45,7 @@ import java.util.Comparator;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.jcodemodel.components.AbstractJClass;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 
 /**
  * Comparator object that sorts {@link AbstractJClass}es in the order of their names.

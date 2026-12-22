@@ -42,6 +42,9 @@ package com.helger.jcodemodel.components;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JTypeVar;
+
 /**
  * Declarations that can have type variables. Something that can be made into a generic.
  *

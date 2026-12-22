@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -52,6 +52,9 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.components.IJDeclaration;
+import com.helger.jcodemodel.components.IJGenerifiable;
+import com.helger.jcodemodel.components.JPackage;
 
 /**
  * Type variable used to declare generics.

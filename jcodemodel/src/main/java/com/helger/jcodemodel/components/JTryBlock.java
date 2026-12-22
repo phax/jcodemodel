@@ -46,6 +46,7 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

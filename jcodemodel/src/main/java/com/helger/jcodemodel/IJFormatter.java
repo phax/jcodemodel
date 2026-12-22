@@ -46,11 +46,11 @@ import java.util.Collection;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.components.AbstractJClass;
 import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IJDeclaration;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.IJStatement;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.writer.FormatterSettings;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;

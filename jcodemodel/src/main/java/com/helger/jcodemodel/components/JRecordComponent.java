@@ -51,6 +51,8 @@ import com.helger.annotation.Nonempty;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JJavaName;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 
 /**
  * A record component in a Java record declaration.
@@ -103,7 +105,7 @@ public class JRecordComponent implements IJAnnotatable, IJGenerable
    * @param bVararg
    *        Whether this is a varargs component.
    */
-  JRecordComponent (@NonNull final JDefinedClass aOwner,
+  public JRecordComponent (@NonNull final JDefinedClass aOwner,
                     @NonNull final AbstractJType aType,
                     @NonNull @Nonempty final String sName,
                     final boolean bVararg)

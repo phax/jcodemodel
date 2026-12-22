@@ -28,7 +28,7 @@ import javax.annotation.processing.Generated;
 
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.JReferencedClass;
+import com.helger.jcodemodel.components.types.JReferencedClass;
 import com.helger.jcodemodel.writer.FormatterSettings;
 import com.helger.jcodemodel.writer.JCMWriter;
 import com.helger.jcodemodel.writer.ProgressCodeWriter.IProgressTracker;

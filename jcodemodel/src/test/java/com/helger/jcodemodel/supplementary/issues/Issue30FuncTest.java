@@ -44,12 +44,12 @@ import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.JBlock;
-import com.helger.jcodemodel.components.JDefinedClass;
-import com.helger.jcodemodel.components.JDirectClass;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.JDirectClass;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 /**

@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import java.util.Iterator;
 import java.util.List;
@@ -46,79 +46,101 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.exceptions.JErrorClassUsedException;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.EWildcardBoundMode;
+import com.helger.jcodemodel.components.JPackage;
 
 /**
- * A special {@link AbstractJClass} that represents an error class.
+ * Represents a wildcard type like "? extends Foo" or "? super Foo".
  * <p>
- * Error-types represents holes or placeholders that can't be filled. {@code JErrorClass} differs
- * from {@code JDirectClass} class in that it should never be used in generated code. References to
- * error-classes can be used in hidden class-models. Such classes should never be actually written
- * but can be somehow used during code generation. Use {@code JCodeModel#buildsErrorTypeRefs} method
- * to test if your generated Java-sources contains references to error-types.
+ * Instances of this class can be obtained from {@link AbstractJClass#wildcard(EWildcardBoundMode)}
  * <p>
- * You should probably always check generated code with {@code JCodeModel#buildsErrorTypeRefs}
- * method if you use any error-types.
- * <p>
- * Most of {@code JErrorClass} methods throws {@code JErrorClassUsedException} unchecked exceptions.
- * Be careful and use {@link AbstractJType#isError() AbstractJType#isError} method to check for
- * error-types before actually using it's methods.
+ * Our modeling of types are starting to look really ugly. ideally it should have been done somewhat
+ * like APT, but it's too late now.
  *
- * @see JCodeModel#buildsErrorTypeRefs()
- * @see JCodeModel#errorClass(String)
- * @author Victor Nazarov
+ * @author Kohsuke Kawaguchi
  */
-public class JErrorClass extends AbstractJClass
+public class JTypeWildcard extends AbstractJClass
 {
-  private final String m_sMessage;
-  private final String m_sName;
+  private final AbstractJClass m_aBoundClass;
+  private final EWildcardBoundMode m_eBoundMode;
 
-  protected JErrorClass (@NonNull final JCodeModel aOwner, @NonNull final String sMessage)
+  protected JTypeWildcard (@NonNull final AbstractJClass aBoundClass, @NonNull final EWildcardBoundMode eBoundMode)
   {
-    this (aOwner, sMessage, null);
+    super (aBoundClass.owner ());
+    ValueEnforcer.notNull (eBoundMode, "BoundMode");
+    m_aBoundClass = aBoundClass;
+    m_eBoundMode = eBoundMode;
   }
 
-  public JErrorClass (@NonNull final JCodeModel aOwner, @NonNull final String sMessage, @Nullable final String sName)
+  @NonNull
+  public AbstractJClass bound ()
   {
-    super (aOwner);
-    m_sMessage = sMessage;
-    m_sName = sName;
+    return m_aBoundClass;
+  }
+
+  @NonNull
+  @Override
+  public AbstractJType declarable ()
+  {
+    return m_aBoundClass;
   }
 
   @Override
-  @Nullable
+  public boolean containsTypeVar (@Nullable final JTypeVar aVar)
+  {
+    return m_aBoundClass.containsTypeVar (aVar);
+  }
+
+  @NonNull
+  public EWildcardBoundMode boundMode ()
+  {
+    return m_eBoundMode;
+  }
+
+  @Override
+  @NonNull
   public String name ()
   {
-    return m_sName;
+    return m_eBoundMode.declarationTokens () + m_aBoundClass.name ();
   }
 
   @Override
   @NonNull
   public String fullName ()
   {
-    throw new JErrorClassUsedException (m_sMessage);
+    return m_eBoundMode.declarationTokens () + m_aBoundClass.fullName ();
   }
 
   @Override
-  @NonNull
+  @Nullable
   public JPackage _package ()
   {
-    throw new JErrorClassUsedException (m_sMessage);
+    return null;
   }
+
+  /**
+   * Returns the class bound of this variable.
+   * <p>
+   * If no bound is given, this method returns {@link Object}.
+   */
 
   @Override
-  @NonNull
   public AbstractJClass _extends ()
   {
-    throw new JErrorClassUsedException (m_sMessage);
+    return m_eBoundMode == EWildcardBoundMode.EXTENDS ? m_aBoundClass : _package ().owner ().ref (Object.class);
   }
 
+  /**
+   * Returns the interface bounds of this variable.
+   */
   @Override
   @NonNull
   public Iterator <AbstractJClass> _implements ()
   {
-    throw new JErrorClassUsedException (m_sMessage);
+    return m_aBoundClass._implements ();
   }
 
   @Override
@@ -136,13 +158,7 @@ public class JErrorClass extends AbstractJClass
   @Override
   public boolean isError ()
   {
-    return true;
-  }
-
-  @NonNull
-  public String getMessage ()
-  {
-    return m_sMessage;
+    return m_aBoundClass.isError ();
   }
 
   @Override
@@ -150,6 +166,21 @@ public class JErrorClass extends AbstractJClass
   protected AbstractJClass substituteParams (@NonNull final JTypeVar [] aVariables,
                                              @NonNull final List <? extends AbstractJClass> aBindings)
   {
-    return this;
+    final AbstractJClass nb = m_aBoundClass.substituteParams (aVariables, aBindings);
+    if (nb == m_aBoundClass)
+      return this;
+    return new JTypeWildcard (nb, EWildcardBoundMode.EXTENDS);
+  }
+
+  @Override
+  public void generate (@NonNull final IJFormatter f)
+  {
+    if (m_aBoundClass._extends () == null)
+    {
+      // instead of "? extends Object" or "? super Object"
+      f.print ("?");
+    }
+    else
+      f.print (m_eBoundMode.declarationTokens ()).generable (m_aBoundClass);
   }
 }

@@ -57,11 +57,11 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.JAnnotationUse;
-import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JDocComment;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.resources.AbstractJResourceFile;
 import com.helger.jcodemodel.components.resources.JResourceDir;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.writer.ProgressCodeWriter.IProgressTracker;
 
 /**

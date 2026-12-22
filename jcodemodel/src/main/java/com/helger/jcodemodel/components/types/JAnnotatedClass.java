@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components;
+package com.helger.jcodemodel.components.types;
 
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
@@ -51,6 +51,9 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.IJAnnotatable;
+import com.helger.jcodemodel.components.JAnnotationUse;
+import com.helger.jcodemodel.components.JPackage;
 
 /**
  * Represents a type with type-use annotations (Java 8+, JSR 308).
@@ -297,7 +300,7 @@ public class JAnnotatedClass extends AbstractJClass
   }
 
   @Override
-  void printLink (@NonNull final IJFormatter f)
+  public void printLink (@NonNull final IJFormatter f)
   {
     m_aBasis.printLink (f);
   }

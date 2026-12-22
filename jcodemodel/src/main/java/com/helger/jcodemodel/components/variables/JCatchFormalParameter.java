@@ -46,8 +46,8 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJClass;
 import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.types.AbstractJClass;
 
 ///
 ///  A variable that is declared in a catch block

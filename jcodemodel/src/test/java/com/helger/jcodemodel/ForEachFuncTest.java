@@ -45,11 +45,11 @@ import java.util.List;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.AbstractJClass;
-import com.helger.jcodemodel.components.JDefinedClass;
 import com.helger.jcodemodel.components.JForEach;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
