@@ -53,10 +53,15 @@ import java.util.Map;
 import org.junit.Assert;
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.resources.JTextFile;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.EClassType;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JCaseSensitivityChangeException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;
-import com.helger.jcodemodel.fmt.JTextFile;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 import com.helger.jcodemodel.util.EFileSystemConvention;
 import com.helger.jcodemodel.util.IFileSystemConvention;

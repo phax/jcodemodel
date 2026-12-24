@@ -16,8 +16,8 @@ package com.helger.jcodemodel.tests.basic;
 
 import javax.annotation.processing.Generated;
 
-import com.helger.jcodemodel.JPackage;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM

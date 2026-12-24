@@ -44,10 +44,10 @@ import static org.junit.Assert.assertSame;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.AbstractJType;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JMethod;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 
 /**
  * Test for https://github.com/phax/jcodemodel/issues/58

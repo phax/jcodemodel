@@ -14,13 +14,13 @@
  */
 package com.helger.jcodemodel.tests.lazy;
 
-import com.helger.jcodemodel.IJExpression;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JPackage;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.IJExpression;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.patterns.JLazy;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
-import com.helger.jcodemodel.patterns.JLazy;
 
 @TestJCM
 public class JLazyTestGen {

@@ -13,12 +13,12 @@
  */
 package com.helger.jcodemodel.examples.plugin.csv.redirect;
 
-import com.helger.jcodemodel.AbstractJClass;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.JBlock;
-import com.helger.jcodemodel.JCatchBlock;
-import com.helger.jcodemodel.JOp;
-import com.helger.jcodemodel.vars.JCatchFormalParameter;
+import com.helger.jcodemodel.components.expressions.JOp;
+import com.helger.jcodemodel.components.statements.JBlock;
+import com.helger.jcodemodel.components.statements.JCatchBlock;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.variables.JCatchFormalParameter;
 
 public class Redirected {
     private ABC abc;

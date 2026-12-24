@@ -24,8 +24,8 @@ import java.util.regex.Pattern;
 
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.AbstractJType;
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.components.AbstractJType;
 
 public sealed interface IFlatStructRecord
 {

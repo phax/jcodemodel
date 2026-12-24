@@ -49,9 +49,13 @@ import java.lang.annotation.Target;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JAnnotationUse;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
-import com.helger.jcodemodel.vars.JFieldVar;
 import com.helger.jcodemodel.writer.JCMWriter;
 /**
  * Unit test for class {@link JAnnotationUse}.

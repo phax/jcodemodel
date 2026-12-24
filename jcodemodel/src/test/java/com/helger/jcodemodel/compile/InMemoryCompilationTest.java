@@ -58,11 +58,11 @@ import org.junit.Test;
 
 import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.fmt.JTextFile;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.resources.JTextFile;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.writer.JCMWriter;
 
 public final class InMemoryCompilationTest

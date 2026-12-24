@@ -50,7 +50,7 @@ import org.junit.Test;
 
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.fmt.JTextFile;
+import com.helger.jcodemodel.components.resources.JTextFile;
 import com.helger.jcodemodel.writer.JCMWriter;
 import com.helger.jcodemodel.writer.SingleStreamCodeWriter;
 

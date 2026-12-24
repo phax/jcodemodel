@@ -43,6 +43,8 @@ package com.helger.jcodemodel.patterns;
 import org.junit.Assert;
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.patterns.JLazy;
+
 public class JLazyTest
 {
   @Test
