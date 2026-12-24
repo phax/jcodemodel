@@ -44,12 +44,12 @@ import static org.junit.Assert.*;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.JBlock;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
-import com.helger.jcodemodel.components.expressions.JInvocation;
 import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
+import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.statements.JBlock;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;

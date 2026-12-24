@@ -51,9 +51,8 @@ import com.helger.annotation.Nonnegative;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.JLambdaBlock;
-import com.helger.jcodemodel.components.JLambdaParam;
 import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
+import com.helger.jcodemodel.components.statements.JLambdaBlock;
 
 /**
  * This is a single Java 8 lambda expression. It consists of 0-n parameters and a body statement.

@@ -46,9 +46,9 @@ import com.helger.jcodemodel.components.expressions.JArrayCompRef;
 import com.helger.jcodemodel.components.expressions.JCast;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
-import com.helger.jcodemodel.components.expressions.JInvocation;
 import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.expressions.JOp;
+import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

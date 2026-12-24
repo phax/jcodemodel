@@ -55,6 +55,7 @@ import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JJavaName;
 import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.expressions.IJAssignmentTarget;
 import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.IJModified;

@@ -48,6 +48,7 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.AbstractJType;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

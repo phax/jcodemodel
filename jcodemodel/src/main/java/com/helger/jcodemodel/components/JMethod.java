@@ -61,6 +61,7 @@ import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
+import com.helger.jcodemodel.components.statements.JBlock;
 import com.helger.jcodemodel.components.types.AbstractJClass;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JArgVar;

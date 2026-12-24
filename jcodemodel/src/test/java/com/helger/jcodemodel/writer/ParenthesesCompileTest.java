@@ -72,6 +72,7 @@ import com.helger.jcodemodel.compile.MemoryCodeWriter;
 import com.helger.jcodemodel.components.*;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JLambda;
+import com.helger.jcodemodel.components.expressions.JLambdaParam;
 import com.helger.jcodemodel.components.expressions.JOp;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.types.JDefinedClass;

@@ -43,6 +43,7 @@ package com.helger.jcodemodel.components;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.components.expressions.AnnotationValueFullClass;
+import com.helger.jcodemodel.components.expressions.JEnumConstantExpr;
 
 /**
  * Things that can be values of an annotation element and have an owning code model (see

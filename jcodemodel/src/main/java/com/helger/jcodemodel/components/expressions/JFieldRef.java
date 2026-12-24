@@ -50,7 +50,6 @@ import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.AbstractJType;
-import com.helger.jcodemodel.components.IJAssignmentTarget;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.IJOwnedMaybe;

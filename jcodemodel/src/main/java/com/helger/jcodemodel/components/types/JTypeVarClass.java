@@ -44,7 +44,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.expressions.JInvocation;
+import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 
 /**
  * A special type variable that is used inside {@link JInvocation} objects if the parameter type is

@@ -58,6 +58,7 @@ import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.patterns.JLazy;
+import com.helger.jcodemodel.components.statements.JBlock;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.writer.JFormatter;
