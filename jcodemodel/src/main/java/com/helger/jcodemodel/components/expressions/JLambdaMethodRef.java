@@ -45,7 +45,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
@@ -60,7 +60,7 @@ import com.helger.jcodemodel.components.variables.JVar;
 public class JLambdaMethodRef implements IJExpression
 {
   private final boolean m_bStatic;
-  private final AbstractJType m_aType;
+  private final AJTypeUse m_aType;
   private final JVar m_aVar;
   private final IJExpression m_aLhsExpr;
   private final JMethod m_aMethod;
@@ -97,7 +97,7 @@ public class JLambdaMethodRef implements IJExpression
    * @param sMethod
    *        Name of the static method to reference. May neither be <code>null</code> nor empty.
    */
-  public JLambdaMethodRef (@NonNull final AbstractJType aType, @NonNull final String sMethod)
+  public JLambdaMethodRef (@NonNull final AJTypeUse aType, @NonNull final String sMethod)
   {
     ValueEnforcer.notNull (aType, "Type");
     ValueEnforcer.notEmpty (sMethod, "Method");
@@ -214,7 +214,7 @@ public class JLambdaMethodRef implements IJExpression
    *         JInvocation.
    */
   @Nullable
-  public AbstractJType type ()
+  public AJTypeUse type ()
   {
     return m_aType;
   }
@@ -280,7 +280,7 @@ public class JLambdaMethodRef implements IJExpression
    * @since 3.2.4
    */
   @NonNull
-  public static JLambdaMethodRef createForNew (@NonNull final AbstractJType aType)
+  public static JLambdaMethodRef createForNew (@NonNull final AJTypeUse aType)
   {
     return new JLambdaMethodRef (aType, "new");
   }

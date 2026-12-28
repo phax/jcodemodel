@@ -58,7 +58,7 @@ import com.helger.jcodemodel.components.JPackage;
 /**
  * Represents a type with type-use annotations (Java 8+, JSR 308).
  * <p>
- * This class wraps an {@link AbstractJClass} and adds type-use annotations that are rendered
+ * This class wraps an {@link AReferenceUse} and adds type-use annotations that are rendered
  * directly before the type name. This enables generating code like:
  * 
  * <pre>
@@ -70,13 +70,13 @@ import com.helger.jcodemodel.components.JPackage;
  * <ul>
  * <li>{@link IJAnnotatable#annotate(Class)} adds annotations to <em>declarations</em> (the field,
  * method, or class itself). Example: {@code @NotNull private List<String> items;}</li>
- * <li>{@link AbstractJClass#annotated(Class)} creates a new <em>type</em> with embedded
+ * <li>{@link AReferenceUse#annotated(Class)} creates a new <em>type</em> with embedded
  * annotations. Example: {@code private List<@NotNull String> items;}</li>
  * </ul>
  * <p>
  * <b>Annotations with parameters:</b>
  * <p>
- * For annotations that require parameters, use {@link AbstractJClass#annotated(JAnnotationUse)}:
+ * For annotations that require parameters, use {@link AReferenceUse#annotated(JAnnotationUse)}:
  * 
  * <pre>
  * JAnnotationUse sizeAnnotation = new JAnnotationUse (codeModel.ref (Size.class));
@@ -85,17 +85,17 @@ import com.helger.jcodemodel.components.JPackage;
  * // Generates: @Size(min = 1, max = 10) String
  * </pre>
  * <p>
- * Use {@link AbstractJClass#annotated(Class)}, {@link AbstractJClass#annotated(AbstractJClass)}, or
- * {@link AbstractJClass#annotated(JAnnotationUse)} to create instances of this class.
+ * Use {@link AReferenceUse#annotated(Class)}, {@link AReferenceUse#annotated(AReferenceUse)}, or
+ * {@link AReferenceUse#annotated(JAnnotationUse)} to create instances of this class.
  *
  * @since 4.2.0
  */
-public class JAnnotatedClass extends AbstractJClass
+public class JAnnotatedClass extends AReferenceUse
 {
   /**
    * The wrapped class that this annotation applies to.
    */
-  private final AbstractJClass m_aBasis;
+  private final AReferenceUse m_aBasis;
 
   /**
    * The type-use annotations to be rendered before the type.
@@ -110,7 +110,7 @@ public class JAnnotatedClass extends AbstractJClass
    * @param aAnnotation
    *        The annotation to apply. May not be <code>null</code>.
    */
-  public JAnnotatedClass (@NonNull final AbstractJClass aBasis, @NonNull final JAnnotationUse aAnnotation)
+  public JAnnotatedClass (@NonNull final AReferenceUse aBasis, @NonNull final JAnnotationUse aAnnotation)
   {
     this (aBasis, Collections.singletonList (aAnnotation));
   }
@@ -123,7 +123,7 @@ public class JAnnotatedClass extends AbstractJClass
    * @param aAnnotations
    *        The annotations to apply. May not be <code>null</code> or empty.
    */
-  public JAnnotatedClass (@NonNull final AbstractJClass aBasis, @NonNull final List <JAnnotationUse> aAnnotations)
+  public JAnnotatedClass (@NonNull final AReferenceUse aBasis, @NonNull final List <JAnnotationUse> aAnnotations)
   {
     super (aBasis.owner ());
     ValueEnforcer.notNull (aBasis, "Basis");
@@ -136,7 +136,7 @@ public class JAnnotatedClass extends AbstractJClass
    * @return The underlying class without annotations.
    */
   @NonNull
-  public AbstractJClass basis ()
+  public AReferenceUse basis ()
   {
     return m_aBasis;
   }
@@ -159,7 +159,7 @@ public class JAnnotatedClass extends AbstractJClass
 
   @Override
   @NonNull
-  public JAnnotatedClass annotated (@NonNull final AbstractJClass aClazz)
+  public JAnnotatedClass annotated (@NonNull final AReferenceUse aClazz)
   {
     final List <JAnnotationUse> newAnnotations = new ArrayList <> (m_aAnnotations);
     newAnnotations.add (new JAnnotationUse (aClazz));
@@ -202,14 +202,14 @@ public class JAnnotatedClass extends AbstractJClass
 
   @Override
   @Nullable
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
     return m_aBasis._extends ();
   }
 
   @Override
   @NonNull
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
     return m_aBasis._implements ();
   }
@@ -240,14 +240,14 @@ public class JAnnotatedClass extends AbstractJClass
 
   @Override
   @Nullable
-  public JPrimitiveType getPrimitiveType ()
+  public JPrimitiveUse getPrimitiveType ()
   {
     return m_aBasis.getPrimitiveType ();
   }
 
   @Override
   @NonNull
-  public AbstractJClass erasure ()
+  public AReferenceUse erasure ()
   {
     return m_aBasis.erasure ();
   }
@@ -260,7 +260,7 @@ public class JAnnotatedClass extends AbstractJClass
 
   @Override
   @NonNull
-  public List <? extends AbstractJClass> getTypeParameters ()
+  public List <? extends AReferenceUse> getTypeParameters ()
   {
     return m_aBasis.getTypeParameters ();
   }
@@ -274,16 +274,16 @@ public class JAnnotatedClass extends AbstractJClass
 
   @Override
   @Nullable
-  public AbstractJClass outer ()
+  public AReferenceUse outer ()
   {
     return m_aBasis.outer ();
   }
 
   @Override
-  protected AbstractJClass substituteParams (@NonNull final JTypeVar [] aVariables,
-                                             @NonNull final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+                                             @NonNull final List <? extends AReferenceUse> aBindings)
   {
-    final AbstractJClass newBasis = m_aBasis.substituteParams (aVariables, aBindings);
+    final AReferenceUse newBasis = m_aBasis.substituteParams (aVariables, aBindings);
     if (newBasis == m_aBasis)
       return this;
     return new JAnnotatedClass (newBasis, m_aAnnotations);

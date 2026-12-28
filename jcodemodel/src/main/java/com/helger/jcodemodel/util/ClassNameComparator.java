@@ -45,14 +45,14 @@ import java.util.Comparator;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 
 /**
- * Comparator object that sorts {@link AbstractJClass}es in the order of their names.
+ * Comparator object that sorts {@link AReferenceUse}es in the order of their names.
  *
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public final class ClassNameComparator implements Comparator <AbstractJClass>, Serializable
+public final class ClassNameComparator implements Comparator <AReferenceUse>, Serializable
 {
   private static final ClassNameComparator INSTANCE = new ClassNameComparator ();
 
@@ -71,7 +71,7 @@ public final class ClassNameComparator implements Comparator <AbstractJClass>, S
    * conventional way for readability.
    */
   @Override
-  public int compare (@NonNull final AbstractJClass aObj1, @NonNull final AbstractJClass aObj2)
+  public int compare (@NonNull final AReferenceUse aObj1, @NonNull final AReferenceUse aObj2)
   {
     if (aObj1.isError () && aObj2.isError ())
       return 0;

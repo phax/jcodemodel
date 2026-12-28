@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**
@@ -85,7 +85,7 @@ public class JDocComment extends JCommentPart implements IJGenerable, IJOwned
   /**
    * list of @throws tags
    */
-  private final Map <AbstractJClass, JCommentPart> m_aAtThrows = new LinkedHashMap <> ();
+  private final Map <AReferenceUse, JCommentPart> m_aAtThrows = new LinkedHashMap <> ();
 
   /**
    * Other comment tags (like @author, @deprecated, @since, @version etc.)
@@ -248,7 +248,7 @@ public class JDocComment extends JCommentPart implements IJGenerable, IJOwned
    * @return New {@link JCommentPart}
    */
   @NonNull
-  public JCommentPart addThrows (@NonNull final AbstractJClass aException)
+  public JCommentPart addThrows (@NonNull final AReferenceUse aException)
   {
     return m_aAtThrows.computeIfAbsent (aException, k -> new JCommentPart ());
   }
@@ -260,7 +260,7 @@ public class JDocComment extends JCommentPart implements IJGenerable, IJOwned
   }
 
   @Nullable
-  public JCommentPart removeThrows (@Nullable final AbstractJClass aException)
+  public JCommentPart removeThrows (@Nullable final AReferenceUse aException)
   {
     return m_aAtThrows.remove (aException);
   }
@@ -277,7 +277,7 @@ public class JDocComment extends JCommentPart implements IJGenerable, IJOwned
   }
 
   @Nullable
-  public JCommentPart getThrows (@Nullable final AbstractJClass aException)
+  public JCommentPart getThrows (@Nullable final AReferenceUse aException)
   {
     return m_aAtThrows.get (aException);
   }
@@ -435,7 +435,7 @@ public class JDocComment extends JCommentPart implements IJGenerable, IJOwned
         f.print (sIndent + "@return").newline ();
         m_aAtReturn.format (f, sIndentLarge);
       }
-      for (final Map.Entry <AbstractJClass, JCommentPart> aEntry : m_aAtThrows.entrySet ())
+      for (final Map.Entry <AReferenceUse, JCommentPart> aEntry : m_aAtThrows.entrySet ())
       {
         f.print (sIndent + "@throws ").type (aEntry.getKey ()).newline ();
         aEntry.getValue ().format (f, sIndentLarge);

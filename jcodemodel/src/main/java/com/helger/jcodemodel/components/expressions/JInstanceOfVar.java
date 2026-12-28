@@ -43,11 +43,11 @@ package com.helger.jcodemodel.components.expressions;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.variables.JPatternVar;
 
-/// Represents whether an [IJExpression] is instance of a [AbstractJType], to use it as a
+/// Represents whether an [IJExpression] is instance of a [AJTypeUse], to use it as a
 /// [JPatternVar] afterwards.
 /// 
 /// eg in
@@ -69,7 +69,7 @@ public class JInstanceOfVar implements IJExpression
   private final JPatternVar m_aVar;
 
   public JInstanceOfVar (@NonNull final IJExpression expr,
-                         @NonNull final AbstractJType type,
+                         @NonNull final AJTypeUse type,
                          @NonNull final String name)
   {
     m_aExpr = expr;

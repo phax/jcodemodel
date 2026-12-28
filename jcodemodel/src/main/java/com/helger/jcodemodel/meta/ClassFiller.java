@@ -54,9 +54,9 @@ import javax.lang.model.type.TypeMirror;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JMethod;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.types.JTypeVar;
 import com.helger.jcodemodel.components.variables.JVar;
@@ -91,17 +91,17 @@ class ClassFiller
       environment.put (typeVariable.name (), typeVariable);
       for (final TypeMirror type : parameter.getBounds ())
       {
-        typeVariable.bound ((AbstractJClass) m_aModelsAdapter.toJType (type, environment));
+        typeVariable.bound ((AReferenceUse) m_aModelsAdapter.toJType (type, environment));
       }
     }
     final TypeMirror superclass = element.getSuperclass ();
     if (superclass != null && superclass.getKind () != TypeKind.NONE)
     {
-      m_aNewClass._extends ((AbstractJClass) m_aModelsAdapter.toJType (superclass, environment));
+      m_aNewClass._extends ((AReferenceUse) m_aModelsAdapter.toJType (superclass, environment));
     }
     for (final TypeMirror iface : element.getInterfaces ())
     {
-      m_aNewClass._implements ((AbstractJClass) m_aModelsAdapter.toJType (iface, environment));
+      m_aNewClass._implements ((AReferenceUse) m_aModelsAdapter.toJType (iface, environment));
     }
     for (final Element enclosedElement : element.getEnclosedElements ())
     {
@@ -127,13 +127,13 @@ class ClassFiller
             methodEnvironment.put (typeVariable.name (), typeVariable);
             for (final TypeMirror type : parameter.getBounds ())
             {
-              typeVariable.bound ((AbstractJClass) m_aModelsAdapter.toJType (type, methodEnvironment));
+              typeVariable.bound ((AReferenceUse) m_aModelsAdapter.toJType (type, methodEnvironment));
             }
           }
           method.type (m_aModelsAdapter.toJType (executable.getReturnType (), methodEnvironment));
           for (final TypeMirror type : executable.getThrownTypes ())
           {
-            final AbstractJClass throwable = (AbstractJClass) m_aModelsAdapter.toJType (type, methodEnvironment);
+            final AReferenceUse throwable = (AReferenceUse) m_aModelsAdapter.toJType (type, methodEnvironment);
             method._throws (throwable);
           }
           final List <? extends VariableElement> parameters = executable.getParameters ();
@@ -142,7 +142,7 @@ class ClassFiller
           {
             final String parameterName = variable.getSimpleName ().toString ();
             final TypeMirror parameterTypeMirror = variable.asType ();
-            final AbstractJType parameterType = m_aModelsAdapter.toJType (parameterTypeMirror, methodEnvironment);
+            final AJTypeUse parameterType = m_aModelsAdapter.toJType (parameterTypeMirror, methodEnvironment);
             JVar param;
             if (executable.isVarArgs () && n == parameters.size () - 1)
             {

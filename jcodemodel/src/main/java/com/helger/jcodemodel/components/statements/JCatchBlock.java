@@ -45,7 +45,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IJGenerable;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JCatchFormalParameter;
 
 /**
@@ -57,13 +57,13 @@ public class JCatchBlock implements IJGenerable
   private final JCatchFormalParameter m_aVar;
   private final JBlock m_aBody = new JBlock ();
 
-  public JCatchBlock (@NonNull final AbstractJClass aException)
+  public JCatchBlock (@NonNull final AReferenceUse aException)
   {
     m_aVar = new JCatchFormalParameter (true, aException, "ex");
   }
 
   @NonNull
-  public AbstractJClass exception ()
+  public AReferenceUse exception ()
   {
     return m_aVar.type ();
   }

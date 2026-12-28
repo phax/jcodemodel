@@ -40,10 +40,13 @@
  */
 package com.helger.jcodemodel.components.types;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Set;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -52,17 +55,53 @@ import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.IJClassContainer;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.modifiers.EMod;
+import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
+import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 /**
- * A special {@link AbstractJClass} that represents an unknown class (except its name.)
+ * A special {@link AReferenceUse} that represents an unknown class (except its name.)
  *
  * @author Kohsuke Kawaguchi
  * @see JCodeModel#directClass(String)
  */
-public class JDirectClass extends AbstractJClassContainer <JDirectClass>
+public class JDirectClass extends AReferenceUse implements IJClassContainer <JDirectClass>
 {
   private final String m_sFullName;
+
+  /**
+   * Name of this class. <code>null</code> if anonymous.
+   */
+  private final String m_sName;
+
+  /**
+   * If this is a package-member class, this is {@link JPackage}. If this is a nested class, this is
+   * {@link AbstractJClassContainer}. If this is an anonymous class, this constructor shouldn't be
+   * used.
+   */
+  private final IJClassContainer <?> m_aOuter;
+
+  /**
+   * Default value is class or interface or annotationTypeDeclaration or enum
+   */
+  private final EClassType m_eClassType;
+
+  /**
+   * Nested classes as a map from name to a defined class. The name is all capitalized in a case
+   * sensitive file system to avoid conflicts. Lazily created to save footprint.
+   */
+  protected Map <String, JDirectClass> m_aClasses;
+
+  public JDirectClass (@NonNull final JCodeModel aOwner,
+                          @Nullable final IJClassContainer <?> aOuter,
+                          @NonNull final EClassType eClassType,
+                          @NonNull final String sFullName)
+  {
+    super (aOwner);
+    m_aOuter = aOuter;
+    m_eClassType = eClassType;
+    m_sName = _getName (sFullName);
+    m_sFullName = sFullName;
+  }
 
   @NonNull
   private static String _getName (@NonNull final String sFullName)
@@ -73,20 +112,53 @@ public class JDirectClass extends AbstractJClassContainer <JDirectClass>
     return sFullName.substring (nLast + 1);
   }
 
-  public JDirectClass (@NonNull final JCodeModel aOwner,
-                          @Nullable final IJClassContainer <?> aOuter,
-                          @NonNull final EClassType eClassType,
-                          @NonNull final String sFullName)
+  @NonNull
+  public final IJClassContainer <?> parentContainer ()
   {
-    super (aOwner, aOuter, eClassType, _getName (sFullName));
-    m_sFullName = sFullName;
+    return m_aOuter;
+  }
+
+  public final JPackage getPackage ()
+  {
+    return parentContainer ().getPackage ();
+  }
+
+  @Override
+  @Nullable
+  public final AReferenceUse outer ()
+  {
+    if (m_aOuter != null && m_aOuter.isClass ())
+      return (AReferenceUse) m_aOuter;
+    return null;
+  }
+
+  @NonNull
+  public final EClassType getClassType ()
+  {
+    return m_eClassType;
+  }
+
+  @Override
+  public final boolean isInterface ()
+  {
+    return m_eClassType == EClassType.INTERFACE;
+  }
+
+  /**
+   * This method indicates if the interface is an annotationTypeDeclaration
+   *
+   * @return <code>true</code> if this an annotation type declaration
+   */
+  public final boolean isAnnotationTypeDeclaration ()
+  {
+    return m_eClassType == EClassType.ANNOTATION_TYPE_DECL;
   }
 
   @Override
   @NonNull
   public String name ()
   {
-    return super.name ();
+    return m_sName;
   }
 
   /**
@@ -96,8 +168,8 @@ public class JDirectClass extends AbstractJClassContainer <JDirectClass>
   @NonNull
   public String fullName ()
   {
-    if (getOuter () instanceof AbstractJClassContainer <?>)
-      return ((AbstractJClassContainer <?>) getOuter ()).fullName () + '.' + m_sFullName;
+    if (parentContainer () instanceof AReferenceUse aru)
+      return aru.fullName () + '.' + m_sFullName;
 
     // The fully qualified name was already provided in the ctor
     return m_sFullName;
@@ -107,11 +179,11 @@ public class JDirectClass extends AbstractJClassContainer <JDirectClass>
   @NonNull
   public JPackage _package ()
   {
-    final IJClassContainer <?> aOuter = getOuter ();
-    if (aOuter instanceof AbstractJClassContainer <?>)
-      return ((AbstractJClassContainer <?>) aOuter)._package ();
-    if (aOuter instanceof JPackage)
-      return (JPackage) aOuter;
+    final IJClassContainer <?> aOuter = parentContainer ();
+    if (aOuter instanceof AReferenceUse aru)
+      return aru._package ();
+    if (aOuter instanceof JPackage jp)
+      return jp;
 
     // No package present - use name based analysis
     final String sFullName = fullName ();
@@ -123,16 +195,16 @@ public class JDirectClass extends AbstractJClassContainer <JDirectClass>
 
   @Override
   @NonNull
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
     return owner ().ref (Object.class);
   }
 
   @Override
   @NonNull
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
-    return Collections.<AbstractJClass> emptyList ().iterator ();
+    return Collections.<AReferenceUse> emptyList ().iterator ();
   }
 
   @Override
@@ -143,17 +215,64 @@ public class JDirectClass extends AbstractJClassContainer <JDirectClass>
 
   @Override
   @NonNull
-  protected AbstractJClass substituteParams (final JTypeVar [] aVariables,
-                                             final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (final JTypeVar [] aVariables,
+                                             final List <? extends AReferenceUse> aBindings)
   {
     return this;
   }
 
-  @Override
   @NonNull
   protected JDirectClass createInnerClass (final int nMods, final EClassType eClassType, final String sName)
   {
     return new JDirectClass (owner (), this, eClassType, sName);
+  }
+
+  public final boolean isClass ()
+  {
+    return true;
+  }
+
+  public final boolean isPackage ()
+  {
+    return false;
+  }
+
+  @NonNull
+  public final JDirectClass _class (final int nMods, @NonNull final String sName, @NonNull final EClassType eClassType)
+                                                                                                                     throws JCodeModelException
+  {
+    final String sRealName;
+    if (owner ().getFileSystemConvention ().isCaseSensistive ())
+      sRealName = sName;
+    else
+      sRealName = sName.toUpperCase (Locale.ROOT);
+
+    // Existing class?
+    if (m_aClasses != null)
+    {
+      final JDirectClass aExistingClass = m_aClasses.get (sRealName);
+      if (aExistingClass != null)
+        throw new JClassAlreadyExistsException (aExistingClass);
+    }
+    else
+      m_aClasses = new TreeMap <> ();
+
+    // Create and add inner class
+    final JDirectClass c = createInnerClass (nMods, eClassType, sName);
+    m_aClasses.put (sRealName, c);
+    return c;
+  }
+
+  /**
+   * Returns an iterator that walks the nested classes defined in this class. Don't modify the
+   * returned collection!
+   */
+  @NonNull
+  public final Collection <JDirectClass> classes ()
+  {
+    if (m_aClasses == null)
+      return Collections.emptyList ();
+    return m_aClasses.values ();
   }
 
   @Override
@@ -173,29 +292,5 @@ public class JDirectClass extends AbstractJClassContainer <JDirectClass>
   public int hashCode ()
   {
     return new HashCodeGenerator (this).append (m_sFullName).getHashCode ();
-  }
-
-  @Override
-  public JDirectClass emod (EMod emod, EMod... emods)
-  {
-    return this;
-  }
-
-  @Override
-  public JDirectClass removeEMod (EMod... emods)
-  {
-    return this;
-  }
-
-  @Override
-  public Set <EMod> emods ()
-  {
-    return Set.of ();
-  }
-
-  @Override
-  public boolean isEMod (EMod... emods)
-  {
-    return emods == null || emods.length == 0;
   }
 }

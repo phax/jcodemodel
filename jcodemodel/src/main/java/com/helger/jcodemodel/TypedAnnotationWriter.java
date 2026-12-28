@@ -54,7 +54,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.base.reflection.GenericReflection;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJAnnotatable;
 import com.helger.jcodemodel.components.JAnnotationArrayMember;
 import com.helger.jcodemodel.components.JAnnotationUse;
@@ -154,7 +154,7 @@ public class TypedAnnotationWriter <ANNOTYPE extends Annotation, WRITERTYPE exte
 
     // scalar value
 
-    if (arg instanceof final AbstractJType targ)
+    if (arg instanceof final AJTypeUse targ)
     {
       _checkType (Class.class, rt);
       if (m.getDefaultValue () != null)
@@ -227,7 +227,7 @@ public class TypedAnnotationWriter <ANNOTYPE extends Annotation, WRITERTYPE exte
     }
 
     // primitive
-    if (arg instanceof final AbstractJType x)
+    if (arg instanceof final AJTypeUse x)
     {
       _checkType (Class.class, aItemType);
       m.param (x);

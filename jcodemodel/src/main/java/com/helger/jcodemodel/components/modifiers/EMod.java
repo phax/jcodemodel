@@ -54,7 +54,7 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JAnnotatedClass;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.types.JNarrowedClass;
@@ -266,14 +266,14 @@ public enum EMod
   }
 
   /**
-   * test whether this mod is present. The {@link AbstractJClass} is tested as instance of defined,
+   * test whether this mod is present. The {@link AReferenceUse} is tested as instance of defined,
    * referenced, annotated, narrowed class.
    *
    * @param ajc
    *        Abstract class
    * @return Otherwise returns false.
    */
-  public boolean isPresent (final @Nullable AbstractJClass ajc)
+  public boolean isPresent (final @Nullable AReferenceUse ajc)
   {
     if (ajc instanceof final JDefinedClass jdc)
     {

@@ -58,28 +58,28 @@ import com.helger.jcodemodel.components.JPackage;
  *
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JNarrowedClass extends AbstractJClass
+public class JNarrowedClass extends AReferenceUse
 {
   /**
    * A generic class with type parameters.
    */
-  private final AbstractJClass m_aBasis;
+  private final AReferenceUse m_aBasis;
   /**
    * Arguments to those parameters.
    */
-  private final List <? extends AbstractJClass> m_aArgs;
+  private final List <? extends AReferenceUse> m_aArgs;
 
-  public JNarrowedClass (@NonNull final AbstractJClass aBasis, @NonNull final AbstractJClass aArg)
+  public JNarrowedClass (@NonNull final AReferenceUse aBasis, @NonNull final AReferenceUse aArg)
   {
     this (aBasis, Collections.singletonList (aArg));
   }
 
-  public JNarrowedClass (@NonNull final AbstractJClass aBasis, @NonNull final AbstractJClass [] aArgs)
+  public JNarrowedClass (@NonNull final AReferenceUse aBasis, @NonNull final AReferenceUse [] aArgs)
   {
     this (aBasis, Arrays.asList (aArgs));
   }
 
-  public JNarrowedClass (@NonNull final AbstractJClass aBasis, @NonNull final List <? extends AbstractJClass> aArgs)
+  public JNarrowedClass (@NonNull final AReferenceUse aBasis, @NonNull final List <? extends AReferenceUse> aArgs)
   {
     super (aBasis.owner ());
     ValueEnforcer.isFalse (aBasis instanceof JNarrowedClass, () -> "aBasis may not be a narrowed class: " + aBasis);
@@ -93,35 +93,35 @@ public class JNarrowedClass extends AbstractJClass
   {
     if (m_aBasis.containsTypeVar (aVar))
       return true;
-    for (final AbstractJClass aArg : m_aArgs)
+    for (final AReferenceUse aArg : m_aArgs)
       if (aArg.containsTypeVar (aVar))
         return true;
     return false;
   }
 
   @NonNull
-  public AbstractJClass basis ()
+  public AReferenceUse basis ()
   {
     return m_aBasis;
   }
 
   @Override
-  public JNarrowedClass narrow (@NonNull final AbstractJClass aClazz)
+  public JNarrowedClass narrow (@NonNull final AReferenceUse aClazz)
   {
     ValueEnforcer.notNull (aClazz, "NarrowingClass");
 
-    final List <AbstractJClass> newArgs = new ArrayList <> (m_aArgs);
+    final List <AReferenceUse> newArgs = new ArrayList <> (m_aArgs);
     newArgs.add (aClazz);
     return new JNarrowedClass (m_aBasis, newArgs);
   }
 
   @Override
-  public JNarrowedClass narrow (@NonNull final AbstractJClass... aClazz)
+  public JNarrowedClass narrow (@NonNull final AReferenceUse... aClazz)
   {
     ValueEnforcer.notNull (aClazz, "NarrowingClass");
 
-    final List <AbstractJClass> newArgs = new ArrayList <> (m_aArgs);
-    for (final AbstractJClass aClass : aClazz)
+    final List <AReferenceUse> newArgs = new ArrayList <> (m_aArgs);
+    for (final AReferenceUse aClass : aClazz)
       newArgs.add (aClass);
     return new JNarrowedClass (m_aBasis, newArgs);
   }
@@ -132,7 +132,7 @@ public class JNarrowedClass extends AbstractJClass
     final StringBuilder buf = new StringBuilder ();
     buf.append (m_aBasis.name ()).append ('<');
     boolean bFirst = true;
-    for (final AbstractJClass c : m_aArgs)
+    for (final AReferenceUse c : m_aArgs)
     {
       if (bFirst)
         bFirst = false;
@@ -152,7 +152,7 @@ public class JNarrowedClass extends AbstractJClass
     buf.append (m_aBasis.fullName ());
     buf.append ('<');
     boolean bFirst = true;
-    for (final AbstractJClass c : m_aArgs)
+    for (final AReferenceUse c : m_aArgs)
     {
       if (bFirst)
         bFirst = false;
@@ -171,7 +171,7 @@ public class JNarrowedClass extends AbstractJClass
     buf.append (m_aBasis.binaryName ());
     buf.append ('<');
     boolean bFirst = true;
-    for (final AbstractJClass c : m_aArgs)
+    for (final AReferenceUse c : m_aArgs)
     {
       if (bFirst)
         bFirst = false;
@@ -195,7 +195,7 @@ public class JNarrowedClass extends AbstractJClass
     m_aBasis.printLink (f);
     f.print ("{@code <}");
     boolean bFirst = true;
-    for (final AbstractJClass c : m_aArgs)
+    for (final AReferenceUse c : m_aArgs)
     {
       if (bFirst)
         bFirst = false;
@@ -215,9 +215,9 @@ public class JNarrowedClass extends AbstractJClass
 
   @Override
   @Nullable
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
-    final AbstractJClass base = m_aBasis._extends ();
+    final AReferenceUse base = m_aBasis._extends ();
     if (base == null)
       return base;
     return base.substituteParams (m_aBasis.typeParams (), m_aArgs);
@@ -225,18 +225,18 @@ public class JNarrowedClass extends AbstractJClass
 
   @Override
   @NonNull
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
     return new Iterator <> ()
     {
-      private final Iterator <AbstractJClass> m_aCore = m_aBasis._implements ();
+      private final Iterator <AReferenceUse> m_aCore = m_aBasis._implements ();
 
       public void remove ()
       {
         m_aCore.remove ();
       }
 
-      public AbstractJClass next ()
+      public AReferenceUse next ()
       {
         return m_aCore.next ().substituteParams (m_aBasis.typeParams (), m_aArgs);
       }
@@ -250,7 +250,7 @@ public class JNarrowedClass extends AbstractJClass
 
   @Override
   @NonNull
-  public AbstractJClass erasure ()
+  public AReferenceUse erasure ()
   {
     return m_aBasis;
   }
@@ -278,7 +278,7 @@ public class JNarrowedClass extends AbstractJClass
   {
     if (m_aBasis.isError ())
       return true;
-    for (final AbstractJClass aClass : m_aArgs)
+    for (final AReferenceUse aClass : m_aArgs)
     {
       if (aClass.isError ())
         return true;
@@ -287,22 +287,22 @@ public class JNarrowedClass extends AbstractJClass
   }
 
   @Override
-  public List <? extends AbstractJClass> getTypeParameters ()
+  public List <? extends AReferenceUse> getTypeParameters ()
   {
     return m_aArgs;
   }
 
   @Override
-  protected AbstractJClass substituteParams (@NonNull final JTypeVar [] aVariables,
-                                             @NonNull final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+                                             @NonNull final List <? extends AReferenceUse> aBindings)
   {
-    final AbstractJClass b = m_aBasis.substituteParams (aVariables, aBindings);
+    final AReferenceUse b = m_aBasis.substituteParams (aVariables, aBindings);
     boolean bDifferent = b != m_aBasis;
 
-    final List <AbstractJClass> clazz = new ArrayList <> (m_aArgs.size ());
-    for (final AbstractJClass aClass : m_aArgs)
+    final List <AReferenceUse> clazz = new ArrayList <> (m_aArgs.size ());
+    for (final AReferenceUse aClass : m_aArgs)
     {
-      final AbstractJClass c = aClass.substituteParams (aVariables, aBindings);
+      final AReferenceUse c = aClass.substituteParams (aVariables, aBindings);
       clazz.add (c);
       bDifferent |= c != aClass;
     }

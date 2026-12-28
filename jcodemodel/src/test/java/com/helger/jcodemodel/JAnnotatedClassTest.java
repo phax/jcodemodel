@@ -54,7 +54,7 @@ import com.helger.jcodemodel.components.JAnnotationUse;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JAnnotatedClass;
 import com.helger.jcodemodel.components.types.JArrayClass;
 import com.helger.jcodemodel.components.types.JDefinedClass;
@@ -76,7 +76,7 @@ public final class JAnnotatedClassTest
   public void testSimpleTypeAnnotation () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (Deprecated.class);
 
     assertNotNull (annotatedString);
@@ -105,9 +105,9 @@ public final class JAnnotatedClassTest
   public void testAnnotatedTypeParameter () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (Deprecated.class);
-    final AbstractJClass listOfAnnotatedString = cm.ref (List.class).narrow (annotatedString);
+    final AReferenceUse listOfAnnotatedString = cm.ref (List.class).narrow (annotatedString);
 
     // Check generated output
     final String generated = CodeModelTestsHelper.generate (listOfAnnotatedString);
@@ -129,7 +129,7 @@ public final class JAnnotatedClassTest
   public void testMultipleTypeAnnotations () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (Deprecated.class).annotated (Override.class);
 
     assertEquals (2, annotatedString.annotations ().size ());
@@ -156,10 +156,10 @@ public final class JAnnotatedClassTest
     final JCodeModel cm = JCodeModel.createUnified ();
     final JDefinedClass testClass = cm._class ("com.example.Test");
 
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (Deprecated.class);
-    final AbstractJClass listType = cm.ref (List.class).narrow (annotatedString);
-    final AbstractJClass arrayListType = cm.ref (ArrayList.class).narrow (annotatedString);
+    final AReferenceUse listType = cm.ref (List.class).narrow (annotatedString);
+    final AReferenceUse arrayListType = cm.ref (ArrayList.class).narrow (annotatedString);
 
     testClass.field (JMod.PRIVATE, listType, "items", JExpr._new (arrayListType));
 
@@ -182,7 +182,7 @@ public final class JAnnotatedClassTest
   public void testErasure () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (Deprecated.class);
 
     assertEquals (stringClass, annotatedString.erasure ());
@@ -198,7 +198,7 @@ public final class JAnnotatedClassTest
   public void testBasis () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (Deprecated.class);
 
     assertEquals (stringClass, annotatedString.basis ());
@@ -216,7 +216,7 @@ public final class JAnnotatedClassTest
     final JCodeModel cm = JCodeModel.createUnified ();
 
     // Create List<String>
-    final AbstractJClass listOfString = cm.ref (List.class).narrow (String.class);
+    final AReferenceUse listOfString = cm.ref (List.class).narrow (String.class);
 
     // Annotate the whole List<String> type
     final JAnnotatedClass annotatedListOfString = listOfString.annotated (Deprecated.class);
@@ -249,10 +249,10 @@ public final class JAnnotatedClassTest
     final JAnnotatedClass annotatedInteger = cm.ref (Integer.class).annotated (Override.class);
 
     // List<@Override Integer>
-    final AbstractJClass listOfAnnotatedInteger = cm.ref (List.class).narrow (annotatedInteger);
+    final AReferenceUse listOfAnnotatedInteger = cm.ref (List.class).narrow (annotatedInteger);
 
     // Map<@Deprecated String, List<@Override Integer>>
-    final AbstractJClass mapType = cm.ref (java.util.Map.class).narrow (annotatedString, listOfAnnotatedInteger);
+    final AReferenceUse mapType = cm.ref (java.util.Map.class).narrow (annotatedString, listOfAnnotatedInteger);
 
     // Check generated output
     final String generated = CodeModelTestsHelper.generate (mapType);
@@ -277,9 +277,9 @@ public final class JAnnotatedClassTest
     final JCodeModel cm = JCodeModel.createUnified ();
     final JDefinedClass testClass = cm._class ("com.example.Test");
 
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (Deprecated.class);
-    final AbstractJClass listType = cm.ref (List.class).narrow (annotatedString);
+    final AReferenceUse listType = cm.ref (List.class).narrow (annotatedString);
 
     final JMethod method = testClass.method (JMod.PUBLIC, cm.VOID, "process");
     method.param (listType, "items");
@@ -306,9 +306,9 @@ public final class JAnnotatedClassTest
     final JCodeModel cm = JCodeModel.createUnified ();
     final JDefinedClass testClass = cm._class ("com.example.Test");
 
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (Deprecated.class);
-    final AbstractJClass listType = cm.ref (List.class).narrow (annotatedString);
+    final AReferenceUse listType = cm.ref (List.class).narrow (annotatedString);
 
     final JMethod method = testClass.method (JMod.PUBLIC, listType, "getItems");
     method.body ()._return (JExpr._null ());
@@ -333,7 +333,7 @@ public final class JAnnotatedClassTest
   public void testEqualsAndHashCode () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
 
     final JAnnotatedClass annotated1 = stringClass.annotated (Deprecated.class);
     final JAnnotatedClass annotated2 = stringClass.annotated (Deprecated.class);
@@ -359,7 +359,7 @@ public final class JAnnotatedClassTest
     final JCodeModel cm = JCodeModel.createUnified ();
 
     // @Deprecated String[]
-    final AbstractJClass stringArray = cm.ref (String.class).array ();
+    final AReferenceUse stringArray = cm.ref (String.class).array ();
     final JAnnotatedClass annotatedArray = stringArray.annotated (Deprecated.class);
 
     // Check generated output
@@ -408,7 +408,7 @@ public final class JAnnotatedClassTest
     // Create @SuppressWarnings("unchecked") String
     final JAnnotationUse annotation = new JAnnotationUse (cm.ref (SuppressWarnings.class));
     annotation.param ("value", "unchecked");
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (annotation);
 
     // Check generated output
@@ -435,9 +435,9 @@ public final class JAnnotatedClassTest
     final JAnnotationUse annotation = new JAnnotationUse (cm.ref (SuppressWarnings.class));
     annotation.paramArray ("value", "unchecked", "rawtypes");
 
-    final AbstractJClass stringClass = cm.ref (String.class);
+    final AReferenceUse stringClass = cm.ref (String.class);
     final JAnnotatedClass annotatedString = stringClass.annotated (annotation);
-    final AbstractJClass listType = cm.ref (List.class).narrow (annotatedString);
+    final AReferenceUse listType = cm.ref (List.class).narrow (annotatedString);
 
     testClass.field (JMod.PRIVATE, listType, "items");
 

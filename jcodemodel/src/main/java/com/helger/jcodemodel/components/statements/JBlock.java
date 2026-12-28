@@ -57,7 +57,7 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JBlockVar;
 import com.helger.jcodemodel.components.variables.JVar;
 
@@ -266,7 +266,7 @@ public class JBlock implements IJGenerable, IJStatement
    * @return Newly generated {@link JVar}
    */
   @NonNull
-  public JBlockVar decl (final AbstractJType aType, @NonNull final String sName)
+  public JBlockVar decl (final AJTypeUse aType, @NonNull final String sName)
   {
     return decl (JMod.NONE, aType, sName, null);
   }
@@ -284,7 +284,7 @@ public class JBlock implements IJGenerable, IJStatement
    * @return Newly generated {@link JVar}
    */
   @NonNull
-  public JBlockVar decl (final int nMods, @NonNull final AbstractJType aType, @NonNull final String sName)
+  public JBlockVar decl (final int nMods, @NonNull final AJTypeUse aType, @NonNull final String sName)
   {
     return decl (nMods, aType, sName, null);
   }
@@ -302,7 +302,7 @@ public class JBlock implements IJGenerable, IJStatement
    * @return Newly generated {@link JVar}
    */
   @NonNull
-  public JBlockVar decl (@NonNull final AbstractJType aType,
+  public JBlockVar decl (@NonNull final AJTypeUse aType,
                          @NonNull final String sName,
                          @Nullable final IVariableInitializer aInit)
   {
@@ -325,7 +325,7 @@ public class JBlock implements IJGenerable, IJStatement
    */
   @NonNull
   public JBlockVar decl (final int nMods,
-                         final AbstractJType aType,
+                         final AJTypeUse aType,
                          @NonNull final String sName,
                          @Nullable final IVariableInitializer aInit)
   {
@@ -497,7 +497,7 @@ public class JBlock implements IJGenerable, IJStatement
    * @param sMethod
    *        Name of method to invoke
    */
-  public void staticInvoke (@NonNull final AbstractJClass aType, @NonNull final String sMethod)
+  public void staticInvoke (@NonNull final AReferenceUse aType, @NonNull final String sMethod)
   {
     internalInsert (new JInvocation (aType.owner (), aType, sMethod));
   }
@@ -528,12 +528,12 @@ public class JBlock implements IJGenerable, IJStatement
     internalInsert (new JInvocation (aMethod.owner (), (IJExpression) null, aMethod));
   }
 
-  public void _new (@NonNull final AbstractJClass aClass)
+  public void _new (@NonNull final AReferenceUse aClass)
   {
     internalInsert (new JInvocation (aClass));
   }
 
-  public void _new (@NonNull final AbstractJType aType)
+  public void _new (@NonNull final AJTypeUse aType)
   {
     internalInsert (new JInvocation (aType));
   }
@@ -740,7 +740,7 @@ public class JBlock implements IJGenerable, IJStatement
    * @since 4.2.0
    */
   @NonNull
-  public JThrow _throw (@NonNull final AbstractJClass aThrowClass)
+  public JThrow _throw (@NonNull final AReferenceUse aThrowClass)
   {
     return _throw (JExpr._new (aThrowClass));
   }
@@ -756,7 +756,7 @@ public class JBlock implements IJGenerable, IJStatement
    * @since 4.2.0
    */
   @NonNull
-  public JThrow _throw (@NonNull final AbstractJClass aThrowClass, @NonNull final IJExpression ... aParams)
+  public JThrow _throw (@NonNull final AReferenceUse aThrowClass, @NonNull final IJExpression ... aParams)
   {
     final JInvocation aCtor = JExpr._new (aThrowClass);
     if (aParams != null)
@@ -902,7 +902,7 @@ public class JBlock implements IJGenerable, IJStatement
    * @return Newly generated enhanced For statement per j2se 1.5 specification
    */
   @NonNull
-  public JForEach forEach (@NonNull final AbstractJType aVarType,
+  public JForEach forEach (@NonNull final AJTypeUse aVarType,
                            @NonNull final String sName,
                            @NonNull final IJExpression aCollection)
   {
@@ -924,7 +924,7 @@ public class JBlock implements IJGenerable, IJStatement
    */
   @NonNull
   public JForEach forEach (final int nMods,
-                           @NonNull final AbstractJType aVarType,
+                           @NonNull final AJTypeUse aVarType,
                            @NonNull final String sName,
                            @NonNull final IJExpression aCollection)
   {

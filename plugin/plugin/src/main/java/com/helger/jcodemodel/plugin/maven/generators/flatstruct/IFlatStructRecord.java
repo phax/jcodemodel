@@ -25,7 +25,7 @@ import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 
 public sealed interface IFlatStructRecord
 {
@@ -105,13 +105,13 @@ public sealed interface IFlatStructRecord
       }
 
       @Override
-      public AbstractJType apply (final AbstractJType t, final JCodeModel cm)
+      public AJTypeUse apply (final AJTypeUse t, final JCodeModel cm)
       {
         return t.array ();
       }
 
       @Override
-      public AbstractJType applyConcrete (final AbstractJType t, final JCodeModel cm, final ConcreteTypes concrete)
+      public AJTypeUse applyConcrete (final AJTypeUse t, final JCodeModel cm, final ConcreteTypes concrete)
       {
         return t.array ();
       }
@@ -125,13 +125,13 @@ public sealed interface IFlatStructRecord
       }
 
       @Override
-      public AbstractJType apply (final AbstractJType e, final JCodeModel cm)
+      public AJTypeUse apply (final AJTypeUse e, final JCodeModel cm)
       {
         return cm.ref (List.class).narrow (e);
       }
 
       @Override
-      public AbstractJType applyConcrete (final AbstractJType e, final JCodeModel cm, final ConcreteTypes concrete)
+      public AJTypeUse applyConcrete (final AJTypeUse e, final JCodeModel cm, final ConcreteTypes concrete)
       {
         return cm.ref (concrete.list).narrow (e);
       }
@@ -145,13 +145,13 @@ public sealed interface IFlatStructRecord
       }
 
       @Override
-      public AbstractJType apply (final AbstractJType e, final JCodeModel cm)
+      public AJTypeUse apply (final AJTypeUse e, final JCodeModel cm)
       {
         return cm.ref (Map.class).narrow (cm.ref (Object.class)).narrow (e);
       }
 
       @Override
-      public AbstractJType applyConcrete (final AbstractJType e, final JCodeModel cm, final ConcreteTypes concrete)
+      public AJTypeUse applyConcrete (final AJTypeUse e, final JCodeModel cm, final ConcreteTypes concrete)
       {
         return cm.ref (concrete.map).narrow (cm.ref (Object.class)).narrow (e);
       }
@@ -165,13 +165,13 @@ public sealed interface IFlatStructRecord
       }
 
       @Override
-      public AbstractJType apply (final AbstractJType e, final JCodeModel cm)
+      public AJTypeUse apply (final AJTypeUse e, final JCodeModel cm)
       {
         return cm.ref (Set.class).narrow (e);
       }
 
       @Override
-      public AbstractJType applyConcrete (final AbstractJType e, final JCodeModel cm, final ConcreteTypes concrete)
+      public AJTypeUse applyConcrete (final AJTypeUse e, final JCodeModel cm, final ConcreteTypes concrete)
       {
         return cm.ref (concrete.set).narrow (e);
       }
@@ -179,9 +179,9 @@ public sealed interface IFlatStructRecord
 
     public abstract String apply (String encapsulatedClassName);
 
-    public abstract AbstractJType apply (AbstractJType e, JCodeModel cm);
+    public abstract AJTypeUse apply (AJTypeUse e, JCodeModel cm);
 
-    public abstract AbstractJType applyConcrete (AbstractJType e, JCodeModel cm, ConcreteTypes concrete);
+    public abstract AJTypeUse applyConcrete (AJTypeUse e, JCodeModel cm, ConcreteTypes concrete);
 
     @Nullable
     public static EEncapsulation parse (@Nullable final String s)

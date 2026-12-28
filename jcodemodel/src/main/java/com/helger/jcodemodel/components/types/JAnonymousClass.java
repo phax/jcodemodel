@@ -54,9 +54,9 @@ public class JAnonymousClass extends JDefinedClass
   /**
    * Base interface/class from which this anonymous class is built.
    */
-  private final AbstractJClass m_aBaseClass;
+  private final AReferenceUse m_aBaseClass;
 
-  public JAnonymousClass (@NonNull final AbstractJClass aBaseClass)
+  public JAnonymousClass (@NonNull final AReferenceUse aBaseClass)
   {
     super (aBaseClass.owner (), 0, null);
     m_aBaseClass = aBaseClass;
@@ -66,7 +66,7 @@ public class JAnonymousClass extends JDefinedClass
    * @return The base class to be used.
    */
   @NonNull
-  public AbstractJClass base ()
+  public AReferenceUse base ()
   {
     return m_aBaseClass;
   }

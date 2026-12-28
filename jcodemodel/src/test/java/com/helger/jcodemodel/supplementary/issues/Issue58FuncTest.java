@@ -45,7 +45,7 @@ import static org.junit.Assert.assertSame;
 import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 
@@ -63,6 +63,6 @@ public final class Issue58FuncTest
     final JDefinedClass aClass = generator._class ("test.Test");
     final JMethod aMethod = aClass.method (0, generator.VOID, "name");
     aMethod.param (generator.ref ("test.UnknownClass"), "p");
-    assertSame (aMethod, aClass.getMethod ("name", new AbstractJType [] { generator.ref ("test.UnknownClass") }));
+    assertSame (aMethod, aClass.getMethod ("name", new AJTypeUse [] { generator.ref ("test.UnknownClass") }));
   }
 }

@@ -43,7 +43,7 @@ package com.helger.jcodemodel.components.variables;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JAnnotationUse;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
@@ -58,7 +58,7 @@ import com.helger.jcodemodel.components.modifiers.JMods;
 public class JArgVar extends JVar
 {
 
-  public JArgVar (boolean isFinal, @NonNull AbstractJType aType, @NonNull String sName)
+  public JArgVar (boolean isFinal, @NonNull AJTypeUse aType, @NonNull String sName)
   {
     super (JMods.forVar (isFinal ? JMod.FINAL : JMod.NONE), aType, sName, null);
   }

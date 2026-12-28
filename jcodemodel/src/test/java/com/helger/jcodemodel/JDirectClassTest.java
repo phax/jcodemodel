@@ -50,7 +50,7 @@ import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.types.JDirectClass;
 import com.helger.jcodemodel.components.types.JNarrowedClass;
@@ -98,7 +98,7 @@ public final class JDirectClassTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final AbstractJClass aNarrowedClass = (AbstractJClass) cm.parseType ("com.test.GenericFragmentArguments<S,P>");
+    final AReferenceUse aNarrowedClass = (AReferenceUse) cm.parseType ("com.test.GenericFragmentArguments<S,P>");
     assertTrue (aNarrowedClass instanceof JNarrowedClass);
     assertTrue (aNarrowedClass.erasure () instanceof JDirectClass);
     assertEquals ("com.test", aNarrowedClass._package ().name ());

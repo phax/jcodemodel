@@ -44,7 +44,7 @@ import java.util.Iterator;
 import java.util.List;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJStatement;
 import com.helger.jcodemodel.components.expressions.JExpr;
@@ -98,7 +98,7 @@ public interface BlockSelection <Self extends BlockSelection <?>> extends Iterab
   }
 
   /// create a new throw
-  default Self _throws (AbstractJType t, IJExpression... params)
+  default Self _throws (AJTypeUse t, IJExpression... params)
   {
     JInvocation _new = JExpr._new (t);
     if (params != null)

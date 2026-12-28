@@ -53,7 +53,7 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 
 /**
  * Enum Constant. When used as an {@link IJExpression}, this object represents a reference to the
@@ -66,7 +66,7 @@ public class JEnumConstant implements IJExpression, IJDeclaration, IJAnnotatable
   /**
    * The enum class.
    */
-  private final AbstractJClass m_aType;
+  private final AReferenceUse m_aType;
 
   /**
    * The constant.
@@ -88,14 +88,14 @@ public class JEnumConstant implements IJExpression, IJDeclaration, IJAnnotatable
    */
   private List <IJExpression> m_aArgs;
 
-  public JEnumConstant (@NonNull final AbstractJClass aType, @NonNull final String sName)
+  public JEnumConstant (@NonNull final AReferenceUse aType, @NonNull final String sName)
   {
     m_aType = ValueEnforcer.notNull (aType, "Type");
     m_sName = ValueEnforcer.notNull (sName, "Name");
   }
 
   @NonNull
-  public AbstractJClass type ()
+  public AReferenceUse type ()
   {
     return m_aType;
   }
@@ -175,7 +175,7 @@ public class JEnumConstant implements IJExpression, IJDeclaration, IJAnnotatable
    *        The annotation class to annotate the field with
    */
   @NonNull
-  public JAnnotationUse annotate (@NonNull final AbstractJClass aClazz)
+  public JAnnotationUse annotate (@NonNull final AReferenceUse aClazz)
   {
     if (m_aAnnotations == null)
       m_aAnnotations = new ArrayList <> ();

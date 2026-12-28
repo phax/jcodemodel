@@ -59,14 +59,14 @@ import com.helger.jcodemodel.exceptions.JCodeModelException;
 /**
  * A generated Java class/interface/enum/annotation<br>
  * This class models a declaration, and since a declaration can be always used as a reference, it
- * inherits {@link AbstractJClass}.
+ * inherits {@link AReferenceUse}.
  *
  * @author Philip Helger
  * @param <CLASSTYPE>
  *        Implementation type
  */
 public abstract class AbstractJClassContainer <CLASSTYPE extends AbstractJClassContainer <CLASSTYPE>> extends
-                                              AbstractJClass implements
+                                              AReferenceUse implements
                                               IJClassContainer <CLASSTYPE>,
                                               IJModified
 {
@@ -124,10 +124,10 @@ public abstract class AbstractJClassContainer <CLASSTYPE extends AbstractJClassC
 
   @Override
   @Nullable
-  public final AbstractJClass outer ()
+  public final AReferenceUse outer ()
   {
     if (m_aOuter != null && m_aOuter.isClass ())
-      return (AbstractJClass) m_aOuter;
+      return (AReferenceUse) m_aOuter;
     return null;
   }
 

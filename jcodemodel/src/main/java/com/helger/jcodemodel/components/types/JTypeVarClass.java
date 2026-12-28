@@ -48,21 +48,21 @@ import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 
 /**
  * A special type variable that is used inside {@link JInvocation} objects if the parameter type is
- * an {@link AbstractJClass}
+ * an {@link AReferenceUse}
  *
  * @author Philip Helger
  */
 public class JTypeVarClass extends JTypeVar
 {
-  private final AbstractJClass m_aClass;
+  private final AReferenceUse m_aClass;
 
-  public JTypeVarClass (@NonNull final AbstractJClass aClass)
+  public JTypeVarClass (@NonNull final AReferenceUse aClass)
   {
     super (aClass.owner (), aClass.name ());
     m_aClass = aClass;
   }
 
-  public AbstractJClass getRefClass ()
+  public AReferenceUse getRefClass ()
   {
     return m_aClass;
   }

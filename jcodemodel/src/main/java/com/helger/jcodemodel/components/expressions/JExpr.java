@@ -62,7 +62,7 @@ import com.helger.jcodemodel.components.expressions.literals.JTextBlock;
 import com.helger.jcodemodel.components.expressionstatements.JAssignment;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 import com.helger.jcodemodel.components.expressionstatements.JSwitchExpression;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JNarrowedClass;
 import com.helger.jcodemodel.components.variables.JVar;
 
@@ -186,7 +186,7 @@ public final class JExpr
   }
 
   @NonNull
-  public static JInvocation _new (@NonNull final AbstractJType aType)
+  public static JInvocation _new (@NonNull final AJTypeUse aType)
   {
     return new JInvocation (aType);
   }
@@ -282,7 +282,7 @@ public final class JExpr
    * @return [type].[name]
    */
   @NonNull
-  public static JEnumConstantRef enumConstantRef (@NonNull final AbstractJClass aType, @NonNull final String sName)
+  public static JEnumConstantRef enumConstantRef (@NonNull final AReferenceUse aType, @NonNull final String sName)
   {
     return new JEnumConstantRef (aType, sName);
   }
@@ -341,10 +341,10 @@ public final class JExpr
    * @return The ".class" expression
    */
   @NonNull
-  public static IJExpression dotClass (@NonNull final AbstractJType aClass)
+  public static IJExpression dotClass (@NonNull final AJTypeUse aClass)
   {
     return (@NonNull final IJFormatter f) -> {
-      final AbstractJType c = aClass instanceof final JNarrowedClass j ? j.basis () : aClass;
+      final AJTypeUse c = aClass instanceof final JNarrowedClass j ? j.basis () : aClass;
       f.generable (c).print (".class");
     };
   }
@@ -356,13 +356,13 @@ public final class JExpr
   }
 
   @NonNull
-  public static JCast cast (@NonNull final AbstractJType aType, @NonNull final IJExpression aExpr)
+  public static JCast cast (@NonNull final AJTypeUse aType, @NonNull final IJExpression aExpr)
   {
     return new JCast (aType, aExpr);
   }
 
   @NonNull
-  public static JArray newArray (@NonNull final AbstractJType aType)
+  public static JArray newArray (@NonNull final AJTypeUse aType)
   {
     return newArray (aType, null);
   }
@@ -377,7 +377,7 @@ public final class JExpr
    * @return New {@link JArray}
    */
   @NonNull
-  public static JArray newArray (@NonNull final AbstractJType aType, @Nullable final IJExpression aSize)
+  public static JArray newArray (@NonNull final AJTypeUse aType, @Nullable final IJExpression aSize)
   {
     // you cannot create an array whose component aType is a generic
     return new JArray (aType.erasure (), aSize);
@@ -393,7 +393,7 @@ public final class JExpr
    * @return New {@link JArray}
    */
   @NonNull
-  public static JArray newArray (@NonNull final AbstractJType aType, @Nonnegative final int nSize)
+  public static JArray newArray (@NonNull final AJTypeUse aType, @Nonnegative final int nSize)
   {
     return newArray (aType, lit (nSize));
   }
@@ -613,7 +613,7 @@ public final class JExpr
 
   @NonNull
   public static JInstanceOfVar instanceOf (@NonNull final IJExpression expr,
-                                           @NonNull final AbstractJType type,
+                                           @NonNull final AJTypeUse type,
                                            @NonNull final String name)
   {
     return new JInstanceOfVar (expr, type, name);

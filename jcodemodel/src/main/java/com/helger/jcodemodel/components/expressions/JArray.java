@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 
 /**
@@ -59,18 +59,18 @@ import com.helger.jcodemodel.components.IJExpression;
  */
 public class JArray implements IJExpression
 {
-  private final AbstractJType m_aType;
+  private final AJTypeUse m_aType;
   private final IJExpression m_aSize;
   private List <IJExpression> m_aExprs;
 
-  protected JArray (@NonNull final AbstractJType aType, @Nullable final IJExpression aSize)
+  protected JArray (@NonNull final AJTypeUse aType, @Nullable final IJExpression aSize)
   {
     m_aType = aType;
     m_aSize = aSize;
   }
 
   @NonNull
-  public AbstractJType type ()
+  public AJTypeUse type ()
   {
     return m_aType;
   }
@@ -133,7 +133,7 @@ public class JArray implements IJExpression
     // generally we produce new T[x], but when T is an array type (T=T'[])
     // then new T'[][x] is wrong. It has to be new T'[x][].
     int arrayCount = 0;
-    AbstractJType t = m_aType;
+    AJTypeUse t = m_aType;
     final boolean hasExprs = hasExprs ();
 
     while (t.isArray ())

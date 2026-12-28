@@ -60,10 +60,10 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.EClassType;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
@@ -314,13 +314,13 @@ class DecidedErrorTypesModelsAdapter
   }
 
   @NonNull
-  AbstractJClass ref (final TypeElement element) throws CodeModelBuildingException, ErrorTypeFound
+  AReferenceUse ref (final TypeElement element) throws CodeModelBuildingException, ErrorTypeFound
   {
     try
     {
       final Class <?> klass = Class.forName (element.getQualifiedName ().toString ());
-      final AbstractJType declaredClass = m_aCodeModel.ref (klass);
-      return (AbstractJClass) declaredClass;
+      final AJTypeUse declaredClass = m_aCodeModel.ref (klass);
+      return (AReferenceUse) declaredClass;
     }
     catch (final ClassNotFoundException ex)
     {
@@ -328,7 +328,7 @@ class DecidedErrorTypesModelsAdapter
     }
   }
 
-  AbstractJType toJType (@NonNull final TypeMirror type,
+  AJTypeUse toJType (@NonNull final TypeMirror type,
                          final TypeEnvironment environment) throws CodeModelBuildingException, ErrorTypeFound
   {
     try

@@ -42,7 +42,7 @@ package com.helger.jcodemodel.components;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JTypeVar;
 
 /**
@@ -87,7 +87,7 @@ public interface IJGenerifiable extends IJDeclaration, IJOwned
    * @return The created {@link JTypeVar}
    */
   @NonNull
-  default JTypeVar generify (@NonNull final String sName, @NonNull final AbstractJClass aExtends)
+  default JTypeVar generify (@NonNull final String sName, @NonNull final AReferenceUse aExtends)
   {
     return generify (sName).bound (aExtends);
   }

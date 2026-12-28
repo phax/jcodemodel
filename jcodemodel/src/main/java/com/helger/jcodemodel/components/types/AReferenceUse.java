@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.EWildcardBoundMode;
 import com.helger.jcodemodel.components.IJAnnotatable;
 import com.helger.jcodemodel.components.IJExpression;
@@ -74,7 +74,7 @@ import com.helger.jcodemodel.components.variables.JVar;
  * To be exact, this object represents an "use" of a reference type, not necessarily a declaration
  * of it, which is modeled as {@link JDefinedClass}.
  */
-public abstract class AbstractJClass extends AbstractJType
+public abstract class AReferenceUse extends AJTypeUse
 {
   /**
    * Sometimes useful reusable empty array.
@@ -84,7 +84,7 @@ public abstract class AbstractJClass extends AbstractJType
   private final JCodeModel m_aOwner;
   private JArrayClass m_aArrayClass;
 
-  protected AbstractJClass (@NonNull final JCodeModel aOwner)
+  protected AReferenceUse (@NonNull final JCodeModel aOwner)
   {
     m_aOwner = ValueEnforcer.notNull (aOwner, "Owner");
   }
@@ -117,7 +117,7 @@ public abstract class AbstractJClass extends AbstractJType
    *         class.
    */
   @Nullable
-  public AbstractJClass outer ()
+  public AReferenceUse outer ()
   {
     return null;
   }
@@ -125,23 +125,23 @@ public abstract class AbstractJClass extends AbstractJType
   /**
    * Gets the super class of this class.
    *
-   * @return Returns the {@link AbstractJClass} representing the superclass of the entity (class or
-   *         interface) represented by this {@link AbstractJClass}. Even if no super class is given
-   *         explicitly or this {@link AbstractJClass} is not a class, this method still returns
-   *         {@link AbstractJClass} for {@link Object}. If this {@link AbstractJClass} represents
+   * @return Returns the {@link AReferenceUse} representing the superclass of the entity (class or
+   *         interface) represented by this {@link AReferenceUse}. Even if no super class is given
+   *         explicitly or this {@link AReferenceUse} is not a class, this method still returns
+   *         {@link AReferenceUse} for {@link Object}. If this {@link AReferenceUse} represents
    *         {@link Object}, return null.
    */
   @Nullable
-  public abstract AbstractJClass _extends ();
+  public abstract AReferenceUse _extends ();
 
   /**
    * Iterates all super interfaces directly implemented by this class/interface.
    *
-   * @return A non-null valid iterator that iterates all {@link AbstractJClass} objects that
+   * @return A non-null valid iterator that iterates all {@link AReferenceUse} objects that
    *         represents those interfaces implemented by this object.
    */
   @NonNull
-  public abstract Iterator <AbstractJClass> _implements ();
+  public abstract Iterator <AReferenceUse> _implements ();
 
   /**
    * @return <code>true</code> if this object represents an interface.
@@ -159,33 +159,33 @@ public abstract class AbstractJClass extends AbstractJType
    *         <code>null</code>.
    */
   @Nullable
-  public JPrimitiveType getPrimitiveType ()
+  public JPrimitiveUse getPrimitiveType ()
   {
     return null;
   }
 
   /**
-   * @deprecated calling this method from {@link AbstractJClass} would be meaningless, since it's
+   * @deprecated calling this method from {@link AReferenceUse} would be meaningless, since it's
    *             always guaranteed to return <code>this</code>.
    */
   @Deprecated
   @Override
-  public final AbstractJClass boxify ()
+  public final AReferenceUse boxify ()
   {
     return this;
   }
 
   @Override
   @NonNull
-  public final AbstractJType unboxify ()
+  public final AJTypeUse unboxify ()
   {
-    final JPrimitiveType aPrimitiveType = getPrimitiveType ();
+    final JPrimitiveUse aPrimitiveType = getPrimitiveType ();
     return aPrimitiveType == null ? this : aPrimitiveType;
   }
 
   @Override
   @NonNull
-  public AbstractJClass erasure ()
+  public AReferenceUse erasure ()
   {
     return this;
   }
@@ -219,23 +219,23 @@ public abstract class AbstractJClass extends AbstractJType
    *         to the base type.
    */
   @Nullable
-  public final AbstractJClass getBaseClass (@NonNull final AbstractJClass aBaseType)
+  public final AReferenceUse getBaseClass (@NonNull final AReferenceUse aBaseType)
   {
     if (erasure ().equals (aBaseType))
       return this;
 
-    final AbstractJClass b = _extends ();
+    final AReferenceUse b = _extends ();
     if (b != null)
     {
-      final AbstractJClass bc = b.getBaseClass (aBaseType);
+      final AReferenceUse bc = b.getBaseClass (aBaseType);
       if (bc != null)
         return bc;
     }
 
-    final Iterator <AbstractJClass> itfs = _implements ();
+    final Iterator <AReferenceUse> itfs = _implements ();
     while (itfs.hasNext ())
     {
-      final AbstractJClass bc = itfs.next ().getBaseClass (aBaseType);
+      final AReferenceUse bc = itfs.next ().getBaseClass (aBaseType);
       if (bc != null)
         return bc;
     }
@@ -244,7 +244,7 @@ public abstract class AbstractJClass extends AbstractJType
   }
 
   @Nullable
-  public final AbstractJClass getBaseClass (@NonNull final Class <?> aBaseType)
+  public final AReferenceUse getBaseClass (@NonNull final Class <?> aBaseType)
   {
     return getBaseClass (owner ().ref (aBaseType));
   }
@@ -273,9 +273,9 @@ public abstract class AbstractJClass extends AbstractJType
   }
 
   @NonNull
-  public AbstractJClass narrow (@NonNull final Class <?>... aClazzes)
+  public AReferenceUse narrow (@NonNull final Class <?>... aClazzes)
   {
-    final List <AbstractJClass> r = new ArrayList <> (aClazzes.length);
+    final List <AReferenceUse> r = new ArrayList <> (aClazzes.length);
     for (final Class <?> aElement : aClazzes)
       r.add (owner ().ref (aElement));
     return narrow (r);
@@ -290,25 +290,25 @@ public abstract class AbstractJClass extends AbstractJType
    * @return Never <code>null</code>. Narrowed class.
    */
   @NonNull
-  public JNarrowedClass narrow (@NonNull final AbstractJClass aClazz)
+  public JNarrowedClass narrow (@NonNull final AReferenceUse aClazz)
   {
     return new JNarrowedClass (this, aClazz);
   }
 
   @NonNull
-  public JNarrowedClass narrow (@NonNull final AbstractJType aType)
+  public JNarrowedClass narrow (@NonNull final AJTypeUse aType)
   {
     return narrow (aType.boxify ());
   }
 
   @NonNull
-  public AbstractJClass narrow (@NonNull final AbstractJClass... aClazz)
+  public AReferenceUse narrow (@NonNull final AReferenceUse... aClazz)
   {
     return new JNarrowedClass (this, Arrays.asList (aClazz.clone ()));
   }
 
   @NonNull
-  public AbstractJClass narrow (@NonNull final List <? extends AbstractJClass> aClazz)
+  public AReferenceUse narrow (@NonNull final List <? extends AReferenceUse> aClazz)
   {
     return new JNarrowedClass (this, new ArrayList <> (aClazz));
   }
@@ -317,7 +317,7 @@ public abstract class AbstractJClass extends AbstractJType
    * @return A narrowed type without any type parameter (as in <code>HashMap &lt;&gt;</code>)
    */
   @NonNull
-  public AbstractJClass narrowEmpty ()
+  public AReferenceUse narrowEmpty ()
   {
     return new JNarrowedClass (this, new ArrayList <> ());
   }
@@ -327,7 +327,7 @@ public abstract class AbstractJClass extends AbstractJType
    * @since 3.0.0
    */
   @NonNull
-  public AbstractJClass narrowAny ()
+  public AReferenceUse narrowAny ()
   {
     return narrow (owner ().wildcard ());
   }
@@ -376,7 +376,7 @@ public abstract class AbstractJClass extends AbstractJType
   /**
    * Creates a new type with a type-use annotation (JSR 308, Java 8+).
    * <p>
-   * This is different from {@link IJAnnotatable#annotate(AbstractJClass)} which adds annotations to
+   * This is different from {@link IJAnnotatable#annotate(AReferenceUse)} which adds annotations to
    * <em>declarations</em> (classes, methods, fields). This method creates a new <em>type</em> that
    * includes the annotation, for use in contexts like generic type arguments.
    * <p>
@@ -406,10 +406,10 @@ public abstract class AbstractJClass extends AbstractJType
    *        The annotation class to apply as a type-use annotation.
    * @return A new {@link JAnnotatedClass} wrapping this class with the annotation.
    * @since 4.2.0
-   * @see IJAnnotatable#annotate(AbstractJClass) for adding annotations to declarations
+   * @see IJAnnotatable#annotate(AReferenceUse) for adding annotations to declarations
    */
   @NonNull
-  public JAnnotatedClass annotated (@NonNull final AbstractJClass aClazz)
+  public JAnnotatedClass annotated (@NonNull final AReferenceUse aClazz)
   {
     ValueEnforcer.notNull (aClazz, "Clazz");
     return new JAnnotatedClass (this, new JAnnotationUse (aClazz));
@@ -445,14 +445,14 @@ public abstract class AbstractJClass extends AbstractJType
    * @return If this class is parameterized, the type parameters of the given index.
    */
   @NonNull
-  public List <? extends AbstractJClass> getTypeParameters ()
+  public List <? extends AReferenceUse> getTypeParameters ()
   {
     return Collections.emptyList ();
   }
 
   /**
    * Iterates all the type parameters of this class/interface. <br>
-   * For example, if this {@link AbstractJClass} represents <code>Set&lt;T&gt;</code>, this method
+   * For example, if this {@link AReferenceUse} represents <code>Set&lt;T&gt;</code>, this method
    * returns an array that contains single {@link JTypeVar} for 'T'.
    *
    * @return All type parameters as array.
@@ -523,7 +523,7 @@ public abstract class AbstractJClass extends AbstractJType
   /**
    * Substitutes the type variables with their actual arguments. <br>
    * For example, when this class is Map&lt;String,Map&lt;V&gt;&gt;, (where V then doing
-   * substituteParams( V, Integer ) returns a {@link AbstractJClass} for
+   * substituteParams( V, Integer ) returns a {@link AReferenceUse} for
    * <code>Map&lt;String,Map&lt;Integer&gt;&gt;</code>. <br>
    * This method needs to work recursively.
    *
@@ -534,8 +534,8 @@ public abstract class AbstractJClass extends AbstractJType
    * @return Never <code>null</code>.
    */
   @NonNull
-  protected abstract AbstractJClass substituteParams (@NonNull JTypeVar [] aVariables,
-                                                      @NonNull List <? extends AbstractJClass> aBindings);
+  protected abstract AReferenceUse substituteParams (@NonNull JTypeVar [] aVariables,
+                                                      @NonNull List <? extends AReferenceUse> aBindings);
 
   /**
    * Get all inner classes of this class.

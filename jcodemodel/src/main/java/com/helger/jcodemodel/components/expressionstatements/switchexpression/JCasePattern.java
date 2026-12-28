@@ -47,7 +47,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJStatement;
 import com.helger.jcodemodel.components.expressions.JLambdaParam;
@@ -60,12 +60,12 @@ import com.helger.jcodemodel.components.statements.JThrow;
 /// ```
 public class JCasePattern extends JCaseArrow <JCasePattern>
 {
-  private final AbstractJType m_aType;
+  private final AJTypeUse m_aType;
   private final String m_sVarName;
   private final List <IJExpression> m_aGuards = new ArrayList <> ();
   private JLambdaParam m_aParam;
 
-  public JCasePattern (final JSwitchExpression parent, final AbstractJType type, final String varName)
+  public JCasePattern (final JSwitchExpression parent, final AJTypeUse type, final String varName)
   {
     super (parent);
     this.m_aType = type;

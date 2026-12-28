@@ -57,7 +57,7 @@ import com.helger.jcodemodel.components.JPackage;
  *
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public final class JNullType extends AbstractJClass
+public final class JNullType extends AReferenceUse
 {
   public JNullType (@NonNull final JCodeModel aOwner)
   {
@@ -87,14 +87,14 @@ public final class JNullType extends AbstractJClass
 
   @Override
   @Nullable
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
     return null;
   }
 
   @Override
   @NonNull
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
     return Collections.emptyIterator ();
   }
@@ -113,8 +113,8 @@ public final class JNullType extends AbstractJClass
 
   @Override
   @NonNull
-  protected AbstractJClass substituteParams (@NonNull final JTypeVar [] aVariables,
-                                             @NonNull final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+                                             @NonNull final List <? extends AReferenceUse> aBindings)
   {
     return this;
   }

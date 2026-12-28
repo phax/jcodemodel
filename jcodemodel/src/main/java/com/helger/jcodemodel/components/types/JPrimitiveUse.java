@@ -45,7 +45,7 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.expressions.JExpr;
 
@@ -53,18 +53,18 @@ import com.helger.jcodemodel.components.expressions.JExpr;
  * Java built-in primitive types. Instances of this class can be obtained as constants of
  * {@link JCodeModel}, such as {@link JCodeModel#BOOLEAN}.
  */
-public class JPrimitiveType extends AbstractJType
+public class JPrimitiveUse extends AJTypeUse
 {
   private final JCodeModel m_aOwner;
   private final String m_sTypeName;
   /**
    * Corresponding wrapper class. For example, this would be "java.lang.Short" for short.
    */
-  private final AbstractJClass m_aWrapperClass;
+  private final AReferenceUse m_aWrapperClass;
   private JArrayClass m_aArrayClass;
   private boolean m_bUseValueOf;
 
-  public JPrimitiveType (@NonNull final JCodeModel aOwner,
+  public JPrimitiveUse (@NonNull final JCodeModel aOwner,
                             @NonNull final String sTypeName,
                             @NonNull final Class <?> aWrapper,
                             final boolean bUseValueOf)
@@ -119,19 +119,19 @@ public class JPrimitiveType extends AbstractJType
    */
   @Override
   @NonNull
-  public final AbstractJClass boxify ()
+  public final AReferenceUse boxify ()
   {
     return m_aWrapperClass;
   }
 
   /**
-   * @deprecated calling this method from {@link JPrimitiveType} would be meaningless, since it's
+   * @deprecated calling this method from {@link JPrimitiveUse} would be meaningless, since it's
    *             always guaranteed to return <code>this</code>.
    */
   @Deprecated
   @Override
   @NonNull
-  public final AbstractJType unboxify ()
+  public final AJTypeUse unboxify ()
   {
     return this;
   }

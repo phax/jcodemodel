@@ -60,7 +60,7 @@ import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.modifiers.JMods;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 
 /**
  * Variables and fields.
@@ -75,7 +75,7 @@ public class JVar implements IJAssignmentTarget, IJDeclaration, IJAnnotatable, I
   /**
    * Type of the variable. When set to null, use "var" instead.
    */
-  private AbstractJType m_aType;
+  private AJTypeUse m_aType;
 
   /**
    * Name of the variable
@@ -105,7 +105,7 @@ public class JVar implements IJAssignmentTarget, IJDeclaration, IJAnnotatable, I
    *        Value to initialize this variable to
    */
   public JVar (@NonNull final JMods aMods,
-               @Nullable final AbstractJType aType,
+               @Nullable final AJTypeUse aType,
                @NonNull final String sName,
                @Nullable final IVariableInitializer aInitExpr)
   {
@@ -166,7 +166,7 @@ public class JVar implements IJAssignmentTarget, IJDeclaration, IJAnnotatable, I
    * @return the type of this variable, or null if the variable type is inferred.
    */
   @Nullable
-  public AbstractJType type ()
+  public AJTypeUse type ()
   {
     return m_aType;
   }
@@ -179,9 +179,9 @@ public class JVar implements IJAssignmentTarget, IJDeclaration, IJAnnotatable, I
    * @return the old type value. May be <code>null</code> if "var" is used
    */
   @Nullable
-  public AbstractJType type (@Nullable final AbstractJType aNewType)
+  public AJTypeUse type (@Nullable final AJTypeUse aNewType)
   {
-    final AbstractJType aOldType = m_aType;
+    final AJTypeUse aOldType = m_aType;
     m_aType = aNewType;
     return aOldType;
   }
@@ -210,7 +210,7 @@ public class JVar implements IJAssignmentTarget, IJDeclaration, IJAnnotatable, I
    */
   @Override
   @NonNull
-  public JAnnotationUse annotate (@NonNull final AbstractJClass aClazz)
+  public JAnnotationUse annotate (@NonNull final AReferenceUse aClazz)
   {
     if (m_aAnnotations == null)
     {

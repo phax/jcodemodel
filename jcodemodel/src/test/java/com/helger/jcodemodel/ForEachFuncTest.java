@@ -48,7 +48,7 @@ import org.junit.Test;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.statements.JForEach;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
@@ -68,7 +68,7 @@ public final class ForEachFuncTest
 
     final JMethod m = cls.method (JMod.PUBLIC | JMod.STATIC, cm.VOID, "foo");
 
-    final AbstractJClass jClassList = cm.ref (List.class).narrow (Integer.class);
+    final AReferenceUse jClassList = cm.ref (List.class).narrow (Integer.class);
     final JVar jVarList = m.body ()
                            .decl (JMod.FINAL, jClassList, "alist", cm.ref (ArrayList.class).narrowEmpty ()._new ());
     m.body ().add (jVarList.invoke ("add").arg (1));

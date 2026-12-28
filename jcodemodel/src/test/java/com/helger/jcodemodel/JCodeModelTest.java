@@ -56,7 +56,7 @@ import org.junit.Test;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.resources.JTextFile;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.EClassType;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JCaseSensitivityChangeException;
@@ -119,7 +119,7 @@ public final class JCodeModelTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
     final JDefinedClass jClass = cm._class ("EmptyNarrowed", EClassType.CLASS);
-    final AbstractJClass hashMap = cm.ref (java.util.HashMap.class).narrowEmpty ();
+    final AReferenceUse hashMap = cm.ref (java.util.HashMap.class).narrowEmpty ();
     jClass.field (JMod.PRIVATE,
                   cm.ref (Map.class).narrow (String.class).narrow (String.class),
                   "strMap",

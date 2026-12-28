@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJStatement;
 import com.helger.jcodemodel.components.expressions.JExpr;
@@ -108,7 +108,7 @@ public class JForLoop implements IJStatement
   /// set the base variable init with a modifier (limited to variable modifiers, so final)
   @NonNull
   public JBlockVar init (final int nMods,
-                         @NonNull final AbstractJType aType,
+                         @NonNull final AJTypeUse aType,
                          @NonNull final String sVarName,
                          @Nullable final IJExpression aInitExpr)
   {
@@ -121,7 +121,7 @@ public class JForLoop implements IJStatement
   /// set the base variable init. `for(int i=0 ; ; )`
   /// @return a new variable. You can use it to add sub variables, eg `for(int i=0, j=i ; ;)`
   @NonNull
-  public JBlockVar init (@NonNull final AbstractJType aType,
+  public JBlockVar init (@NonNull final AJTypeUse aType,
                          @NonNull final String sVarName,
                          @Nullable final IJExpression aInitExpr)
   {

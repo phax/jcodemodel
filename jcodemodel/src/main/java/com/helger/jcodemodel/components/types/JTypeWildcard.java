@@ -48,26 +48,26 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.EWildcardBoundMode;
 import com.helger.jcodemodel.components.JPackage;
 
 /**
  * Represents a wildcard type like "? extends Foo" or "? super Foo".
  * <p>
- * Instances of this class can be obtained from {@link AbstractJClass#wildcard(EWildcardBoundMode)}
+ * Instances of this class can be obtained from {@link AReferenceUse#wildcard(EWildcardBoundMode)}
  * <p>
  * Our modeling of types are starting to look really ugly. ideally it should have been done somewhat
  * like APT, but it's too late now.
  *
  * @author Kohsuke Kawaguchi
  */
-public class JTypeWildcard extends AbstractJClass
+public class JTypeWildcard extends AReferenceUse
 {
-  private final AbstractJClass m_aBoundClass;
+  private final AReferenceUse m_aBoundClass;
   private final EWildcardBoundMode m_eBoundMode;
 
-  protected JTypeWildcard (@NonNull final AbstractJClass aBoundClass, @NonNull final EWildcardBoundMode eBoundMode)
+  protected JTypeWildcard (@NonNull final AReferenceUse aBoundClass, @NonNull final EWildcardBoundMode eBoundMode)
   {
     super (aBoundClass.owner ());
     ValueEnforcer.notNull (eBoundMode, "BoundMode");
@@ -76,14 +76,14 @@ public class JTypeWildcard extends AbstractJClass
   }
 
   @NonNull
-  public AbstractJClass bound ()
+  public AReferenceUse bound ()
   {
     return m_aBoundClass;
   }
 
   @NonNull
   @Override
-  public AbstractJType declarable ()
+  public AJTypeUse declarable ()
   {
     return m_aBoundClass;
   }
@@ -128,7 +128,7 @@ public class JTypeWildcard extends AbstractJClass
    */
 
   @Override
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
     return m_eBoundMode == EWildcardBoundMode.EXTENDS ? m_aBoundClass : _package ().owner ().ref (Object.class);
   }
@@ -138,7 +138,7 @@ public class JTypeWildcard extends AbstractJClass
    */
   @Override
   @NonNull
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
     return m_aBoundClass._implements ();
   }
@@ -163,10 +163,10 @@ public class JTypeWildcard extends AbstractJClass
 
   @Override
   @NonNull
-  protected AbstractJClass substituteParams (@NonNull final JTypeVar [] aVariables,
-                                             @NonNull final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+                                             @NonNull final List <? extends AReferenceUse> aBindings)
   {
-    final AbstractJClass nb = m_aBoundClass.substituteParams (aVariables, aBindings);
+    final AReferenceUse nb = m_aBoundClass.substituteParams (aVariables, aBindings);
     if (nb == m_aBoundClass)
       return this;
     return new JTypeWildcard (nb, EWildcardBoundMode.EXTENDS);

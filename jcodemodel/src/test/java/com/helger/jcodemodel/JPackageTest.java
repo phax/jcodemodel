@@ -49,7 +49,7 @@ import org.junit.Test;
 
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 
 /**
  * {@link JPackage} tests.
@@ -63,7 +63,7 @@ public final class JPackageTest
     final JCodeModel aCM = JCodeModel.createUnified ();
 
     // Reflect into class
-    final AbstractJClass wClass = aCM.ref (JExpr.class);
+    final AReferenceUse wClass = aCM.ref (JExpr.class);
 
     // Walk up to the root package
     JPackage wCurrentPackage = wClass._package ();

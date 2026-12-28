@@ -47,7 +47,7 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
@@ -149,7 +149,7 @@ public class JOpBinary implements IJExpression
     final EPrecedence aOp = m_aOperator.precedence ();
     final boolean bLeftParentheses = JOp.needsParentheses (eStrategy, aOp, m_aLeft.operatorPrecedence (), ESide.LEFT);
     // The right hand side of "instanceof" is a type, and a type may never be parenthesized
-    final boolean bRightParentheses = !(m_aRight instanceof AbstractJType) &&
+    final boolean bRightParentheses = !(m_aRight instanceof AJTypeUse) &&
                                       JOp.needsParentheses (eStrategy,
                                                             aOp,
                                                             m_aRight.operatorPrecedence (),

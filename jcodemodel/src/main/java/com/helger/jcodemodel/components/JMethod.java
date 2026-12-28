@@ -62,7 +62,7 @@ import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.statements.JBlock;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.variables.JArgVar;
 import com.helger.jcodemodel.components.variables.JVar;
@@ -83,7 +83,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
   /**
    * Return type for this method
    */
-  private AbstractJType m_aReturnType;
+  private AJTypeUse m_aReturnType;
 
   /**
    * Name of this method
@@ -98,7 +98,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
   /**
    * Set of exceptions that this method may throw. A set instance lazily created.
    */
-  private final Set <AbstractJClass> m_aThrows = new TreeSet <> (ClassNameComparator.getInstance ());
+  private final Set <AReferenceUse> m_aThrows = new TreeSet <> (ClassNameComparator.getInstance ());
 
   /**
    * JBlock of statements that makes up the body this method
@@ -140,7 +140,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    */
   public JMethod (@NonNull final JDefinedClass aOwningClass,
                   final int nMods,
-                  @NonNull final AbstractJType aReturnType,
+                  @NonNull final AJTypeUse aReturnType,
                   @NonNull final String sName)
   {
     ValueEnforcer.notNull (aOwningClass, "OwningClass");
@@ -175,13 +175,13 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
   }
 
   @NonNull
-  public Set <AbstractJClass> throwsMutable ()
+  public Set <AReferenceUse> throwsMutable ()
   {
     return m_aThrows;
   }
 
   @NonNull
-  public Collection <AbstractJClass> getThrows ()
+  public Collection <AReferenceUse> getThrows ()
   {
     return Collections.unmodifiableSet (throwsMutable ());
   }
@@ -194,7 +194,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @return this
    */
   @NonNull
-  public JMethod _throws (@NonNull final AbstractJClass aException)
+  public JMethod _throws (@NonNull final AReferenceUse aException)
   {
     m_aThrows.add (aException);
     return this;
@@ -246,7 +246,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @return New parameter variable of type {@link JVar}
    */
   @NonNull
-  public JArgVar param (final int nMods, @NonNull final AbstractJType aType, @NonNull final String sName)
+  public JArgVar param (final int nMods, @NonNull final AJTypeUse aType, @NonNull final String sName)
   {
     final JArgVar aVar = new JArgVar (JMods.isFinal (nMods), ValueEnforcer.notNull (aType, "type"), sName);
     m_aParams.add (aVar);
@@ -254,7 +254,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
   }
 
   @NonNull
-  public JVar param (@NonNull final AbstractJType aType, @NonNull final String sName)
+  public JVar param (@NonNull final AJTypeUse aType, @NonNull final String sName)
   {
     return param (JMod.NONE, aType, sName);
   }
@@ -302,7 +302,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    *         signature.
    */
   @NonNull
-  public JVarArgVar varParam (@NonNull final AbstractJType aType, @NonNull final String sName)
+  public JVarArgVar varParam (@NonNull final AJTypeUse aType, @NonNull final String sName)
   {
     return varParam (JMod.NONE, aType, sName);
   }
@@ -342,7 +342,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    *         signature.
    */
   @NonNull
-  public JVarArgVar varParam (final int nMods, @NonNull final AbstractJType aType, @NonNull final String sName)
+  public JVarArgVar varParam (final int nMods, @NonNull final AJTypeUse aType, @NonNull final String sName)
   {
     ValueEnforcer.isFalse (hasVarArgs (), """
         Cannot have two varargs in a method,
@@ -373,7 +373,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @return If there's no vararg parameter type, null will be returned.
    */
   @Nullable
-  public AbstractJType listVarParamType ()
+  public AJTypeUse listVarParamType ()
   {
     return m_aVarParam != null ? m_aVarParam.type () : null;
   }
@@ -387,7 +387,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    */
   @Override
   @NonNull
-  public JAnnotationUse annotate (@NonNull final AbstractJClass aClazz)
+  public JAnnotationUse annotate (@NonNull final AReferenceUse aClazz)
   {
     if (m_aAnnotations == null)
     {
@@ -448,7 +448,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @return the return type. Is <code>null</code> for constructors.
    */
   @Nullable
-  public AbstractJType type ()
+  public AJTypeUse type ()
   {
     return m_aReturnType;
   }
@@ -459,7 +459,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @param aReturnType
    *        The type to set. Set to <code>null</code> to make this method a constructor.
    */
-  public void type (@Nullable final AbstractJType aReturnType)
+  public void type (@Nullable final AJTypeUse aReturnType)
   {
     m_aReturnType = aReturnType;
   }
@@ -470,9 +470,9 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @return If there's no parameter, an empty array will be returned.
    */
   @NonNull
-  public AbstractJType [] listParamTypes ()
+  public AJTypeUse [] listParamTypes ()
   {
-    final AbstractJType [] r = new AbstractJType [m_aParams.size ()];
+    final AJTypeUse [] r = new AJTypeUse [m_aParams.size ()];
     for (int i = 0; i < r.length; i++)
     {
       r[i] = m_aParams.get (i).type ();
@@ -498,7 +498,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    *        Signature to check
    * @return <code>true</code> if this method has the provided signature
    */
-  public boolean hasSignature (@NonNull final AbstractJType [] argTypes)
+  public boolean hasSignature (@NonNull final AJTypeUse [] argTypes)
   {
     final JVar [] aParams = listParams ();
     if (aParams.length != argTypes.length)

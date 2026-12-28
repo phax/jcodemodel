@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JJavaName;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJDeclaration;
 
 /**
@@ -57,10 +57,10 @@ import com.helger.jcodemodel.components.IJDeclaration;
  */
 public class JLambdaParam implements IJAssignmentTarget, IJDeclaration
 {
-  private final AbstractJType m_aType;
+  private final AJTypeUse m_aType;
   private final String m_sName;
 
-  public JLambdaParam (@Nullable final AbstractJType aType, @NonNull final String sName)
+  public JLambdaParam (@Nullable final AJTypeUse aType, @NonNull final String sName)
   {
     ValueEnforcer.isTrue (JJavaName.isJavaIdentifier (sName), () -> "Illegal variable name '" + sName + "'");
     m_aType = aType;
@@ -68,7 +68,7 @@ public class JLambdaParam implements IJAssignmentTarget, IJDeclaration
   }
 
   @Nullable
-  public AbstractJType type ()
+  public AJTypeUse type ()
   {
     return m_aType;
   }

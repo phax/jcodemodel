@@ -46,7 +46,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 import com.helger.jcodemodel.components.expressions.JOp.ESide;
@@ -59,7 +59,7 @@ public class JCast implements IJExpression
   /**
    * JType to which the expression is to be cast.
    */
-  private final AbstractJType m_aType;
+  private final AJTypeUse m_aType;
 
   /**
    * JExpression to be cast.
@@ -74,14 +74,14 @@ public class JCast implements IJExpression
    * @param aObject
    *        JExpression for the object upon which the cast is applied
    */
-  protected JCast (@NonNull final AbstractJType aType, @NonNull final IJExpression aObject)
+  protected JCast (@NonNull final AJTypeUse aType, @NonNull final IJExpression aObject)
   {
     m_aType = aType;
     m_aObject = aObject;
   }
 
   @NonNull
-  public AbstractJType type ()
+  public AJTypeUse type ()
   {
     return m_aType;
   }

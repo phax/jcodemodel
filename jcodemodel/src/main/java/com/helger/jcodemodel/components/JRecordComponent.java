@@ -51,7 +51,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JJavaName;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 
 /**
@@ -76,7 +76,7 @@ public class JRecordComponent implements IJAnnotatable, IJGenerable
   /**
    * Type of this component.
    */
-  private final AbstractJType m_aType;
+  private final AJTypeUse m_aType;
 
   /**
    * Name of this component.
@@ -106,7 +106,7 @@ public class JRecordComponent implements IJAnnotatable, IJGenerable
    *        Whether this is a varargs component.
    */
   public JRecordComponent (@NonNull final JDefinedClass aOwner,
-                    @NonNull final AbstractJType aType,
+                    @NonNull final AJTypeUse aType,
                     @NonNull @Nonempty final String sName,
                     final boolean bVararg)
   {
@@ -133,7 +133,7 @@ public class JRecordComponent implements IJAnnotatable, IJGenerable
    * @return The type of this component. Never <code>null</code>.
    */
   @NonNull
-  public AbstractJType type ()
+  public AJTypeUse type ()
   {
     return m_aType;
   }
@@ -158,7 +158,7 @@ public class JRecordComponent implements IJAnnotatable, IJGenerable
 
   @Override
   @NonNull
-  public JAnnotationUse annotate (@NonNull final AbstractJClass aClazz)
+  public JAnnotationUse annotate (@NonNull final AReferenceUse aClazz)
   {
     if (m_aAnnotations == null)
       m_aAnnotations = new ArrayList <> ();

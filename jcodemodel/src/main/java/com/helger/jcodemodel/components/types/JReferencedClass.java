@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJDeclaration;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.util.JCNameUtilities;
@@ -64,13 +64,13 @@ import com.helger.jcodemodel.util.JCNameUtilities;
  * <code>_package()</code> method, which obtains the owner {@link JPackage} object, which is scoped
  * to JCodeModel.
  */
-public class JReferencedClass extends AbstractJClass implements IJDeclaration
+public class JReferencedClass extends AReferenceUse implements IJDeclaration
 {
   private final Class <?> m_aClass;
 
   // Cached status vars
   private transient boolean m_bResolvedPrimitive = false;
-  private transient JPrimitiveType m_aPrimitiveType;
+  private transient JPrimitiveUse m_aPrimitiveType;
 
   public JReferencedClass (@NonNull final JCodeModel aOwner, @NonNull final Class <?> aClass)
   {
@@ -108,7 +108,7 @@ public class JReferencedClass extends AbstractJClass implements IJDeclaration
 
   @Override
   @Nullable
-  public AbstractJClass outer ()
+  public AReferenceUse outer ()
   {
     final Class <?> p = m_aClass.getDeclaringClass ();
     if (p == null)
@@ -135,7 +135,7 @@ public class JReferencedClass extends AbstractJClass implements IJDeclaration
 
   @Override
   @Nullable
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
     final Class <?> sp = m_aClass.getSuperclass ();
     if (sp == null)
@@ -149,7 +149,7 @@ public class JReferencedClass extends AbstractJClass implements IJDeclaration
 
   @Override
   @NonNull
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
     final Class <?> [] aInterfaces = m_aClass.getInterfaces ();
     return new Iterator <> ()
@@ -164,7 +164,7 @@ public class JReferencedClass extends AbstractJClass implements IJDeclaration
 
       @Override
       @NonNull
-      public AbstractJClass next ()
+      public AReferenceUse next ()
       {
         return owner ().ref (aInterfaces[m_nIdx++]);
       }
@@ -191,14 +191,14 @@ public class JReferencedClass extends AbstractJClass implements IJDeclaration
 
   @Override
   @Nullable
-  public final JPrimitiveType getPrimitiveType ()
+  public final JPrimitiveUse getPrimitiveType ()
   {
     // Resolve only once
     if (!m_bResolvedPrimitive)
     {
       final Class <?> v = JCodeModel.boxToPrimitive (m_aClass);
       if (v != null)
-        m_aPrimitiveType = AbstractJType.parse (owner (), v.getName ());
+        m_aPrimitiveType = AJTypeUse.parse (owner (), v.getName ());
       else
         m_aPrimitiveType = null;
       m_bResolvedPrimitive = true;
@@ -222,8 +222,8 @@ public class JReferencedClass extends AbstractJClass implements IJDeclaration
 
   @Override
   @NonNull
-  protected AbstractJClass substituteParams (@NonNull final JTypeVar [] aVariables,
-                                             @NonNull final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+                                             @NonNull final List <? extends AReferenceUse> aBindings)
   {
     // TODO: does JDK 1.5 reflection provides these information?
     return this;

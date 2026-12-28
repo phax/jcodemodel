@@ -50,22 +50,22 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JArrayClass;
 import com.helger.jcodemodel.components.types.JErrorClass;
 import com.helger.jcodemodel.components.types.JNullType;
-import com.helger.jcodemodel.components.types.JPrimitiveType;
+import com.helger.jcodemodel.components.types.JPrimitiveUse;
 import com.helger.jcodemodel.components.types.JTypeVar;
 import com.helger.jcodemodel.components.types.JTypeWildcard;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * A representation of a type in codeModel. A type is always either primitive (
- * {@link JPrimitiveType}) or a reference type ({@link AbstractJClass}).<br>
+ * {@link JPrimitiveUse}) or a reference type ({@link AReferenceUse}).<br>
  * Note: up to version 2.7.6 this class implemented <code>Comparable &lt;AbstractJType&gt;</code>.
  * Since this was specific to import handling on emitting code, it was removed with 2.7.7!
  */
-public abstract class AbstractJType implements IJGenerable, IJOwned
+public abstract class AJTypeUse implements IJGenerable, IJOwned
 {
   /**
    * Obtains a reference to the primitive type object from a type name.
@@ -79,7 +79,7 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
    *         If the passed type name is not a primitive type name
    */
   @NonNull
-  public static JPrimitiveType parse (@NonNull final JCodeModel aCodeModel, @NonNull final String sTypeName)
+  public static JPrimitiveUse parse (@NonNull final JCodeModel aCodeModel, @NonNull final String sTypeName)
   {
     if (sTypeName.equals ("void"))
       return aCodeModel.VOID;
@@ -190,7 +190,7 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
    * @return Never <code>null</code>
    */
   @NonNull
-  public abstract AbstractJClass boxify ();
+  public abstract AReferenceUse boxify ();
 
   /**
    * If this class is a wrapper type for a primitive, return the primitive type. Otherwise return
@@ -201,7 +201,7 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
    * @return Never <code>null</code>
    */
   @NonNull
-  public abstract AbstractJType unboxify ();
+  public abstract AJTypeUse unboxify ();
 
   /**
    * @return the erasure of this type. This is only relevant for narrowed classes like
@@ -209,7 +209,7 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
    *         <code>List</code> without any generic type parameters.
    */
   @NonNull
-  public AbstractJType erasure ()
+  public AJTypeUse erasure ()
   {
     return this;
   }
@@ -220,7 +220,7 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
    *         the bound of wildcard type.
    */
   @NonNull
-  public AbstractJType declarable ()
+  public AJTypeUse declarable ()
   {
     return this;
   }
@@ -234,7 +234,7 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
    *         If this is not an array type
    */
   @NonNull
-  public AbstractJType elementType ()
+  public AJTypeUse elementType ()
   {
     throw new IllegalArgumentException ("Not an array type: " + fullName ());
   }
@@ -281,12 +281,12 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
    *        Type to check
    * @return <code>true</code> if assignable, <code>false</code> if not
    */
-  public boolean isAssignableFrom (@NonNull final AbstractJType aThat)
+  public boolean isAssignableFrom (@NonNull final AJTypeUse aThat)
   {
     return isAssignableFrom (aThat, true);
   }
 
-  protected boolean isAssignableFrom (@NonNull final AbstractJType aThat,
+  protected boolean isAssignableFrom (@NonNull final AJTypeUse aThat,
                                       final boolean bAllowsRawTypeUnchekedConversion)
   {
     if (isError () || aThat.isError ())
@@ -296,8 +296,8 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
 
     if (isReference () && aThat.isReference ())
     {
-      final AbstractJClass thisClass = (AbstractJClass) this;
-      final AbstractJClass thatClass = (AbstractJClass) aThat;
+      final AReferenceUse thisClass = (AReferenceUse) this;
+      final AReferenceUse thatClass = (AReferenceUse) aThat;
 
       // Bottom: Anything anything = null
       if (thatClass instanceof JNullType)
@@ -323,8 +323,8 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
 
         for (int i = 0; i < thisClass.getTypeParameters ().size (); i++)
         {
-          final AbstractJClass thisParameter = thisClass.getTypeParameters ().get (i);
-          final AbstractJClass thatParameter = thatClass.getTypeParameters ().get (i);
+          final AReferenceUse thisParameter = thisClass.getTypeParameters ().get (i);
+          final AReferenceUse thatParameter = thatClass.getTypeParameters ().get (i);
 
           if (thisParameter instanceof JTypeWildcard)
           {
@@ -355,14 +355,14 @@ public abstract class AbstractJType implements IJGenerable, IJOwned
         return true;
       }
 
-      final AbstractJClass thatClassBase = thatClass._extends ();
+      final AReferenceUse thatClassBase = thatClass._extends ();
       if (thatClassBase != null && this.isAssignableFrom (thatClassBase))
         return true;
 
-      final Iterator <AbstractJClass> i = thatClass._implements ();
+      final Iterator <AReferenceUse> i = thatClass._implements ();
       while (i.hasNext ())
       {
-        final AbstractJClass thatClassInterface = i.next ();
+        final AReferenceUse thatClassInterface = i.next ();
         if (this.isAssignableFrom (thatClassInterface))
           return true;
       }

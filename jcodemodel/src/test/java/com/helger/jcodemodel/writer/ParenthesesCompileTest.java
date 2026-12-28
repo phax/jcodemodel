@@ -183,8 +183,8 @@ public final class ParenthesesCompileTest
    */
   @NonNull
   private static String _addMethod (@NonNull final JDefinedClass aClass,
-                                    @NonNull final AbstractJType aReturnType,
-                                    @NonNull final AbstractJType aParamType,
+                                    @NonNull final AJTypeUse aReturnType,
+                                    @NonNull final AJTypeUse aParamType,
                                     @NonNull final String sName,
                                     @NonNull final ILeafFactory aBody)
   {
@@ -208,8 +208,8 @@ public final class ParenthesesCompileTest
    */
   @NonNull
   private static ICommonsList <String> _addAllCombinations (@NonNull final JDefinedClass aClass,
-                                                            @NonNull final AbstractJType aReturnType,
-                                                            @NonNull final AbstractJType aParamType,
+                                                            @NonNull final AJTypeUse aReturnType,
+                                                            @NonNull final AJTypeUse aParamType,
                                                             @NonNull final Function <JVar [], IJExpression []> aBaseOperands,
                                                             @NonNull final List <NamedBinary> aBinaries,
                                                             @NonNull final List <NamedUnary> aUnaries,
@@ -388,7 +388,7 @@ public final class ParenthesesCompileTest
   private static ICommonsList <String> _buildStringClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
     final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_STRING);
-    final AbstractJType aString = aCM.ref (String.class);
+    final AJTypeUse aString = aCM.ref (String.class);
 
     final ICommonsList <NamedBinary> aBinaries = new CommonsArrayList <> ();
     aBinaries.add (new NamedBinary ("concat", JOp::plus));
@@ -424,7 +424,7 @@ public final class ParenthesesCompileTest
   private static ICommonsList <String> _buildLambdaClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
     final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_LAMBDA);
-    final AbstractJType aIntUnaryOperator = aCM.ref (java.util.function.IntUnaryOperator.class);
+    final AJTypeUse aIntUnaryOperator = aCM.ref (java.util.function.IntUnaryOperator.class);
 
     final ICommonsList <String> ret = new CommonsArrayList <> ();
     {

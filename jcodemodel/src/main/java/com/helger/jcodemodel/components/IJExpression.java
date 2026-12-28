@@ -739,7 +739,7 @@ public interface IJExpression extends IVariableInitializer
    * @return <code>[this] instanceof [rhs]</code>.
    */
   @NonNull
-  default IJExpression _instanceof (@NonNull final AbstractJType rhs)
+  default IJExpression _instanceof (@NonNull final AJTypeUse rhs)
   {
     return JOp._instanceof (this, rhs);
   }
@@ -836,7 +836,7 @@ public interface IJExpression extends IVariableInitializer
   }
 
   @NonNull
-  default JCast castTo (@NonNull final AbstractJType aType)
+  default JCast castTo (@NonNull final AJTypeUse aType)
   {
     return JExpr.cast (aType, this);
   }

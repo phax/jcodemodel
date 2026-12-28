@@ -59,15 +59,15 @@ import javax.lang.model.type.WildcardType;
 import javax.lang.model.util.AbstractTypeVisitor14;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.EWildcardBoundMode;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;
  */
-class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Void>
+class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AJTypeUse, Void>
 {
   private final ErrorTypePolicy m_aErrorTypePolicy;
   private final TypeEnvironment m_aEnvironment;
@@ -86,7 +86,7 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitPrimitive (final PrimitiveType t, final Void p)
+  public AJTypeUse visitPrimitive (final PrimitiveType t, final Void p)
   {
     switch (t.getKind ())
     {
@@ -112,18 +112,18 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitNull (final NullType t, final Void p)
+  public AJTypeUse visitNull (final NullType t, final Void p)
   {
     // To change body of generated methods, choose Tools | Templates.
     throw new IllegalArgumentException ("null can't be JClass.");
   }
 
   @Override
-  public AbstractJType visitArray (final ArrayType t, final Void p)
+  public AJTypeUse visitArray (final ArrayType t, final Void p)
   {
     try
     {
-      final AbstractJType componentType = m_aModelsAdapter.toJType (t.getComponentType (), m_aEnvironment);
+      final AJTypeUse componentType = m_aModelsAdapter.toJType (t.getComponentType (), m_aEnvironment);
       return componentType.array ();
     }
     catch (final CodeModelBuildingException ex)
@@ -137,12 +137,12 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitDeclared (final DeclaredType t, final Void p)
+  public AJTypeUse visitDeclared (final DeclaredType t, final Void p)
   {
     try
     {
       final TypeElement element = (TypeElement) t.asElement ();
-      AbstractJClass _class = m_aModelsAdapter.ref (element);
+      AReferenceUse _class = m_aModelsAdapter.ref (element);
       for (final TypeMirror typeArgument : t.getTypeArguments ())
       {
         _class = _class.narrow (m_aModelsAdapter.toJType (typeArgument, m_aEnvironment));
@@ -160,7 +160,7 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitError (final ErrorType t, final Void p)
+  public AJTypeUse visitError (final ErrorType t, final Void p)
   {
     final String typeName = t.asElement ().getSimpleName ().toString ();
     final String fullTypeName = m_aEnvironment.packageName () + "." + typeName;
@@ -170,12 +170,12 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
       final List <? extends TypeMirror> typeArguments = t.getTypeArguments ();
       if (typeArguments.isEmpty ())
         return jCodeModelClass;
-      final List <AbstractJClass> jArguments = new ArrayList <> (typeArguments.size ());
+      final List <AReferenceUse> jArguments = new ArrayList <> (typeArguments.size ());
       for (final TypeMirror typeArgument : typeArguments)
       {
         try
         {
-          jArguments.add ((AbstractJClass) m_aModelsAdapter.toJType (typeArgument, m_aEnvironment));
+          jArguments.add ((AReferenceUse) m_aModelsAdapter.toJType (typeArgument, m_aEnvironment));
         }
         catch (final CodeModelBuildingException ex)
         {
@@ -202,10 +202,10 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitTypeVariable (final TypeVariable t, final Void p)
+  public AJTypeUse visitTypeVariable (final TypeVariable t, final Void p)
   {
     final String typeName = t.asElement ().getSimpleName ().toString ();
-    final AbstractJType result = m_aEnvironment.get (typeName);
+    final AJTypeUse result = m_aEnvironment.get (typeName);
     if (result != null)
       return result;
     if (m_aErrorTypePolicy.action () == ErrorTypePolicy.EAction.CREATE_ERROR_TYPE)
@@ -221,21 +221,21 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitWildcard (final WildcardType t, final Void p)
+  public AJTypeUse visitWildcard (final WildcardType t, final Void p)
   {
     try
     {
       final TypeMirror extendsBoundMirror = t.getExtendsBound ();
       if (extendsBoundMirror != null)
       {
-        final AbstractJClass extendsBound = (AbstractJClass) m_aModelsAdapter.toJType (extendsBoundMirror,
+        final AReferenceUse extendsBound = (AReferenceUse) m_aModelsAdapter.toJType (extendsBoundMirror,
                                                                                        m_aEnvironment);
         return extendsBound.wildcard (EWildcardBoundMode.EXTENDS);
       }
       final TypeMirror superBoundMirror = t.getSuperBound ();
       if (superBoundMirror != null)
       {
-        final AbstractJClass superBound = (AbstractJClass) m_aModelsAdapter.toJType (superBoundMirror, m_aEnvironment);
+        final AReferenceUse superBound = (AReferenceUse) m_aModelsAdapter.toJType (superBoundMirror, m_aEnvironment);
         return superBound.wildcard (EWildcardBoundMode.SUPER);
       }
       return m_aCodeModel.wildcard ();
@@ -251,13 +251,13 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitExecutable (final ExecutableType t, final Void p)
+  public AJTypeUse visitExecutable (final ExecutableType t, final Void p)
   {
     throw new IllegalArgumentException ("executable can't be JClass.");
   }
 
   @Override
-  public AbstractJType visitNoType (final NoType t, final Void p)
+  public AJTypeUse visitNoType (final NoType t, final Void p)
   {
     if (m_aErrorTypePolicy.action () == ErrorTypePolicy.EAction.CREATE_ERROR_TYPE)
       return m_aCodeModel.errorClass ("'no type' in annotated source code");
@@ -273,7 +273,7 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitUnknown (final TypeMirror t, final Void p)
+  public AJTypeUse visitUnknown (final TypeMirror t, final Void p)
   {
     if (m_aErrorTypePolicy.action () == ErrorTypePolicy.EAction.CREATE_ERROR_TYPE)
       return m_aCodeModel.errorClass ("'unknown type' in annotated source code");
@@ -289,13 +289,13 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AbstractJType, Voi
   }
 
   @Override
-  public AbstractJType visitIntersection (final IntersectionType t, final Void p)
+  public AJTypeUse visitIntersection (final IntersectionType t, final Void p)
   {
     throw new IllegalArgumentException ("IntersectionType not implemented.");
   }
 
   @Override
-  public AbstractJType visitUnion (final UnionType t, final Void p)
+  public AJTypeUse visitUnion (final UnionType t, final Void p)
   {
     throw new IllegalArgumentException ("IntersectionType not implemented.");
   }

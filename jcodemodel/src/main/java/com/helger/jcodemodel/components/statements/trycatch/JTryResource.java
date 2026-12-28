@@ -43,7 +43,7 @@ package com.helger.jcodemodel.components.statements.trycatch;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.modifiers.JMod;
@@ -68,7 +68,7 @@ public class JTryResource implements IJGenerable
    */
   private final boolean m_bReuse;
 
-  public JTryResource (@NonNull final AbstractJType aType,
+  public JTryResource (@NonNull final AJTypeUse aType,
                        @NonNull final String sName,
                        @NonNull final IJExpression aInitExpr)
   {
@@ -76,7 +76,7 @@ public class JTryResource implements IJGenerable
   }
 
   public JTryResource (final int nMods,
-                       @NonNull final AbstractJType aType,
+                       @NonNull final AJTypeUse aType,
                        @NonNull final String sName,
                        @NonNull final IJExpression aInitExpr)
   {

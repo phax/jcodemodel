@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JPackage;
 
 /**
@@ -58,12 +58,12 @@ import com.helger.jcodemodel.components.JPackage;
  *
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JArrayClass extends AbstractJClass
+public class JArrayClass extends AReferenceUse
 {
   // array component type
-  private final AbstractJType m_aComponentType;
+  private final AJTypeUse m_aComponentType;
 
-  public JArrayClass (@NonNull final JCodeModel aOwner, @NonNull final AbstractJType aComponentType)
+  public JArrayClass (@NonNull final JCodeModel aOwner, @NonNull final AJTypeUse aComponentType)
   {
     super (aOwner);
     m_aComponentType = ValueEnforcer.notNull (aComponentType, "ComponentType");
@@ -110,15 +110,15 @@ public class JArrayClass extends AbstractJClass
   }
 
   @Override
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
     return owner ().ref (Object.class);
   }
 
   @Override
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
-    return Collections.<AbstractJClass> emptyList ().iterator ();
+    return Collections.<AReferenceUse> emptyList ().iterator ();
   }
 
   @Override
@@ -134,7 +134,7 @@ public class JArrayClass extends AbstractJClass
   }
 
   @Override
-  public AbstractJType elementType ()
+  public AJTypeUse elementType ()
   {
     return m_aComponentType;
   }
@@ -147,13 +147,13 @@ public class JArrayClass extends AbstractJClass
 
   @Override
   @NonNull
-  protected AbstractJClass substituteParams (final JTypeVar [] aVariables,
-                                             final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (final JTypeVar [] aVariables,
+                                             final List <? extends AReferenceUse> aBindings)
   {
     if (m_aComponentType.isPrimitive ())
       return this;
 
-    final AbstractJClass c = ((AbstractJClass) m_aComponentType).substituteParams (aVariables, aBindings);
+    final AReferenceUse c = ((AReferenceUse) m_aComponentType).substituteParams (aVariables, aBindings);
     if (c == m_aComponentType)
       return this;
 

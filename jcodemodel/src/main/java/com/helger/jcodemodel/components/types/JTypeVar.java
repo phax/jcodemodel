@@ -62,10 +62,10 @@ import com.helger.jcodemodel.components.JPackage;
  * @see IJGenerifiable
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JTypeVar extends AbstractJClass implements IJDeclaration
+public class JTypeVar extends AReferenceUse implements IJDeclaration
 {
   private final String m_sName;
-  private final List <AbstractJClass> m_aBounds = new ArrayList <> ();
+  private final List <AReferenceUse> m_aBounds = new ArrayList <> ();
 
   public JTypeVar (@NonNull final JCodeModel aOwner, @NonNull final String sName)
   {
@@ -108,7 +108,7 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
    * @return this
    */
   @NonNull
-  public JTypeVar bound (@NonNull final AbstractJClass aBound)
+  public JTypeVar bound (@NonNull final AReferenceUse aBound)
   {
     ValueEnforcer.notNull (aBound, "Bound");
     m_aBounds.add (aBound);
@@ -121,7 +121,7 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
    * @return this
    */
   @NonNull
-  public List <AbstractJClass> boundsMutable ()
+  public List <AReferenceUse> boundsMutable ()
   {
     return m_aBounds;
   }
@@ -132,7 +132,7 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
    * @return this
    */
   @NonNull
-  public Collection <? extends AbstractJClass> bounds ()
+  public Collection <? extends AReferenceUse> bounds ()
   {
     return Collections.unmodifiableList (boundsMutable ());
   }
@@ -149,7 +149,7 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
   {
     ValueEnforcer.notNull (aSourceTypeParameter, "sourceTypeParameter");
 
-    for (final AbstractJClass bound : aSourceTypeParameter.bounds ())
+    for (final AReferenceUse bound : aSourceTypeParameter.bounds ())
       bound (bound);
     return this;
   }
@@ -161,7 +161,7 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
    */
   @Override
   @NonNull
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
     if (m_aBounds.isEmpty () || m_aBounds.get (0).isInterface ())
     {
@@ -176,7 +176,7 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
    */
   @Override
   @NonNull
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
     if (m_aBounds.isEmpty () || m_aBounds.get (0).isInterface ())
       return m_aBounds.iterator ();
@@ -197,8 +197,8 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
 
   @Override
   @NonNull
-  protected AbstractJClass substituteParams (@NonNull final JTypeVar [] aVariables,
-                                             @NonNull final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+                                             @NonNull final List <? extends AReferenceUse> aBindings)
   {
     for (int i = 0; i < aVariables.length; i++)
       if (aVariables[i] == this)
@@ -215,7 +215,7 @@ public class JTypeVar extends AbstractJClass implements IJDeclaration
     if (!m_aBounds.isEmpty ())
     {
       f.print ("extends").generable (m_aBounds.get (0));
-      for (final AbstractJClass clazz : m_aBounds.subList (1, m_aBounds.size ()))
+      for (final AReferenceUse clazz : m_aBounds.subList (1, m_aBounds.size ()))
       {
         f.print ("& ").generable (clazz);
       }

@@ -67,11 +67,11 @@ import com.helger.jcodemodel.writer.JFormatter;
  * A generated Java class/interface/enum/....
  * <p>
  * This class models a declaration, and since a declaration can be always used as a reference, it
- * inherits {@link AbstractJClass}.
+ * inherits {@link AReferenceUse}.
  * <h2>Where to go from here?</h2>
  * <p>
  * You'd want to generate fields and methods on a class. See
- * {@link #method(int, AbstractJType, String)} and {@link #field(int, AbstractJType, String)}.
+ * {@link #method(int, AJTypeUse, String)} and {@link #field(int, AJTypeUse, String)}.
  */
 public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> implements
                            IJGenerifiable,
@@ -91,17 +91,17 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
   /**
    * Name of the super class of this class.
    */
-  private AbstractJClass m_aSuperClass;
+  private AReferenceUse m_aSuperClass;
 
   /**
    * List of interfaces that this class implements
    */
-  private final Set <AbstractJClass> m_aInterfaces = new TreeSet <> (ClassNameComparator.getInstance ());
+  private final Set <AReferenceUse> m_aInterfaces = new TreeSet <> (ClassNameComparator.getInstance ());
 
   /**
    * Set of the classes/interfaces permitted to inherit
    */
-  private final LinkedHashSet <AbstractJClass> m_aPermited = new LinkedHashSet <> ();
+  private final LinkedHashSet <AReferenceUse> m_aPermited = new LinkedHashSet <> ();
 
   /**
    * Fields keyed by their names.
@@ -275,7 +275,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return This class
    */
   @NonNull
-  public JDefinedClass _extends (@NonNull final AbstractJClass aSuperClass)
+  public JDefinedClass _extends (@NonNull final AReferenceUse aSuperClass)
   {
     ValueEnforcer.notNull (aSuperClass, "SuperClass");
     if (isInterface ())
@@ -285,7 +285,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
       throw new IllegalArgumentException ("unable to set the super class for an interface");
     }
 
-    for (AbstractJClass o = aSuperClass.outer (); o != null; o = o.outer ())
+    for (AReferenceUse o = aSuperClass.outer (); o != null; o = o.outer ())
     {
       if (this == o)
         throw new IllegalArgumentException ("Illegal class inheritance loop." +
@@ -310,7 +310,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    */
   @Override
   @NonNull
-  public AbstractJClass _extends ()
+  public AReferenceUse _extends ()
   {
     if (m_aSuperClass == null)
     {
@@ -327,7 +327,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return This class
    */
   @NonNull
-  public JDefinedClass _implements (@NonNull final AbstractJClass aInterface)
+  public JDefinedClass _implements (@NonNull final AReferenceUse aInterface)
   {
     m_aInterfaces.add (aInterface);
     return this;
@@ -344,7 +344,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    */
   @Override
   @NonNull
-  public Iterator <AbstractJClass> _implements ()
+  public Iterator <AReferenceUse> _implements ()
   {
     return m_aInterfaces.iterator ();
   }
@@ -357,11 +357,11 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return This class
    */
   @NonNull
-  public JDefinedClass permits (@NonNull final AbstractJClass @NonNull... aClasses)
+  public JDefinedClass permits (@NonNull final AReferenceUse @NonNull... aClasses)
   {
     if (aClasses != null)
     {
-      for (final AbstractJClass ajc : aClasses)
+      for (final AReferenceUse ajc : aClasses)
       {
         if (ajc instanceof final JDefinedClass jdc)
         {
@@ -422,7 +422,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @since 4.2.0
    */
   @NonNull
-  public JRecordComponent recordComponent (@NonNull final AbstractJType aType, @NonNull final String sName)
+  public JRecordComponent recordComponent (@NonNull final AJTypeUse aType, @NonNull final String sName)
   {
     ValueEnforcer.notNull (aType, "Type");
     ValueEnforcer.notNull (sName, "Name");
@@ -466,7 +466,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @since 4.2.0
    */
   @NonNull
-  public JRecordComponent recordComponentVararg (@NonNull final AbstractJType aType, @NonNull final String sName)
+  public JRecordComponent recordComponentVararg (@NonNull final AJTypeUse aType, @NonNull final String sName)
   {
     ValueEnforcer.notNull (aType, "Type");
     ValueEnforcer.notNull (sName, "Name");
@@ -575,7 +575,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    *        Name of this field
    * @return Newly generated field
    */
-  public JFieldVar field (final int nMods, final AbstractJType aType, final String sName)
+  public JFieldVar field (final int nMods, final AJTypeUse aType, final String sName)
   {
     return field (nMods, aType, sName, null);
   }
@@ -600,7 +600,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    */
   @NonNull
   public JFieldVar field (final int nMods,
-                          @NonNull final AbstractJType aType,
+                          @NonNull final AJTypeUse aType,
                           @NonNull final String sName,
                           @Nullable final IVariableInitializer aInit)
   {
@@ -679,7 +679,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
 
   /// @return a new lazy-initiliazed value.
   /// This will fail for non- [EClassType.CLASS] class.
-  public JLazy lazy (final AbstractJClass expressionType, final String methodName)
+  public JLazy lazy (final AReferenceUse expressionType, final String methodName)
   {
     return new JLazy (this, expressionType, methodName);
   }
@@ -761,7 +761,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return <code>null</code> if not found.
    */
   @Nullable
-  public JMethod getConstructor (@NonNull final AbstractJType [] aArgTypes)
+  public JMethod getConstructor (@NonNull final AJTypeUse [] aArgTypes)
   {
     for (final JMethod m : m_aConstructors)
     {
@@ -783,7 +783,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return Newly generated {@link JMethod}
    */
   @NonNull
-  public JMethod method (final int nMods, @NonNull final AbstractJType aType, @NonNull final String sName)
+  public JMethod method (final int nMods, @NonNull final AJTypeUse aType, @NonNull final String sName)
   {
     // XXX problems caught in M constructor
     final JMethod m = new JMethod (this, nMods, aType, sName);
@@ -816,7 +816,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return <code>null</code> if not found.
    */
   @Nullable
-  public JMethod getMethod (final String sName, final AbstractJType [] aArgTypes)
+  public JMethod getMethod (final String sName, final AJTypeUse [] aArgTypes)
   {
     for (final JMethod m : m_aMethods)
     {
@@ -952,7 +952,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
     {
       f.print ("permits");
       boolean first = true;
-      for (final AbstractJClass ajc : m_aPermited)
+      for (final AReferenceUse ajc : m_aPermited)
       {
         if (!first)
         {
@@ -1117,7 +1117,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
 
   @Override
   @NonNull
-  public JTypeVar generify (@NonNull final String sName, @NonNull final AbstractJClass aBoundClass)
+  public JTypeVar generify (@NonNull final String sName, @NonNull final AReferenceUse aBoundClass)
   {
     return m_aGenerifiable.generify (sName, aBoundClass);
   }
@@ -1130,8 +1130,8 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
   }
 
   @Override
-  protected AbstractJClass substituteParams (final JTypeVar [] aVariables,
-                                             final List <? extends AbstractJClass> aBindings)
+  protected AReferenceUse substituteParams (final JTypeVar [] aVariables,
+                                             final List <? extends AReferenceUse> aBindings)
   {
     return this;
   }
@@ -1145,7 +1145,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
 
   @Override
   @NonNull
-  public JAnnotationUse annotate (@NonNull final AbstractJClass aClazz)
+  public JAnnotationUse annotate (@NonNull final AReferenceUse aClazz)
   {
     if (m_aAnnotations == null)
     {
@@ -1180,7 +1180,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
     {
       for (final JAnnotationUse jannotation : m_aAnnotations)
       {
-        final AbstractJClass jannotationClass = jannotation.getAnnotationClass ();
+        final AReferenceUse jannotationClass = jannotation.getAnnotationClass ();
         if (!jannotationClass.isError ())
         {
           final String sQualifiedName = jannotationClass.fullName ();

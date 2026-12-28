@@ -35,16 +35,16 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.string.StringHelper;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.statements.JBlock;
-import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.components.types.JNarrowedClass;
-import com.helger.jcodemodel.components.types.JPrimitiveType;
+import com.helger.jcodemodel.components.types.JPrimitiveUse;
 import com.helger.jcodemodel.components.types.JReferencedClass;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.components.variables.JVar;
@@ -236,7 +236,7 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
           cc.parentType ().baseClassName () != null &&
           !cc.parentType ().baseClassName ().isBlank ())
         {
-          final AbstractJType parentType = resolveConcreteType (model, cc.parentType ());
+          final AJTypeUse parentType = resolveConcreteType (model, cc.parentType ());
           if (parentType == null)
           {
             throw new IllegalStateException ("can't resolve type " +
@@ -244,12 +244,12 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
                                              " as parent of " +
                                              cc.localName ());
           }
-          if (parentType instanceof final JPrimitiveType jpt)
+          if (parentType instanceof final JPrimitiveUse jpt)
           {
             throw new IllegalStateException ("class " + cc.localName () + " cannot extend the primitive class " + jpt);
           }
 
-          final AbstractJClass aParentJClass = (AbstractJClass) parentType;
+          final AReferenceUse aParentJClass = (AReferenceUse) parentType;
           final JDefinedClass aOwnerClass = definedClasses.get (cc.localName ());
           if (aParentJClass.isInterface ())
             aOwnerClass._implements (aParentJClass);
@@ -279,7 +279,7 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
                                               pathOptions.keySet ());
         aSimpleField.options ().setParent (ownerOptions);
 
-        final AbstractJType fieldType = resolveType (model, aSimpleField.fieldType ());
+        final AJTypeUse fieldType = resolveType (model, aSimpleField.fieldType ());
         if (fieldType == null)
         {
           throw new IllegalStateException ("can't resolve type " +
@@ -294,9 +294,9 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
     }
   }
 
-  protected AbstractJType resolveType (final JCodeModel model, final Encapsulated enc)
+  protected AJTypeUse resolveType (final JCodeModel model, final Encapsulated enc)
   {
-    AbstractJType ret = resolveType (model, enc.baseClassName ());
+    AJTypeUse ret = resolveType (model, enc.baseClassName ());
     for (final EEncapsulation e : enc.encapsulations ())
     {
       ret = e.apply (ret, model);
@@ -304,9 +304,9 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
     return ret;
   }
 
-  protected AbstractJType resolveConcreteType (final JCodeModel model, final Encapsulated enc)
+  protected AJTypeUse resolveConcreteType (final JCodeModel model, final Encapsulated enc)
   {
-    AbstractJType ret = resolveType (model, enc.baseClassName ());
+    AJTypeUse ret = resolveType (model, enc.baseClassName ());
     for (final EEncapsulation e : enc.encapsulations ())
     {
       ret = e.applyConcrete (ret, model, concrete);
@@ -332,9 +332,9 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
    * @return resolved type or <code>null</code>.
    */
   @Nullable
-  protected AbstractJType resolveType (final JCodeModel model, final String typeName)
+  protected AJTypeUse resolveType (final JCodeModel model, final String typeName)
   {
-    AbstractJType defined = definedClasses.get (typeName);
+    AJTypeUse defined = definedClasses.get (typeName);
     if (defined == null)
     {
       final Set <JDefinedClass> set = simpleDefinedClasses.get (typeName);
@@ -372,11 +372,11 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
     return staticResolved == null ? null : model._ref (staticResolved);
   }
 
-  protected AbstractJType resolveType (final JCodeModel model,
+  protected AJTypeUse resolveType (final JCodeModel model,
                                        final String typeName,
                                        final List <EEncapsulation> encapsulations)
   {
-    AbstractJType ret = resolveType (model, typeName);
+    AJTypeUse ret = resolveType (model, typeName);
     if (ret == null)
     {
       return null;
@@ -422,7 +422,7 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
   }
 
   protected void addField (@NonNull final JDefinedClass jdc,
-                           final AbstractJType type,
+                           final AJTypeUse type,
                            final String fieldName,
                            @NonNull final FieldOptions options,
                            final JCodeModel model)
@@ -442,7 +442,7 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
 
   protected void addGetter (@NonNull final JFieldVar fv, @NonNull final JDefinedClass jdc)
   {
-    final AbstractJType retType = fv.type ();
+    final AJTypeUse retType = fv.type ();
     final String methName = "get" +
                             Character.toUpperCase (fv.name ().charAt (0)) +
                             (fv.name ().length () < 2 ? "" : fv.name ().substring (1));
@@ -456,7 +456,7 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
                             @NonNull final JCodeModel model,
                             @NonNull final FieldOptions options)
   {
-    final AbstractJType paramType = fv.type ();
+    final AJTypeUse paramType = fv.type ();
     final String methName = "set" +
                             Character.toUpperCase (fv.name ().charAt (0)) +
                             (fv.name ().length () < 2 ? "" : fv.name ().substring (1));
@@ -515,7 +515,7 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
       return;
     }
 
-    AbstractJClass parent = createdClass._extends ();
+    AReferenceUse parent = createdClass._extends ();
     if (parent != null)
     {
       if (parent instanceof final JNarrowedClass narrowed)
@@ -695,7 +695,7 @@ public abstract class AbstractFlatStructureGenerator implements ICodeModelBuilde
                                                                                                          af.localName () +
                                                                                                          " for field " +
                                                                                                          af);
-          final AbstractJType fieldType = resolveType (model, af.fieldType ().baseClassName ());
+          final AJTypeUse fieldType = resolveType (model, af.fieldType ().baseClassName ());
           if (fieldType instanceof final JDefinedClass jdc)
           {
             applyRedirect (model, af, fieldOwner, jdc);
