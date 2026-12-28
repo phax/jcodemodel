@@ -43,7 +43,7 @@ package com.helger.jcodemodel;
 import org.junit.Test;
 
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 /**
@@ -59,7 +59,7 @@ public final class JRecordTest
   public void testCantAddRecordComponentsToNonRecordClass () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass c = cm._package ("org.example")._class ("SomeClass");
+    final JClass c = cm._package ("org.example")._class ("SomeClass");
     c.recordComponent (String.class, "foo");
   }
 
@@ -67,7 +67,7 @@ public final class JRecordTest
   public void testCantAddCompactConstructorToNonRecordClass () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass c = cm._package ("org.example")._class ("SomeClass");
+    final JClass c = cm._package ("org.example")._class ("SomeClass");
     c.compactConstructor (0);
   }
 
@@ -75,7 +75,7 @@ public final class JRecordTest
   public void testCantAddRecordComponentVarargToNonRecordClass () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass c = cm._package ("org.example")._class ("SomeClass");
+    final JClass c = cm._package ("org.example")._class ("SomeClass");
     c.recordComponentVararg (cm.INT, "values");
   }
 
@@ -83,7 +83,7 @@ public final class JRecordTest
   public void testCantAddDuplicateCompactConstructor () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package ("org.example")._record ("Range");
+    final JClass rec = cm._package ("org.example")._record ("Range");
     rec.recordComponent (cm.INT, "lo");
     rec.recordComponent (cm.INT, "hi");
     rec.compactConstructor (JMod.PUBLIC);

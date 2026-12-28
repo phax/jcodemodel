@@ -18,13 +18,13 @@ import com.helger.jcodemodel.compile.annotation.TestJCM;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM
 public class IntFormatTestGen {
 
-  static void addFields(JDefinedClass clazz, int separateEvery, int sepSize) {
+  static void addFields(JClass clazz, int separateEvery, int sepSize) {
     clazz.field(JMod.PUBLIC_STATIC_FINAL, clazz.owner().INT, "i32b",
         JExpr.lit(32).binary().separateEvery(separateEvery).separatorSize(sepSize));
     clazz.field(JMod.PUBLIC_STATIC_FINAL, clazz.owner().INT, "i32d",
@@ -63,7 +63,7 @@ public class IntFormatTestGen {
   }
 
   static void generate(JPackage root, int separateEvery, int sepSize) throws JCodeModelException {
-    JDefinedClass jdc = root._class("FormatIntWithSeparatorEvery" + separateEvery + "Size" + sepSize);
+    JClass jdc = root._class("FormatIntWithSeparatorEvery" + separateEvery + "Size" + sepSize);
     addFields(jdc, separateEvery, sepSize);
   }
 

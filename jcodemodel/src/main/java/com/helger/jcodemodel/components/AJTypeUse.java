@@ -50,13 +50,13 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JArrayClass;
-import com.helger.jcodemodel.components.types.JErrorClass;
-import com.helger.jcodemodel.components.types.JNullType;
-import com.helger.jcodemodel.components.types.JPrimitiveUse;
-import com.helger.jcodemodel.components.types.JTypeVar;
-import com.helger.jcodemodel.components.types.JTypeWildcard;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JArrayUse;
+import com.helger.jcodemodel.components.types.used.JErrorUse;
+import com.helger.jcodemodel.components.types.used.JNullUse;
+import com.helger.jcodemodel.components.types.used.JPrimitiveUse;
+import com.helger.jcodemodel.components.types.used.JUseVar;
+import com.helger.jcodemodel.components.types.used.JUseWildcard;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**
@@ -135,9 +135,9 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    * Create an array type of this type. This method is undefined for primitive void type, which
    * doesn't have any corresponding array representation.
    *
-   * @return A {@link JArrayClass} representing the array type whose element type is this type
+   * @return A {@link JArrayUse} representing the array type whose element type is this type
    */
-  public abstract JArrayClass array ();
+  public abstract JArrayUse array ();
 
   /**
    * Tell whether or not this is an array type.
@@ -175,7 +175,7 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    * Error types are not actual Java types and shouldn't be used in actually generated code.
    *
    * @return <code>true</code> if this is an error class
-   * @see JErrorClass
+   * @see JErrorUse
    */
   public boolean isError ()
   {
@@ -247,7 +247,7 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    * @return <code>true</code> if the passed type variable is contained, <code>false</code>
    *         otherwise.
    */
-  public boolean containsTypeVar (@Nullable final JTypeVar aVar)
+  public boolean containsTypeVar (@Nullable final JUseVar aVar)
   {
     return false;
   }
@@ -300,7 +300,7 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
       final AReferenceUse thatClass = (AReferenceUse) aThat;
 
       // Bottom: Anything anything = null
-      if (thatClass instanceof JNullType)
+      if (thatClass instanceof JNullUse)
         return true;
 
       // Top: Object object = (Anything)anything
@@ -326,13 +326,13 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
           final AReferenceUse thisParameter = thisClass.getTypeParameters ().get (i);
           final AReferenceUse thatParameter = thatClass.getTypeParameters ().get (i);
 
-          if (thisParameter instanceof JTypeWildcard)
+          if (thisParameter instanceof JUseWildcard)
           {
-            final JTypeWildcard thisWildcard = (JTypeWildcard) thisParameter;
+            final JUseWildcard thisWildcard = (JUseWildcard) thisParameter;
 
-            if (thatParameter instanceof JTypeWildcard)
+            if (thatParameter instanceof JUseWildcard)
             {
-              final JTypeWildcard thatWildcard = (JTypeWildcard) thatParameter;
+              final JUseWildcard thatWildcard = (JUseWildcard) thatParameter;
               if (thisWildcard.boundMode () != thatWildcard.boundMode ())
                 return false;
               if (thisWildcard.boundMode () == EWildcardBoundMode.EXTENDS)

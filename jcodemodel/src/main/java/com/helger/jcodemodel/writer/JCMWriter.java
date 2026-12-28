@@ -61,7 +61,7 @@ import com.helger.jcodemodel.components.JDocComment;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.resources.AbstractJResourceFile;
 import com.helger.jcodemodel.components.resources.JResourceDir;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.writer.ProgressCodeWriter.IProgressTracker;
 
 /**
@@ -336,7 +336,7 @@ public class JCMWriter
     ValueEnforcer.notNull (aPackage, "Package");
 
     // write classes
-    for (final JDefinedClass c : aPackage.classes ())
+    for (final JClass c : aPackage.classes ())
     {
       if (c.isHidden ())
       {

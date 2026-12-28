@@ -49,13 +49,13 @@ import org.junit.Test;
 import com.helger.base.string.StringRemove;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.JUseVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
- * {@link JTypeVar} tests.
+ * {@link JUseVar} tests.
  *
  * @author Philip Helger
  */
@@ -65,9 +65,9 @@ public final class JTypeVarTest
   public void testBasic () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cls = cm._class ("Test");
+    final JClass cls = cm._class ("Test");
     final JMethod m = cls.method (JMod.PUBLIC, cm.VOID, "foo");
-    final JTypeVar tv = m.generify ("T");
+    final JUseVar tv = m.generify ("T");
     tv.bound (cm.parseType ("java.lang.Comparable<T>").boxify ());
     tv.bound (cm.ref (Serializable.class));
 

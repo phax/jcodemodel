@@ -57,11 +57,11 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JOp;
 import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 import com.helger.jcodemodel.components.expressions.JOp.ESide;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JAnonymousClass;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JTypeVar;
-import com.helger.jcodemodel.components.types.JTypeVarClass;
+import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JUseVar;
+import com.helger.jcodemodel.components.types.used.JUseVarClass;
 
 /**
  * {@link JMethod} invocation
@@ -98,9 +98,9 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
   private final AJTypeUse m_aConstructorType;
 
   /**
-   * Lazily created list of {@link JTypeVar}s.
+   * Lazily created list of {@link JUseVar}s.
    */
-  private List <JTypeVar> m_aTypeVariables;
+  private List <JUseVar> m_aTypeVariables;
 
   public JInvocation (@Nullable final JCodeModel aOwner,
                          @Nullable final IJGenerable aObject,
@@ -321,7 +321,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
   @NonNull
   public JInvocation narrow (@NonNull final String sName)
   {
-    final JTypeVar v = new JTypeVar (_narrowOwner (), sName);
+    final JUseVar v = new JUseVar (_narrowOwner (), sName);
     if (m_aTypeVariables == null)
       m_aTypeVariables = new ArrayList <> (3);
     m_aTypeVariables.add (v);
@@ -352,7 +352,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
   @NonNull
   public JInvocation narrow (@NonNull final AReferenceUse aBound)
   {
-    final JTypeVarClass v = new JTypeVarClass (aBound);
+    final JUseVarClass v = new JUseVarClass (aBound);
     if (m_aTypeVariables == null)
       m_aTypeVariables = new ArrayList <> (3);
     m_aTypeVariables.add (v);
@@ -360,10 +360,10 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
   }
 
   @NonNull
-  public List <JTypeVar> typeParamList ()
+  public List <JUseVar> typeParamList ()
   {
     if (m_aTypeVariables == null)
-      return Collections.<JTypeVar> emptyList ();
+      return Collections.<JUseVar> emptyList ();
     return new ArrayList <> (m_aTypeVariables);
   }
 
@@ -373,7 +373,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
     {
       f.print ('<');
       int nIndex = 0;
-      for (final JTypeVar aTypeVar : m_aTypeVariables)
+      for (final JUseVar aTypeVar : m_aTypeVariables)
       {
         if (nIndex++ > 0)
           f.print (',');
@@ -449,7 +449,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
     else
       f.print (')');
 
-    if (m_aConstructorType instanceof JDefinedClass && ((JDefinedClass) m_aConstructorType).isAnonymous ())
+    if (m_aConstructorType instanceof JClass && ((JClass) m_aConstructorType).isAnonymous ())
     {
       ((JAnonymousClass) m_aConstructorType).declareBody (f);
     }
@@ -506,7 +506,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
     if (m_aTypeVariables != null)
     {
       aHCGen = aHCGen.append (m_aTypeVariables.size ());
-      for (final JTypeVar typeVariable : m_aTypeVariables)
+      for (final JUseVar typeVariable : m_aTypeVariables)
       {
         aHCGen = aHCGen.append (typeVariable.fullName ());
       }

@@ -40,10 +40,10 @@
  */
 package com.helger.jcodemodel.exceptions;
 
-import com.helger.jcodemodel.components.types.JErrorClass;
+import com.helger.jcodemodel.components.types.used.JErrorUse;
 
 /**
- * This exception purely indicates, that the {@link JErrorClass} is used which is never intended.
+ * This exception purely indicates, that the {@link JErrorUse} is used which is never intended.
  *
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;
  */

@@ -49,8 +49,8 @@ import org.junit.Test;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JAnonymousClass;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -62,7 +62,7 @@ public final class AnonymousClassFuncTest
   public void testBasic () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cls = cm._class ("Test");
+    final JClass cls = cm._class ("Test");
     final JMethod m = cls.method (JMod.PUBLIC, cm.VOID, "foo");
 
     final JAnonymousClass c = cm.anonymousClass (cm.ref (Iterator.class).narrow (Double.class));

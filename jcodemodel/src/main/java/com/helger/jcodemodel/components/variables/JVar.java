@@ -60,7 +60,7 @@ import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.modifiers.JMods;
-import com.helger.jcodemodel.components.types.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 
 /**
  * Variables and fields.

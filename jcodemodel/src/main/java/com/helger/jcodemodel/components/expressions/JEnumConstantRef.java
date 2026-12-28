@@ -48,7 +48,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.types.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 
 /**
  * Enum Constant reference. When used as an {@link IJExpression}, this object represents a reference

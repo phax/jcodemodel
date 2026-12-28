@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,7 +58,7 @@ import com.helger.jcodemodel.components.JPackage;
  *
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JNarrowedClass extends AReferenceUse
+public class JNarrowedUse extends AReferenceUse
 {
   /**
    * A generic class with type parameters.
@@ -69,27 +69,27 @@ public class JNarrowedClass extends AReferenceUse
    */
   private final List <? extends AReferenceUse> m_aArgs;
 
-  public JNarrowedClass (@NonNull final AReferenceUse aBasis, @NonNull final AReferenceUse aArg)
+  public JNarrowedUse (@NonNull final AReferenceUse aBasis, @NonNull final AReferenceUse aArg)
   {
     this (aBasis, Collections.singletonList (aArg));
   }
 
-  public JNarrowedClass (@NonNull final AReferenceUse aBasis, @NonNull final AReferenceUse [] aArgs)
+  public JNarrowedUse (@NonNull final AReferenceUse aBasis, @NonNull final AReferenceUse [] aArgs)
   {
     this (aBasis, Arrays.asList (aArgs));
   }
 
-  public JNarrowedClass (@NonNull final AReferenceUse aBasis, @NonNull final List <? extends AReferenceUse> aArgs)
+  public JNarrowedUse (@NonNull final AReferenceUse aBasis, @NonNull final List <? extends AReferenceUse> aArgs)
   {
     super (aBasis.owner ());
-    ValueEnforcer.isFalse (aBasis instanceof JNarrowedClass, () -> "aBasis may not be a narrowed class: " + aBasis);
+    ValueEnforcer.isFalse (aBasis instanceof JNarrowedUse, () -> "aBasis may not be a narrowed class: " + aBasis);
     ValueEnforcer.notNull (aArgs, "NarrowingClasses");
     m_aBasis = aBasis;
     m_aArgs = aArgs;
   }
 
   @Override
-  public boolean containsTypeVar (@Nullable final JTypeVar aVar)
+  public boolean containsTypeVar (@Nullable final JUseVar aVar)
   {
     if (m_aBasis.containsTypeVar (aVar))
       return true;
@@ -106,24 +106,24 @@ public class JNarrowedClass extends AReferenceUse
   }
 
   @Override
-  public JNarrowedClass narrow (@NonNull final AReferenceUse aClazz)
+  public JNarrowedUse narrow (@NonNull final AReferenceUse aClazz)
   {
     ValueEnforcer.notNull (aClazz, "NarrowingClass");
 
     final List <AReferenceUse> newArgs = new ArrayList <> (m_aArgs);
     newArgs.add (aClazz);
-    return new JNarrowedClass (m_aBasis, newArgs);
+    return new JNarrowedUse (m_aBasis, newArgs);
   }
 
   @Override
-  public JNarrowedClass narrow (@NonNull final AReferenceUse... aClazz)
+  public JNarrowedUse narrow (@NonNull final AReferenceUse... aClazz)
   {
     ValueEnforcer.notNull (aClazz, "NarrowingClass");
 
     final List <AReferenceUse> newArgs = new ArrayList <> (m_aArgs);
     for (final AReferenceUse aClass : aClazz)
       newArgs.add (aClass);
-    return new JNarrowedClass (m_aBasis, newArgs);
+    return new JNarrowedUse (m_aBasis, newArgs);
   }
 
   @Override
@@ -293,7 +293,7 @@ public class JNarrowedClass extends AReferenceUse
   }
 
   @Override
-  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
                                              @NonNull final List <? extends AReferenceUse> aBindings)
   {
     final AReferenceUse b = m_aBasis.substituteParams (aVariables, aBindings);
@@ -308,7 +308,7 @@ public class JNarrowedClass extends AReferenceUse
     }
 
     if (bDifferent)
-      return new JNarrowedClass (b, clazz);
+      return new JNarrowedUse (b, clazz);
     return this;
   }
 
@@ -325,7 +325,7 @@ public class JNarrowedClass extends AReferenceUse
     // are per-definitionem not identical!
     if (obj == null || !getClass ().equals (obj.getClass ()))
       return false;
-    final JNarrowedClass that = (JNarrowedClass) obj;
+    final JNarrowedUse that = (JNarrowedUse) obj;
     return m_aBasis.equals (that.m_aBasis) && m_aArgs.equals (that.m_aArgs);
   }
 

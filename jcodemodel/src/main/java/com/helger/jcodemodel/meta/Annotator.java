@@ -60,7 +60,7 @@ import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJAnnotatable;
 import com.helger.jcodemodel.components.JAnnotationArrayMember;
 import com.helger.jcodemodel.components.JAnnotationUse;
-import com.helger.jcodemodel.components.types.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;

@@ -42,7 +42,7 @@ package com.helger.jcodemodel;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -57,7 +57,7 @@ public final class NestedClassFuncTest
   public void testBasic () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass c = cm._package ("foo")._class (0, "Foo");
+    final JClass c = cm._package ("foo")._class (0, "Foo");
     c._extends (cm.ref (MockInnerClass.class));
 
     CodeModelTestsHelper.parseCodeModel (cm);

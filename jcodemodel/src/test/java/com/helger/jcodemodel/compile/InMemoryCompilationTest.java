@@ -62,7 +62,7 @@ import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.resources.JTextFile;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.writer.JCMWriter;
 
 public final class InMemoryCompilationTest
@@ -80,7 +80,7 @@ public final class InMemoryCompilationTest
     final String toStringVal = "TEST_VALUE";
     final JCodeModel cm = new JCodeModel ();
 
-    final JDefinedClass jClass = cm._class (JMod.PUBLIC, "my.Clazz");
+    final JClass jClass = cm._class (JMod.PUBLIC, "my.Clazz");
     final JMethod jMethodToString = jClass.method (JMod.PUBLIC, cm.ref (String.class), "toString");
     jMethodToString.annotate (Override.class);
     jMethodToString.body ()._return (JExpr.lit (toStringVal));
@@ -98,7 +98,7 @@ public final class InMemoryCompilationTest
     final String toStringVal = "TEST_VALUE";
     final JCodeModel cm = new JCodeModel ();
 
-    final JDefinedClass jClass = cm._class (JMod.PUBLIC, "Clazz2");
+    final JClass jClass = cm._class (JMod.PUBLIC, "Clazz2");
     final JMethod jMethodToString = jClass.method (JMod.PUBLIC, cm.ref (String.class), "toString");
     jMethodToString.annotate (Override.class);
     jMethodToString.body ()._return (JExpr.lit (toStringVal));
@@ -163,7 +163,7 @@ public final class InMemoryCompilationTest
   {
     final JCodeModel cm = new JCodeModel ();
 
-    final JDefinedClass jClass = cm._class (JMod.PUBLIC, "com.example.TestError");
+    final JClass jClass = cm._class (JMod.PUBLIC, "com.example.TestError");
     final JMethod jMethodToString = jClass.method (JMod.PUBLIC, cm.ref (String.class), "toString");
     jMethodToString.annotate (Override.class);
     // Type error

@@ -38,109 +38,65 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.base.enforce.ValueEnforcer;
-import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
-import com.helger.jcodemodel.components.EWildcardBoundMode;
+import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.JPackage;
 
 /**
- * Represents a wildcard type like "? extends Foo" or "? super Foo".
+ * Special class object that represents the type of "null".
  * <p>
- * Instances of this class can be obtained from {@link AReferenceUse#wildcard(EWildcardBoundMode)}
- * <p>
- * Our modeling of types are starting to look really ugly. ideally it should have been done somewhat
- * like APT, but it's too late now.
+ * Use this class with care.
  *
- * @author Kohsuke Kawaguchi
+ * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JTypeWildcard extends AReferenceUse
+public final class JNullUse extends AReferenceUse
 {
-  private final AReferenceUse m_aBoundClass;
-  private final EWildcardBoundMode m_eBoundMode;
-
-  protected JTypeWildcard (@NonNull final AReferenceUse aBoundClass, @NonNull final EWildcardBoundMode eBoundMode)
+  public JNullUse (@NonNull final JCodeModel aOwner)
   {
-    super (aBoundClass.owner ());
-    ValueEnforcer.notNull (eBoundMode, "BoundMode");
-    m_aBoundClass = aBoundClass;
-    m_eBoundMode = eBoundMode;
-  }
-
-  @NonNull
-  public AReferenceUse bound ()
-  {
-    return m_aBoundClass;
-  }
-
-  @NonNull
-  @Override
-  public AJTypeUse declarable ()
-  {
-    return m_aBoundClass;
-  }
-
-  @Override
-  public boolean containsTypeVar (@Nullable final JTypeVar aVar)
-  {
-    return m_aBoundClass.containsTypeVar (aVar);
-  }
-
-  @NonNull
-  public EWildcardBoundMode boundMode ()
-  {
-    return m_eBoundMode;
+    super (aOwner);
   }
 
   @Override
   @NonNull
   public String name ()
   {
-    return m_eBoundMode.declarationTokens () + m_aBoundClass.name ();
+    return "null";
   }
 
   @Override
   @NonNull
   public String fullName ()
   {
-    return m_eBoundMode.declarationTokens () + m_aBoundClass.fullName ();
+    return "null";
+  }
+
+  @Override
+  @NonNull
+  public JPackage _package ()
+  {
+    return owner ().rootPackage ();
   }
 
   @Override
   @Nullable
-  public JPackage _package ()
+  public AReferenceUse _extends ()
   {
     return null;
   }
 
-  /**
-   * Returns the class bound of this variable.
-   * <p>
-   * If no bound is given, this method returns {@link Object}.
-   */
-
-  @Override
-  public AReferenceUse _extends ()
-  {
-    return m_eBoundMode == EWildcardBoundMode.EXTENDS ? m_aBoundClass : _package ().owner ().ref (Object.class);
-  }
-
-  /**
-   * Returns the interface bounds of this variable.
-   */
   @Override
   @NonNull
   public Iterator <AReferenceUse> _implements ()
   {
-    return m_aBoundClass._implements ();
+    return Collections.emptyIterator ();
   }
 
   @Override
@@ -156,31 +112,10 @@ public class JTypeWildcard extends AReferenceUse
   }
 
   @Override
-  public boolean isError ()
-  {
-    return m_aBoundClass.isError ();
-  }
-
-  @Override
   @NonNull
-  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
                                              @NonNull final List <? extends AReferenceUse> aBindings)
   {
-    final AReferenceUse nb = m_aBoundClass.substituteParams (aVariables, aBindings);
-    if (nb == m_aBoundClass)
-      return this;
-    return new JTypeWildcard (nb, EWildcardBoundMode.EXTENDS);
-  }
-
-  @Override
-  public void generate (@NonNull final IJFormatter f)
-  {
-    if (m_aBoundClass._extends () == null)
-    {
-      // instead of "? extends Object" or "? super Object"
-      f.print ("?");
-    }
-    else
-      f.print (m_eBoundMode.declarationTokens ()).generable (m_aBoundClass);
+    return this;
   }
 }

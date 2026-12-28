@@ -62,8 +62,8 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
 import com.helger.base.io.nonblocking.NonBlockingBufferedWriter;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JUseVar;
 import com.helger.jcodemodel.util.JCSecureLoader;
 
 /**
@@ -201,13 +201,13 @@ public class JStaticJavaFile extends AbstractJResourceFile
 
   private class JStaticClass extends AReferenceUse
   {
-    private final JTypeVar [] typeParams;
+    private final JUseVar [] typeParams;
 
     JStaticClass ()
     {
       super (m_aPkg.owner ());
       // TODO: allow those to be specified
-      typeParams = new JTypeVar [0];
+      typeParams = new JUseVar [0];
     }
 
     @Override
@@ -257,13 +257,13 @@ public class JStaticJavaFile extends AbstractJResourceFile
     }
 
     @Override
-    public JTypeVar [] typeParams ()
+    public JUseVar [] typeParams ()
     {
       return typeParams;
     }
 
     @Override
-    protected AReferenceUse substituteParams (final JTypeVar [] variables,
+    protected AReferenceUse substituteParams (final JUseVar [] variables,
                                                final List <? extends AReferenceUse> bindings)
     {
       return this;

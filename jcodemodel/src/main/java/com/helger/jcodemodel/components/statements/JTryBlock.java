@@ -50,7 +50,7 @@ import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJStatement;
 import com.helger.jcodemodel.components.statements.trycatch.JTryResource;
-import com.helger.jcodemodel.components.types.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**

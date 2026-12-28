@@ -62,9 +62,9 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.JJavaName;
 import com.helger.jcodemodel.components.resources.JResourceDir;
-import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.EClassType;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JResourceAlreadyExistsException;
@@ -76,7 +76,7 @@ import com.helger.jcodemodel.util.FSName;
 public class JPackage implements
                       IJDeclaration,
                       IJGenerable,
-                      IJClassContainer <JDefinedClass>,
+                      IJClassContainer <JClass>,
                       IJAnnotatable,
                       IJDocCommentable
 {
@@ -158,7 +158,7 @@ public class JPackage implements
   /**
    * List of classes contained within this package keyed by their name.
    */
-  private final Map <FSName, JDefinedClass> m_aClasses = new TreeMap <> ();
+  private final Map <FSName, JClass> m_aClasses = new TreeMap <> ();
 
   /**
    * Lazily created list of package annotations.
@@ -244,14 +244,14 @@ public class JPackage implements
   }
 
   @NonNull
-  public JDefinedClass _class (final int nMods,
+  public JClass _class (final int nMods,
                                @NonNull final String sClassName,
                                @NonNull final EClassType eClassType) throws JCodeModelException
   {
     final FSName aKey = _createFSName (sClassName);
 
     // Is the class name unique in this package?
-    JDefinedClass aDC = m_aClasses.get (aKey);
+    JClass aDC = m_aClasses.get (aKey);
     if (aDC != null)
       throw new JClassAlreadyExistsException (aDC);
 
@@ -269,21 +269,21 @@ public class JPackage implements
       throw new JResourceAlreadyExistsException (aRD.fullChildName (sClassFilename));
 
     // Create a new class
-    aDC = new JDefinedClass (this, nMods, sClassName, eClassType);
+    aDC = new JClass (this, nMods, sClassName, eClassType);
     m_aClasses.put (aKey, aDC);
 
     return aDC;
   }
 
   /**
-   * Gets a reference to the already created {@link JDefinedClass}.
+   * Gets a reference to the already created {@link JClass}.
    *
    * @param sName
    *        Class name to search
    * @return <code>null</code> if the class is not yet created.
    */
   @Nullable
-  public JDefinedClass _getClass (@Nullable final String sName)
+  public JClass _getClass (@Nullable final String sName)
   {
     final FSName aKey = _createFSName (sName);
     return m_aClasses.get (aKey);
@@ -360,7 +360,7 @@ public class JPackage implements
    * @return the top-level classes defined in this package.
    */
   @NonNull
-  public Collection <JDefinedClass> classes ()
+  public Collection <JClass> classes ()
   {
     return m_aClasses.values ();
   }
@@ -375,7 +375,7 @@ public class JPackage implements
   public boolean isDefined (@Nullable final String sClassLocalName)
   {
     if (sClassLocalName != null)
-      for (final JDefinedClass clazz : m_aClasses.values ())
+      for (final JClass clazz : m_aClasses.values ())
         if (clazz.name ().equals (sClassLocalName))
           return true;
     return false;
@@ -470,7 +470,7 @@ public class JPackage implements
   public boolean buildsErrorTypeRefs ()
   {
     // check classes
-    for (final JDefinedClass c : m_aClasses.values ())
+    for (final JClass c : m_aClasses.values ())
     {
       if (c.isHidden ())
       {
@@ -487,7 +487,7 @@ public class JPackage implements
   /* package */public int countArtifacts ()
   {
     int ret = 0;
-    for (final JDefinedClass c : m_aClasses.values ())
+    for (final JClass c : m_aClasses.values ())
     {
       if (c.isHidden ())
       {

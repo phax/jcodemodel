@@ -45,7 +45,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IJGenerable;
-import com.helger.jcodemodel.components.types.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JCatchFormalParameter;
 
 /**

@@ -51,8 +51,8 @@ import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.JUseVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -66,19 +66,19 @@ public final class JInvocationTest
   public void testWithGenerics () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cls = cm._class ("TestInvocation");
-    final JTypeVar tc = cls.generify ("IMPL");
+    final JClass cls = cm._class ("TestInvocation");
+    final JUseVar tc = cls.generify ("IMPL");
 
     final JMethod mc = cls.constructor (JMod.PUBLIC);
     mc.param (JMod.FINAL, tc, "ctor");
 
     final JMethod m1 = cls.method (JMod.PUBLIC, cm.VOID, "foo1");
-    final JTypeVar tv1 = m1.generify ("T");
+    final JUseVar tv1 = m1.generify ("T");
     m1.param (JMod.FINAL, tv1, "foo");
     m1.body ()._return ();
 
     final JMethod m1a = cls.method (JMod.PUBLIC, cm.VOID, "foo1a");
-    final JTypeVar tv1a = m1a.generify ("T", BigInteger.class);
+    final JUseVar tv1a = m1a.generify ("T", BigInteger.class);
     m1a.param (JMod.FINAL, tv1a, "foo");
     m1a.body ()._return ();
 
@@ -87,9 +87,9 @@ public final class JInvocationTest
     m1b.body ()._return ();
 
     final JMethod m2 = cls.method (JMod.PUBLIC, cm.VOID, "foo2");
-    final JTypeVar tv21 = m2.generify ("T");
-    final JTypeVar tv22 = m2.generify ("U");
-    final JTypeVar tv23 = m2.generify ("V");
+    final JUseVar tv21 = m2.generify ("T");
+    final JUseVar tv22 = m2.generify ("U");
+    final JUseVar tv23 = m2.generify ("V");
     m2.param (JMod.FINAL, tv21, "t");
     m2.param (JMod.FINAL, tv22, "u");
     m2.param (JMod.FINAL, tv23, "v");
@@ -121,7 +121,7 @@ public final class JInvocationTest
   public void testChainedInvoke () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cls = cm._class ("TestInvocation2");
+    final JClass cls = cm._class ("TestInvocation2");
 
     final JMethod m1 = cls.method (JMod.PUBLIC, cls, "foo1");
     m1.body ()._return (JExpr._this ());

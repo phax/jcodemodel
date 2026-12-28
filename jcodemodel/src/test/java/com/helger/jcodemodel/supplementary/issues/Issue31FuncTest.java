@@ -46,9 +46,9 @@ import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JAnonymousClass;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl.ValueHolderInstanceImpl;
@@ -73,7 +73,7 @@ public final class Issue31FuncTest
     final JMethod initfield = basefield.method (JMod.PROTECTED, cm.VOID, "initialize");
     initfield.body ().assign (apectfield, JExpr._new (aspect).arg (jtype.dotclass ()).arg (JExpr._null ()));
 
-    final JDefinedClass cls = cm._class (JMod.PUBLIC, "TestClass1Impl");
+    final JClass cls = cm._class (JMod.PUBLIC, "TestClass1Impl");
     final JMethod m = cls.method (JMod.PUBLIC, cm.VOID, "foo");
     m.body ().decl (abstractFieldClass, "_testField", JExpr._new (basefield));
 

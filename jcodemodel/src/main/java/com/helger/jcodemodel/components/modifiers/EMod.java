@@ -54,11 +54,11 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JAnnotatedClass;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JNarrowedClass;
-import com.helger.jcodemodel.components.types.JReferencedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JAnnotatedUse;
+import com.helger.jcodemodel.components.types.used.JNarrowedUse;
+import com.helger.jcodemodel.components.types.used.JClassUse;
 
 /**
  * Modifiers applied to declared/defined elements, ordered by name ascending.
@@ -275,19 +275,19 @@ public enum EMod
    */
   public boolean isPresent (final @Nullable AReferenceUse ajc)
   {
-    if (ajc instanceof final JDefinedClass jdc)
+    if (ajc instanceof final JClass jdc)
     {
       return isPresentJMod (jdc.mods ().getValue ());
     }
-    if (ajc instanceof final JReferencedClass jrc)
+    if (ajc instanceof final JClassUse jrc)
     {
       return isPresentModifiers (jrc.getReferencedClass ().getModifiers ());
     }
-    if (ajc instanceof final JAnnotatedClass jac)
+    if (ajc instanceof final JAnnotatedUse jac)
     {
       return isPresent (jac.basis ());
     }
-    if (ajc instanceof final JNarrowedClass jnc)
+    if (ajc instanceof final JNarrowedUse jnc)
     {
       return isPresent (jnc.basis ());
     }

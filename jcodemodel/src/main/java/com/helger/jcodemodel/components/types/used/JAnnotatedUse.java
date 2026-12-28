@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
@@ -90,7 +90,7 @@ import com.helger.jcodemodel.components.JPackage;
  *
  * @since 4.2.0
  */
-public class JAnnotatedClass extends AReferenceUse
+public class JAnnotatedUse extends AReferenceUse
 {
   /**
    * The wrapped class that this annotation applies to.
@@ -110,7 +110,7 @@ public class JAnnotatedClass extends AReferenceUse
    * @param aAnnotation
    *        The annotation to apply. May not be <code>null</code>.
    */
-  public JAnnotatedClass (@NonNull final AReferenceUse aBasis, @NonNull final JAnnotationUse aAnnotation)
+  public JAnnotatedUse (@NonNull final AReferenceUse aBasis, @NonNull final JAnnotationUse aAnnotation)
   {
     this (aBasis, Collections.singletonList (aAnnotation));
   }
@@ -123,7 +123,7 @@ public class JAnnotatedClass extends AReferenceUse
    * @param aAnnotations
    *        The annotations to apply. May not be <code>null</code> or empty.
    */
-  public JAnnotatedClass (@NonNull final AReferenceUse aBasis, @NonNull final List <JAnnotationUse> aAnnotations)
+  public JAnnotatedUse (@NonNull final AReferenceUse aBasis, @NonNull final List <JAnnotationUse> aAnnotations)
   {
     super (aBasis.owner ());
     ValueEnforcer.notNull (aBasis, "Basis");
@@ -152,27 +152,27 @@ public class JAnnotatedClass extends AReferenceUse
 
   @Override
   @NonNull
-  public JAnnotatedClass annotated (@NonNull final Class <? extends Annotation> aClazz)
+  public JAnnotatedUse annotated (@NonNull final Class <? extends Annotation> aClazz)
   {
     return annotated (owner ().ref (aClazz));
   }
 
   @Override
   @NonNull
-  public JAnnotatedClass annotated (@NonNull final AReferenceUse aClazz)
+  public JAnnotatedUse annotated (@NonNull final AReferenceUse aClazz)
   {
     final List <JAnnotationUse> newAnnotations = new ArrayList <> (m_aAnnotations);
     newAnnotations.add (new JAnnotationUse (aClazz));
-    return new JAnnotatedClass (m_aBasis, newAnnotations);
+    return new JAnnotatedUse (m_aBasis, newAnnotations);
   }
 
   @Override
   @NonNull
-  public JAnnotatedClass annotated (@NonNull final JAnnotationUse aAnnotation)
+  public JAnnotatedUse annotated (@NonNull final JAnnotationUse aAnnotation)
   {
     final List <JAnnotationUse> newAnnotations = new ArrayList <> (m_aAnnotations);
     newAnnotations.add (aAnnotation);
-    return new JAnnotatedClass (m_aBasis, newAnnotations);
+    return new JAnnotatedUse (m_aBasis, newAnnotations);
   }
 
   @Override
@@ -253,7 +253,7 @@ public class JAnnotatedClass extends AReferenceUse
   }
 
   @Override
-  public boolean containsTypeVar (@Nullable final JTypeVar aVar)
+  public boolean containsTypeVar (@Nullable final JUseVar aVar)
   {
     return m_aBasis.containsTypeVar (aVar);
   }
@@ -267,7 +267,7 @@ public class JAnnotatedClass extends AReferenceUse
 
   @Override
   @NonNull
-  public JTypeVar [] typeParams ()
+  public JUseVar [] typeParams ()
   {
     return m_aBasis.typeParams ();
   }
@@ -280,13 +280,13 @@ public class JAnnotatedClass extends AReferenceUse
   }
 
   @Override
-  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
                                              @NonNull final List <? extends AReferenceUse> aBindings)
   {
     final AReferenceUse newBasis = m_aBasis.substituteParams (aVariables, aBindings);
     if (newBasis == m_aBasis)
       return this;
-    return new JAnnotatedClass (newBasis, m_aAnnotations);
+    return new JAnnotatedUse (newBasis, m_aAnnotations);
   }
 
   @Override
@@ -312,7 +312,7 @@ public class JAnnotatedClass extends AReferenceUse
       return true;
     if (obj == null || !getClass ().equals (obj.getClass ()))
       return false;
-    final JAnnotatedClass that = (JAnnotatedClass) obj;
+    final JAnnotatedUse that = (JAnnotatedUse) obj;
     return m_aBasis.equals (that.m_aBasis) && m_aAnnotations.equals (that.m_aAnnotations);
   }
 

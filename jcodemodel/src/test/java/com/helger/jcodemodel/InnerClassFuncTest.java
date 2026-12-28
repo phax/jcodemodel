@@ -47,7 +47,7 @@ import static org.junit.Assert.assertSame;
 import org.junit.Test;
 
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 public final class InnerClassFuncTest
@@ -56,11 +56,11 @@ public final class InnerClassFuncTest
   public void innerClassesAreImported () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass aClass = cm._class ("org.test.DaTestClass");
-    final JDefinedClass daInner1 = aClass._class ("Inner");
-    final JDefinedClass daInnerInner = daInner1._class ("InnerInner");
-    final JDefinedClass daInner2 = aClass._class ("DaTestClassInner");
-    final JDefinedClass daInner2Inner = daInner2._class ("Inner2");
+    final JClass aClass = cm._class ("org.test.DaTestClass");
+    final JClass daInner1 = aClass._class ("Inner");
+    final JClass daInnerInner = daInner1._class ("InnerInner");
+    final JClass daInner2 = aClass._class ("DaTestClassInner");
+    final JClass daInner2Inner = daInner2._class ("Inner2");
     assertSame (daInner2Inner, daInner2.getInnerClass ("Inner2"));
     assertNull (daInner2.getInnerClass ("Inner3"));
 
@@ -77,7 +77,7 @@ public final class InnerClassFuncTest
     aClass.method (JMod.PUBLIC, daInner2, "getInner2");
     aClass.method (JMod.PUBLIC, daInner2Inner, "getInner2Inner");
 
-    final JDefinedClass otherClass = cm._class ("org.test.OtherClass");
+    final JClass otherClass = cm._class ("org.test.OtherClass");
     otherClass.method (JMod.PUBLIC, daInner1, "getInner");
     otherClass.method (JMod.PUBLIC, daInnerInner, "getInnerInner");
     otherClass.method (JMod.PUBLIC, daInner2Inner, "getInner2Inner");

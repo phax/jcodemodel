@@ -19,7 +19,7 @@ import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JBlockVar;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
@@ -28,7 +28,7 @@ import com.helger.jcodemodel.exceptions.JCodeModelException;
 public class SameVarsTestGen {
 
   public void simpleClass(final JPackage root) throws JCodeModelException {
-    final JDefinedClass cl = root._class("SameVarsSimpleClass");
+    final JClass cl = root._class("SameVarsSimpleClass");
 
     JFieldVar fld = cl.field(JMod.PUBLIC | JMod.STATIC, cl.owner().INT, "i", JExpr.lit(3));
     fld.andVar("j");

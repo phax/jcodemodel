@@ -47,7 +47,7 @@ import org.junit.Test;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JMethod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 
 /**
  * Test for https://github.com/phax/jcodemodel/issues/58
@@ -60,7 +60,7 @@ public final class Issue58FuncTest
   public void testIssue () throws Exception
   {
     final JCodeModel generator = JCodeModel.createUnified ();
-    final JDefinedClass aClass = generator._class ("test.Test");
+    final JClass aClass = generator._class ("test.Test");
     final JMethod aMethod = aClass.method (0, generator.VOID, "name");
     aMethod.param (generator.ref ("test.UnknownClass"), "p");
     assertSame (aMethod, aClass.getMethod ("name", new AJTypeUse [] { generator.ref ("test.UnknownClass") }));

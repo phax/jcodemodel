@@ -20,7 +20,7 @@ import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.statements.JForLoop;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JBlockVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.writer.FormatterSettings;
@@ -29,7 +29,7 @@ import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping.EListWrapStrategy
 @TestJCM
 public class ForLoopTestGen {
 
-  public static void addForMethod(JDefinedClass jdc) {
+  public static void addForMethod(JClass jdc) {
     // multiple blocks to avoid variables colliding
     {
       JMethod m = jdc.method(JMod.PUBLIC_STATIC_FINAL, jdc.owner().VOID, "initExpressions");

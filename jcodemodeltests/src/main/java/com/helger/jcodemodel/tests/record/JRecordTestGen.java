@@ -25,8 +25,8 @@ import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.JRecordComponent;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.JUseVar;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
@@ -52,7 +52,7 @@ public class JRecordTestGen
   public JCodeModel testBasicRecord () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("BasicPoint");
+    final JClass rec = cm._package (rootPackage)._record ("BasicPoint");
     rec.recordComponent (cm.INT, "x");
     rec.recordComponent (cm.INT, "y");
     return cm;
@@ -90,7 +90,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithObjectComponents () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("Person");
+    final JClass rec = cm._package (rootPackage)._record ("Person");
     rec.recordComponent (cm.ref (String.class), "name");
     rec.recordComponent (cm.ref (Integer.class), "age");
     return cm;
@@ -110,7 +110,7 @@ public class JRecordTestGen
   public JCodeModel testRecordImplementsInterface () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("NamedPoint");
+    final JClass rec = cm._package (rootPackage)._record ("NamedPoint");
     rec.recordComponent (cm.INT, "x");
     rec.recordComponent (cm.INT, "y");
     rec.recordComponent (cm.ref (String.class), "name");
@@ -135,9 +135,9 @@ public class JRecordTestGen
   public JCodeModel testGenericRecord () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("Pair");
-    final JTypeVar t = rec.generify ("T");
-    final JTypeVar u = rec.generify ("U");
+    final JClass rec = cm._package (rootPackage)._record ("Pair");
+    final JUseVar t = rec.generify ("T");
+    final JUseVar u = rec.generify ("U");
     rec.recordComponent (t, "first");
     rec.recordComponent (u, "second");
     return cm;
@@ -157,8 +157,8 @@ public class JRecordTestGen
   public JCodeModel testRecordWithBoundedTypeParameter () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("PairNumber");
-    final JTypeVar t = rec.generify ("T", Number.class);
+    final JClass rec = cm._package (rootPackage)._record ("PairNumber");
+    final JUseVar t = rec.generify ("T", Number.class);
     rec.recordComponent (t, "first");
     rec.recordComponent (t, "second");
     return cm;
@@ -178,7 +178,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithAnnotatedComponent () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("AnnotatedPerson");
+    final JClass rec = cm._package (rootPackage)._record ("AnnotatedPerson");
     final JRecordComponent nameComponent = rec.recordComponent (cm.ref (String.class), "name");
     nameComponent.annotate (RecordAnnotationExample.class);
     rec.recordComponent (cm.INT, "age");
@@ -215,7 +215,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithCompactConstructor () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("Range");
+    final JClass rec = cm._package (rootPackage)._record ("Range");
     final JRecordComponent rcLo = rec.recordComponent (cm.INT, "lo");
     final JRecordComponent rcHi = rec.recordComponent (cm.INT, "hi");
 
@@ -252,7 +252,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithCanonicalConstructor () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("RangeCanonical");
+    final JClass rec = cm._package (rootPackage)._record ("RangeCanonical");
     final JRecordComponent rcLo = rec.recordComponent (cm.INT, "lo");
     final JRecordComponent rcHi = rec.recordComponent (cm.INT, "hi");
 
@@ -288,7 +288,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithMethod () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("PointDistance");
+    final JClass rec = cm._package (rootPackage)._record ("PointDistance");
     final JRecordComponent rcX = rec.recordComponent (cm.INT, "x");
     final JRecordComponent rcY = rec.recordComponent (cm.INT, "y");
 
@@ -321,7 +321,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithStaticMembers () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("PointStatic");
+    final JClass rec = cm._package (rootPackage)._record ("PointStatic");
     rec.recordComponent (cm.INT, "x");
     rec.recordComponent (cm.INT, "y");
 
@@ -353,8 +353,8 @@ public class JRecordTestGen
   public JCodeModel testNestedRecord () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass outer = cm._package (rootPackage)._class ("Outer");
-    final JDefinedClass inner = outer._record (JMod.PUBLIC, "Inner");
+    final JClass outer = cm._package (rootPackage)._class ("Outer");
+    final JClass inner = outer._record (JMod.PUBLIC, "Inner");
     inner.recordComponent (cm.ref (String.class), "value");
     return cm;
   }
@@ -379,7 +379,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithJavadoc () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("PointJavadoc");
+    final JClass rec = cm._package (rootPackage)._record ("PointJavadoc");
     final JRecordComponent rcX = rec.recordComponent (cm.INT, "x");
     final JRecordComponent rcY = rec.recordComponent (cm.INT, "y");
     rec.javadoc ().add ("Represents a 2D point.");
@@ -402,7 +402,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithVarargsComponent () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("SeriesVarArgs");
+    final JClass rec = cm._package (rootPackage)._record ("SeriesVarArgs");
     rec.recordComponent (cm.ref (String.class), "name");
     rec.recordComponentVararg (cm.INT, "values");
     return cm;
@@ -422,7 +422,7 @@ public class JRecordTestGen
   public JCodeModel testRecordWithArrayComponent () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass rec = cm._package (rootPackage)._record ("ArrayRecord");
+    final JClass rec = cm._package (rootPackage)._record ("ArrayRecord");
     rec.recordComponent (cm.ref (String.class).array (), "names");
     rec.recordComponent (cm.INT.array ().array (), "matrix");
     return cm;

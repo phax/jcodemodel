@@ -46,7 +46,7 @@ import org.junit.Test;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
@@ -57,7 +57,7 @@ public class JVarTest
   public void testEMods () throws JCodeModelException
   {
     JCodeModel jcm = new JCodeModel ();
-    JDefinedClass jdc = jcm._class ("TestClass");
+    JClass jdc = jcm._class ("TestClass");
     JMethod jm = jdc.method (JMod.PUBLIC, jcm.VOID, "testmethod");
     JVar jv = jm.body ().decl (jcm.ref (String.class), "testVar");
     // can only be set final. Default should be none at all

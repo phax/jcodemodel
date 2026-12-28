@@ -18,7 +18,7 @@ import com.helger.jcodemodel.compile.annotation.TestJCM;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.writer.FormatterSettings;
@@ -27,7 +27,7 @@ import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping.EListWrapStrategy
 @TestJCM
 public class FieldVarFormatTestGen {
 
-  protected static void addField(JDefinedClass clazz) {
+  protected static void addField(JClass clazz) {
     clazz.field(JMod.PUBLIC_STATIC_FINAL, clazz.owner().CHAR.array(), "a", JExpr._null());
     JFieldVar b =
         clazz.field(JMod.PUBLIC_STATIC_FINAL, clazz.owner().CHAR.array(), "b", JExpr.arrayInit(JExpr.lit('b')));

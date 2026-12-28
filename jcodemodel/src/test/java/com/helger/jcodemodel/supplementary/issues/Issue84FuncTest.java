@@ -47,8 +47,8 @@ import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.expressions.JExpr;
-import com.helger.jcodemodel.components.types.JAnonymousClass;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -63,10 +63,10 @@ public final class Issue84FuncTest
   {
     final JCodeModel cm = new JCodeModel ();
 
-    final JDefinedClass outerClass = cm._class ("test.Outer");
-    final JDefinedClass innerClass = outerClass._class ("Inner");
+    final JClass outerClass = cm._class ("test.Outer");
+    final JClass innerClass = outerClass._class ("Inner");
 
-    final JDefinedClass testClass = cm._class ("test.Test");
+    final JClass testClass = cm._class ("test.Test");
     final JAnonymousClass anonymousClass = cm.anonymousClass (cm.ref (ArrayList.class).narrow (innerClass));
     testClass.field (0, cm.ref (List.class).narrow (innerClass), "field", JExpr._new (anonymousClass));
 

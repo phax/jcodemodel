@@ -62,8 +62,8 @@ import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.statements.JBlock;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JArgVar;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.components.variables.JVarArgVar;
@@ -105,7 +105,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    */
   private JBlock m_aBody;
 
-  private final JDefinedClass m_aOwningClass;
+  private final JClass m_aOwningClass;
 
   /**
    * javadoc comments for this JMethod
@@ -138,7 +138,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @param sName
    *        Name of this method. May neither be <code>null</code> nor empty.
    */
-  public JMethod (@NonNull final JDefinedClass aOwningClass,
+  public JMethod (@NonNull final JClass aOwningClass,
                   final int nMods,
                   @NonNull final AJTypeUse aReturnType,
                   @NonNull final String sName)
@@ -160,7 +160,7 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
    * @param aClass
    *        Class containing this constructor. May not be <code>null</code>.
    */
-  public JMethod (final int nMods, @NonNull final JDefinedClass aClass)
+  public JMethod (final int nMods, @NonNull final JClass aClass)
   {
     ValueEnforcer.notNull (aClass, "Class");
     m_aMods = JMods.forMethod (nMods);
@@ -737,10 +737,10 @@ public class JMethod extends AbstractJGenerifiableImpl implements IJAnnotatable,
   }
 
   /**
-   * @return The {@link JDefinedClass} to which this methods belongs. Never <code>null</code>.
+   * @return The {@link JClass} to which this methods belongs. Never <code>null</code>.
    */
   @NonNull
-  public JDefinedClass owningClass ()
+  public JClass owningClass ()
   {
     return m_aOwningClass;
   }

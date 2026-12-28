@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -55,6 +55,8 @@ import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.IJClassContainer;
 import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.types.EClassType;
+import com.helger.jcodemodel.components.types.defined.AbstractJClassContainer;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
@@ -64,7 +66,7 @@ import com.helger.jcodemodel.exceptions.JCodeModelException;
  * @author Kohsuke Kawaguchi
  * @see JCodeModel#directClass(String)
  */
-public class JDirectClass extends AReferenceUse implements IJClassContainer <JDirectClass>
+public class JDirectUse extends AReferenceUse implements IJClassContainer <JDirectUse>
 {
   private final String m_sFullName;
 
@@ -89,9 +91,9 @@ public class JDirectClass extends AReferenceUse implements IJClassContainer <JDi
    * Nested classes as a map from name to a defined class. The name is all capitalized in a case
    * sensitive file system to avoid conflicts. Lazily created to save footprint.
    */
-  protected Map <String, JDirectClass> m_aClasses;
+  protected Map <String, JDirectUse> m_aClasses;
 
-  public JDirectClass (@NonNull final JCodeModel aOwner,
+  public JDirectUse (@NonNull final JCodeModel aOwner,
                           @Nullable final IJClassContainer <?> aOuter,
                           @NonNull final EClassType eClassType,
                           @NonNull final String sFullName)
@@ -215,16 +217,16 @@ public class JDirectClass extends AReferenceUse implements IJClassContainer <JDi
 
   @Override
   @NonNull
-  protected AReferenceUse substituteParams (final JTypeVar [] aVariables,
+  protected AReferenceUse substituteParams (final JUseVar [] aVariables,
                                              final List <? extends AReferenceUse> aBindings)
   {
     return this;
   }
 
   @NonNull
-  protected JDirectClass createInnerClass (final int nMods, final EClassType eClassType, final String sName)
+  protected JDirectUse createInnerClass (final int nMods, final EClassType eClassType, final String sName)
   {
-    return new JDirectClass (owner (), this, eClassType, sName);
+    return new JDirectUse (owner (), this, eClassType, sName);
   }
 
   public final boolean isClass ()
@@ -238,7 +240,7 @@ public class JDirectClass extends AReferenceUse implements IJClassContainer <JDi
   }
 
   @NonNull
-  public final JDirectClass _class (final int nMods, @NonNull final String sName, @NonNull final EClassType eClassType)
+  public final JDirectUse _class (final int nMods, @NonNull final String sName, @NonNull final EClassType eClassType)
                                                                                                                      throws JCodeModelException
   {
     final String sRealName;
@@ -250,7 +252,7 @@ public class JDirectClass extends AReferenceUse implements IJClassContainer <JDi
     // Existing class?
     if (m_aClasses != null)
     {
-      final JDirectClass aExistingClass = m_aClasses.get (sRealName);
+      final JDirectUse aExistingClass = m_aClasses.get (sRealName);
       if (aExistingClass != null)
         throw new JClassAlreadyExistsException (aExistingClass);
     }
@@ -258,7 +260,7 @@ public class JDirectClass extends AReferenceUse implements IJClassContainer <JDi
       m_aClasses = new TreeMap <> ();
 
     // Create and add inner class
-    final JDirectClass c = createInnerClass (nMods, eClassType, sName);
+    final JDirectUse c = createInnerClass (nMods, eClassType, sName);
     m_aClasses.put (sRealName, c);
     return c;
   }
@@ -268,7 +270,7 @@ public class JDirectClass extends AReferenceUse implements IJClassContainer <JDi
    * returned collection!
    */
   @NonNull
-  public final Collection <JDirectClass> classes ()
+  public final Collection <JDirectUse> classes ()
   {
     if (m_aClasses == null)
       return Collections.emptyList ();
@@ -284,7 +286,7 @@ public class JDirectClass extends AReferenceUse implements IJClassContainer <JDi
     if (o == null || !getClass ().equals (o.getClass ()))
       return false;
 
-    final JDirectClass rhs = (JDirectClass) o;
+    final JDirectUse rhs = (JDirectUse) o;
     return m_sFullName.equals (rhs.m_sFullName);
   }
 

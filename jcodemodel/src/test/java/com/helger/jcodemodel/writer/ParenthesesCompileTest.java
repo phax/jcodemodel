@@ -75,7 +75,7 @@ import com.helger.jcodemodel.components.expressions.JLambda;
 import com.helger.jcodemodel.components.expressions.JLambdaParam;
 import com.helger.jcodemodel.components.expressions.JOp;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JBlockVar;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
@@ -182,7 +182,7 @@ public final class ParenthesesCompileTest
    * @return The name of the created method
    */
   @NonNull
-  private static String _addMethod (@NonNull final JDefinedClass aClass,
+  private static String _addMethod (@NonNull final JClass aClass,
                                     @NonNull final AJTypeUse aReturnType,
                                     @NonNull final AJTypeUse aParamType,
                                     @NonNull final String sName,
@@ -207,7 +207,7 @@ public final class ParenthesesCompileTest
    * @return The names of all created methods
    */
   @NonNull
-  private static ICommonsList <String> _addAllCombinations (@NonNull final JDefinedClass aClass,
+  private static ICommonsList <String> _addAllCombinations (@NonNull final JClass aClass,
                                                             @NonNull final AJTypeUse aReturnType,
                                                             @NonNull final AJTypeUse aParamType,
                                                             @NonNull final Function <JVar [], IJExpression []> aBaseOperands,
@@ -290,7 +290,7 @@ public final class ParenthesesCompileTest
   @NonNull
   private static ICommonsList <String> _buildIntClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
-    final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_INT);
+    final JClass aClass = aCM._class (JMod.PUBLIC, CLASS_INT);
     aClass.field (JMod.PRIVATE | JMod.STATIC | JMod.FINAL,
                   aCM.INT.array (),
                   FIELD_ARRAY,
@@ -347,7 +347,7 @@ public final class ParenthesesCompileTest
   @NonNull
   private static ICommonsList <String> _buildBoolClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
-    final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_BOOL);
+    final JClass aClass = aCM._class (JMod.PUBLIC, CLASS_BOOL);
 
     final ICommonsList <NamedBinary> aBinaries = new CommonsArrayList <> ();
     aBinaries.add (new NamedBinary ("cand", JOp::cand));
@@ -387,7 +387,7 @@ public final class ParenthesesCompileTest
   @NonNull
   private static ICommonsList <String> _buildStringClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
-    final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_STRING);
+    final JClass aClass = aCM._class (JMod.PUBLIC, CLASS_STRING);
     final AJTypeUse aString = aCM.ref (String.class);
 
     final ICommonsList <NamedBinary> aBinaries = new CommonsArrayList <> ();
@@ -423,7 +423,7 @@ public final class ParenthesesCompileTest
   @NonNull
   private static ICommonsList <String> _buildLambdaClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
-    final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_LAMBDA);
+    final JClass aClass = aCM._class (JMod.PUBLIC, CLASS_LAMBDA);
     final AJTypeUse aIntUnaryOperator = aCM.ref (java.util.function.IntUnaryOperator.class);
 
     final ICommonsList <String> ret = new CommonsArrayList <> ();

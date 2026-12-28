@@ -64,10 +64,10 @@ import com.helger.jcodemodel.components.IJDeclaration;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.IJStatement;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JAnonymousClass;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JNarrowedClass;
+import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JNarrowedUse;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.util.NullWriter;
@@ -108,7 +108,7 @@ public class JFormatter implements IJFormatter
      * @return <code>true</code> if the short name is ambiguous in context of enclosingClass and
      *         classes with this name can't be imported.
      */
-    public boolean isAmbiguousIn (@NonNull final JDefinedClass aEnclosingClass)
+    public boolean isAmbiguousIn (@NonNull final JClass aEnclosingClass)
     {
       // more than one type with the same name
       if (m_aReferencedClasses.size () > 1)
@@ -135,7 +135,7 @@ public class JFormatter implements IJFormatter
       {
         // make sure that there's no other class with this name within the
         // same package
-        for (final JDefinedClass aClass : aEnclosingClass._package ().classes ())
+        for (final JClass aClass : aEnclosingClass._package ().classes ())
           // even if this is the only "String" class we use,
           // if the class called "String" is in the same package,
           // we still need to import it.
@@ -281,7 +281,7 @@ public class JFormatter implements IJFormatter
       if (aRealClass instanceof JAnonymousClass)
         // get the super class of the anonymous class
         return _getClassForImport (((JAnonymousClass) aRealClass).base ());
-      if (aRealClass instanceof JNarrowedClass)
+      if (aRealClass instanceof JNarrowedUse)
       {
         // Never imported narrowed class but the erasure only
         aRealClass = aRealClass.erasure ();
@@ -458,7 +458,7 @@ public class JFormatter implements IJFormatter
   private JPackage m_aPckJavaLang;
 
   /**
-   * Only used by {@link IJFormatter#containsErrorTypes(JDefinedClass) containsErrorTypes} method
+   * Only used by {@link IJFormatter#containsErrorTypes(JClass) containsErrorTypes} method
    */
   private boolean m_bContainsErrorTypes;
 
@@ -978,7 +978,7 @@ public class JFormatter implements IJFormatter
   }
 
   private boolean _collectCausesNoAmbiguities (@NonNull final AReferenceUse aReference,
-                                               @NonNull final JDefinedClass aClassToBeWritten)
+                                               @NonNull final JClass aClassToBeWritten)
   {
     if (m_bDebugImport)
     {
@@ -1007,7 +1007,7 @@ public class JFormatter implements IJFormatter
    *         referenced class
    */
   private boolean _collectShouldBeImported (@NonNull final AReferenceUse aReference,
-                                            @NonNull final JDefinedClass aClassToBeWritten)
+                                            @NonNull final JClass aClassToBeWritten)
   {
     if (m_bDebugImport)
     {
@@ -1020,7 +1020,7 @@ public class JFormatter implements IJFormatter
       // get the super class of the anonymous class
       aRealReference = ((JAnonymousClass) aRealReference).base ();
     }
-    if (aRealReference instanceof JNarrowedClass)
+    if (aRealReference instanceof JNarrowedUse)
     {
       // Remove the generic arguments
       aRealReference = aRealReference.erasure ();
@@ -1055,7 +1055,7 @@ public class JFormatter implements IJFormatter
    *        {@link AReferenceUse} that is the current class being processed
    */
   private void _collectImportOuterClassIfCausesNoAmbiguities (@NonNull final AReferenceUse aReference,
-                                                              @NonNull final JDefinedClass aClassToBeWritten)
+                                                              @NonNull final JClass aClassToBeWritten)
   {
     if (m_bDebugImport)
     {
@@ -1118,7 +1118,7 @@ public class JFormatter implements IJFormatter
       // Get the super class of the anonymous class
       aRealReference = jac.base ();
     }
-    if (aRealReference instanceof JNarrowedClass)
+    if (aRealReference instanceof JNarrowedUse)
     {
       // Remove generic type arguments
       aRealReference = aRealReference.erasure ();
@@ -1170,7 +1170,7 @@ public class JFormatter implements IJFormatter
    * @param aClassToBeWritten
    *        Class to be written
    */
-  void writeClassFull (@NonNull final JDefinedClass aClassToBeWritten)
+  void writeClassFull (@NonNull final JClass aClassToBeWritten)
   {
     m_aPckJavaLang = aClassToBeWritten.owner ()._package ("java.lang");
 
@@ -1279,7 +1279,7 @@ public class JFormatter implements IJFormatter
     }
   }
 
-  public static boolean containsErrorTypes (@NonNull final JDefinedClass aClass)
+  public static boolean containsErrorTypes (@NonNull final JClass aClass)
   {
     try (final JFormatter aFormatter = new JFormatter (new SourcePrintWriter (NullWriter.getInstance (), "\n"),
                                                        new FormatterSettings ().configure (o -> o.indent.useTabs ())))

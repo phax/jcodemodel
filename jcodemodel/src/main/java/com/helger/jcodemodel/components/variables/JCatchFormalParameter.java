@@ -47,7 +47,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.AJTypeUse;
-import com.helger.jcodemodel.components.types.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 
 ///
 ///  A variable that is declared in a catch block

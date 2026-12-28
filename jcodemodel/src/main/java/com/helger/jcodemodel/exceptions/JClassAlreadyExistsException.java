@@ -43,8 +43,8 @@ package com.helger.jcodemodel.exceptions;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.base.enforce.ValueEnforcer;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 
 /**
  * Indicates that the class is already created.<br>
@@ -63,7 +63,7 @@ public class JClassAlreadyExistsException extends JCodeModelException
   }
 
   /**
-   * Gets a reference to the existing {@link JDefinedClass}.
+   * Gets a reference to the existing {@link JClass}.
    *
    * @return This method always return non-null valid object.
    */

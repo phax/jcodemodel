@@ -45,7 +45,7 @@ import org.junit.Test;
 
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
@@ -56,7 +56,7 @@ public class JFieldVarTest
   public void testEMods () throws JCodeModelException
   {
     JCodeModel jcm = new JCodeModel ();
-    JDefinedClass jdc = jcm._class ("TestClass");
+    JClass jdc = jcm._class ("TestClass");
     JVar jfv = jdc.field (JMod.PUBLIC, jcm.ref (String.class), "testVar");
     Assert.assertTrue (jfv.isEMod (EMod.PUBLIC));
 

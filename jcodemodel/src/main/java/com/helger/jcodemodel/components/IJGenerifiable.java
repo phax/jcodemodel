@@ -42,8 +42,8 @@ package com.helger.jcodemodel.components;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JUseVar;
 
 /**
  * Declarations that can have type variables. Something that can be made into a generic.
@@ -57,10 +57,10 @@ public interface IJGenerifiable extends IJDeclaration, IJOwned
    *
    * @param sName
    *        type variable name
-   * @return The created {@link JTypeVar}
+   * @return The created {@link JUseVar}
    */
   @NonNull
-  JTypeVar generify (@NonNull String sName);
+  JUseVar generify (@NonNull String sName);
 
   /**
    * Adds a new type variable to this declaration with a bound.
@@ -69,10 +69,10 @@ public interface IJGenerifiable extends IJDeclaration, IJOwned
    *        type variable name
    * @param aExtends
    *        Bound class
-   * @return The created {@link JTypeVar}
+   * @return The created {@link JUseVar}
    */
   @NonNull
-  default JTypeVar generify (@NonNull final String sName, @NonNull final Class <?> aExtends)
+  default JUseVar generify (@NonNull final String sName, @NonNull final Class <?> aExtends)
   {
     return generify (sName, owner ().ref (aExtends));
   }
@@ -84,10 +84,10 @@ public interface IJGenerifiable extends IJDeclaration, IJOwned
    *        type variable name
    * @param aExtends
    *        Bound class
-   * @return The created {@link JTypeVar}
+   * @return The created {@link JUseVar}
    */
   @NonNull
-  default JTypeVar generify (@NonNull final String sName, @NonNull final AReferenceUse aExtends)
+  default JUseVar generify (@NonNull final String sName, @NonNull final AReferenceUse aExtends)
   {
     return generify (sName).bound (aExtends);
   }
@@ -98,5 +98,5 @@ public interface IJGenerifiable extends IJDeclaration, IJOwned
    * @return All type parameters
    */
   @NonNull
-  JTypeVar [] typeParams ();
+  JUseVar [] typeParams ();
 }

@@ -45,7 +45,7 @@ import java.util.Comparator;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.jcodemodel.components.types.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 
 /**
  * Comparator object that sorts {@link AReferenceUse}es in the order of their names.

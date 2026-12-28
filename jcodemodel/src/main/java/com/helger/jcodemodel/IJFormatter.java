@@ -50,7 +50,7 @@ import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.IJDeclaration;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.IJStatement;
-import com.helger.jcodemodel.components.types.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.writer.FormatterSettings;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;

@@ -55,9 +55,9 @@ import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.statements.JBlock;
-import com.helger.jcodemodel.components.types.AReferenceUse;
 import com.helger.jcodemodel.components.types.EClassType;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.components.variables.JVar;
 
@@ -73,13 +73,13 @@ import com.helger.jcodemodel.components.variables.JVar;
 ///
 /// ```
 ///
-/// Upon creation, this class adds itself in the target [JDefinedClass] as an
+/// Upon creation, this class adds itself in the target [JClass] as an
 /// extra declaration
 ///
 public class JLazy implements IJDeclaration, IJOwned
 {
   /// the class this is inserted into.
-  private final JDefinedClass m_aClazz;
+  private final JClass m_aClazz;
 
   private final AReferenceUse m_aExpressionType;
 
@@ -126,7 +126,7 @@ public class JLazy implements IJDeclaration, IJOwned
 
   private static final EnumSet <EClassType> ALLOWED_CLASS_TYPES = EnumSet.of (EClassType.CLASS, EClassType.ENUM);
 
-  public JLazy (final JDefinedClass clazz, final AReferenceUse expressionType, final String methodName)
+  public JLazy (final JClass clazz, final AReferenceUse expressionType, final String methodName)
   {
     ValueEnforcer.isTrue (JJavaName.isJavaIdentifier (methodName), () -> "Illegal variable name '" + methodName + "'");
     ValueEnforcer.isTrue (ALLOWED_CLASS_TYPES.contains (clazz.getClassType ()),
@@ -138,7 +138,7 @@ public class JLazy implements IJDeclaration, IJOwned
     clazz.getExtraDeclarations ().add (this);
   }
 
-  public JLazy (final JDefinedClass clazz, final Class <?> expressionType, final String methodName)
+  public JLazy (final JClass clazz, final Class <?> expressionType, final String methodName)
   {
     this (clazz, clazz.owner ().ref (expressionType), methodName);
   }

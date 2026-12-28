@@ -50,14 +50,14 @@ import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JDirectClass;
-import com.helger.jcodemodel.components.types.JNarrowedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JDirectUse;
+import com.helger.jcodemodel.components.types.used.JNarrowedUse;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
- * Test class for class {@link JDirectClass}.
+ * Test class for class {@link JDirectUse}.
  *
  * @author Philip Helger
  */
@@ -68,11 +68,11 @@ public final class JDirectClassTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDirectClass rClassId = cm.directClass ("id.aa.R")._class ("id");
+    final JDirectUse rClassId = cm.directClass ("id.aa.R")._class ("id");
     assertEquals ("id", rClassId.name ());
     assertEquals ("id.aa", rClassId._package ().name ());
     assertEquals ("id.aa.R.id", rClassId.fullName ());
-    final JDirectClass rClassMenu = cm.directClass ("id.aa.R")._class ("menu");
+    final JDirectUse rClassMenu = cm.directClass ("id.aa.R")._class ("menu");
     assertEquals ("menu", rClassMenu.name ());
     assertEquals ("id.aa", rClassMenu._package ().name ());
     assertEquals ("id.aa.R.menu", rClassMenu.fullName ());
@@ -81,7 +81,7 @@ public final class JDirectClassTest
     final JFieldRef myMenu = rClassMenu.staticRef ("myMenu");
 
     final JPackage aPkg2 = cm._package ("id.aa");
-    final JDefinedClass aClassAct = aPkg2._class ("HelloAndroidActivity_");
+    final JClass aClassAct = aPkg2._class ("HelloAndroidActivity_");
     final JMethod aMethodCreate = aClassAct.method (JMod.PUBLIC, cm.BOOLEAN, "onCreateOptionsMenu");
     aMethodCreate.body ().add (JExpr.ref ("menuInflater").invoke ("inflate").arg (myMenu));
     final JMethod aMethodSelected = aClassAct.method (JMod.PUBLIC, cm.BOOLEAN, "onOptionsItemSelected");
@@ -99,8 +99,8 @@ public final class JDirectClassTest
     final JCodeModel cm = JCodeModel.createUnified ();
 
     final AReferenceUse aNarrowedClass = (AReferenceUse) cm.parseType ("com.test.GenericFragmentArguments<S,P>");
-    assertTrue (aNarrowedClass instanceof JNarrowedClass);
-    assertTrue (aNarrowedClass.erasure () instanceof JDirectClass);
+    assertTrue (aNarrowedClass instanceof JNarrowedUse);
+    assertTrue (aNarrowedClass.erasure () instanceof JDirectUse);
     assertEquals ("com.test", aNarrowedClass._package ().name ());
     assertEquals ("GenericFragmentArguments<S,P>", aNarrowedClass.name ());
     assertEquals ("GenericFragmentArguments", aNarrowedClass.erasure ().name ());

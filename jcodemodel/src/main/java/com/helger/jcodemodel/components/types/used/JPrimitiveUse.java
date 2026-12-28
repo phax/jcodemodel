@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
 import org.jspecify.annotations.NonNull;
 
@@ -61,7 +61,7 @@ public class JPrimitiveUse extends AJTypeUse
    * Corresponding wrapper class. For example, this would be "java.lang.Short" for short.
    */
   private final AReferenceUse m_aWrapperClass;
-  private JArrayClass m_aArrayClass;
+  private JArrayUse m_aArrayClass;
   private boolean m_bUseValueOf;
 
   public JPrimitiveUse (@NonNull final JCodeModel aOwner,
@@ -106,10 +106,10 @@ public class JPrimitiveUse extends AJTypeUse
 
   @Override
   @NonNull
-  public JArrayClass array ()
+  public JArrayUse array ()
   {
     if (m_aArrayClass == null)
-      m_aArrayClass = new JArrayClass (m_aOwner, this);
+      m_aArrayClass = new JArrayUse (m_aOwner, this);
     return m_aArrayClass;
   }
 

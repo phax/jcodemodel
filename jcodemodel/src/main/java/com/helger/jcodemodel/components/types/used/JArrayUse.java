@@ -38,89 +38,87 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.exceptions.JErrorClassUsedException;
 
 /**
- * A special {@link AReferenceUse} that represents an error class.
- * <p>
- * Error-types represents holes or placeholders that can't be filled. {@code JErrorClass} differs
- * from {@code JDirectClass} class in that it should never be used in generated code. References to
- * error-classes can be used in hidden class-models. Such classes should never be actually written
- * but can be somehow used during code generation. Use {@code JCodeModel#buildsErrorTypeRefs} method
- * to test if your generated Java-sources contains references to error-types.
- * <p>
- * You should probably always check generated code with {@code JCodeModel#buildsErrorTypeRefs}
- * method if you use any error-types.
- * <p>
- * Most of {@code JErrorClass} methods throws {@code JErrorClassUsedException} unchecked exceptions.
- * Be careful and use {@link AJTypeUse#isError() AbstractJType#isError} method to check for
- * error-types before actually using it's methods.
+ * Array class.
  *
- * @see JCodeModel#buildsErrorTypeRefs()
- * @see JCodeModel#errorClass(String)
- * @author Victor Nazarov
+ * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JErrorClass extends AReferenceUse
+public class JArrayUse extends AReferenceUse
 {
-  private final String m_sMessage;
-  private final String m_sName;
+  // array component type
+  private final AJTypeUse m_aComponentType;
 
-  protected JErrorClass (@NonNull final JCodeModel aOwner, @NonNull final String sMessage)
-  {
-    this (aOwner, sMessage, null);
-  }
-
-  public JErrorClass (@NonNull final JCodeModel aOwner, @NonNull final String sMessage, @Nullable final String sName)
+  public JArrayUse (@NonNull final JCodeModel aOwner, @NonNull final AJTypeUse aComponentType)
   {
     super (aOwner);
-    m_sMessage = sMessage;
-    m_sName = sName;
+    m_aComponentType = ValueEnforcer.notNull (aComponentType, "ComponentType");
   }
 
   @Override
-  @Nullable
+  public boolean containsTypeVar (@Nullable final JUseVar aVar)
+  {
+    return m_aComponentType.containsTypeVar (aVar);
+  }
+
+  @Override
+  @NonNull
   public String name ()
   {
-    return m_sName;
+    return m_aComponentType.name () + "[]";
   }
 
   @Override
   @NonNull
   public String fullName ()
   {
-    throw new JErrorClassUsedException (m_sMessage);
+    return m_aComponentType.fullName () + "[]";
+  }
+
+  @Override
+  @NonNull
+  public String binaryName ()
+  {
+    return m_aComponentType.binaryName () + "[]";
+  }
+
+  @Override
+  public void generate (final IJFormatter f)
+  {
+    f.generable (m_aComponentType).print ("[]");
   }
 
   @Override
   @NonNull
   public JPackage _package ()
   {
-    throw new JErrorClassUsedException (m_sMessage);
+    return owner ().rootPackage ();
   }
 
   @Override
-  @NonNull
   public AReferenceUse _extends ()
   {
-    throw new JErrorClassUsedException (m_sMessage);
+    return owner ().ref (Object.class);
   }
 
   @Override
-  @NonNull
   public Iterator <AReferenceUse> _implements ()
   {
-    throw new JErrorClassUsedException (m_sMessage);
+    return Collections.<AReferenceUse> emptyList ().iterator ();
   }
 
   @Override
@@ -136,22 +134,51 @@ public class JErrorClass extends AReferenceUse
   }
 
   @Override
-  public boolean isError ()
+  public AJTypeUse elementType ()
+  {
+    return m_aComponentType;
+  }
+
+  @Override
+  public boolean isArray ()
   {
     return true;
   }
 
+  @Override
   @NonNull
-  public String getMessage ()
+  protected AReferenceUse substituteParams (final JUseVar [] aVariables,
+                                             final List <? extends AReferenceUse> aBindings)
   {
-    return m_sMessage;
+    if (m_aComponentType.isPrimitive ())
+      return this;
+
+    final AReferenceUse c = ((AReferenceUse) m_aComponentType).substituteParams (aVariables, aBindings);
+    if (c == m_aComponentType)
+      return this;
+
+    return new JArrayUse (owner (), c);
+  }
+
+  //
+  // Equality is based on value
+  //
+
+  @Override
+  public boolean equals (final Object obj)
+  {
+    if (obj == this)
+      return true;
+    if (obj == null || !getClass ().equals (obj.getClass ()))
+      return false;
+
+    final JArrayUse rhs = (JArrayUse) obj;
+    return m_aComponentType.equals (rhs.m_aComponentType);
   }
 
   @Override
-  @NonNull
-  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
-                                             @NonNull final List <? extends AReferenceUse> aBindings)
+  public int hashCode ()
   {
-    return this;
+    return m_aComponentType.hashCode ();
   }
 }

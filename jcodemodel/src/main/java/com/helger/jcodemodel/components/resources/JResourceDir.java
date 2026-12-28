@@ -59,7 +59,7 @@ import com.helger.io.file.FilenameHelper;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.IJOwned;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;
@@ -213,7 +213,7 @@ public class JResourceDir implements IJOwned, Serializable
     if (StringHelper.endsWithIgnoreCase (sName, ".java"))
     {
       // Cut trailing ".java"
-      final JDefinedClass aDC = _getMatchingPackage ()._getClass (sName.substring (0, sName.length () - 5));
+      final JClass aDC = _getMatchingPackage ()._getClass (sName.substring (0, sName.length () - 5));
       if (aDC != null)
         throw new JClassAlreadyExistsException (aDC);
     }
@@ -278,7 +278,7 @@ public class JResourceDir implements IJOwned, Serializable
     if (StringHelper.endsWithIgnoreCase (sSubDirName, ".java"))
     {
       // Cut trailing ".java"
-      final JDefinedClass aDC = _getMatchingPackage ()._getClass (sSubDirName.substring (0, sSubDirName.length () - 5));
+      final JClass aDC = _getMatchingPackage ()._getClass (sSubDirName.substring (0, sSubDirName.length () - 5));
       if (aDC != null)
         throw new JClassAlreadyExistsException (aDC);
     }

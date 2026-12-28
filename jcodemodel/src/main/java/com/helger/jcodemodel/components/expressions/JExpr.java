@@ -62,8 +62,8 @@ import com.helger.jcodemodel.components.expressions.literals.JTextBlock;
 import com.helger.jcodemodel.components.expressionstatements.JAssignment;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
 import com.helger.jcodemodel.components.expressionstatements.JSwitchExpression;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JNarrowedClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JNarrowedUse;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**
@@ -344,7 +344,7 @@ public final class JExpr
   public static IJExpression dotClass (@NonNull final AJTypeUse aClass)
   {
     return (@NonNull final IJFormatter f) -> {
-      final AJTypeUse c = aClass instanceof final JNarrowedClass j ? j.basis () : aClass;
+      final AJTypeUse c = aClass instanceof final JNarrowedUse j ? j.basis () : aClass;
       f.generable (c).print (".class");
     };
   }

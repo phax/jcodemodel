@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.defined;
 
 import java.lang.annotation.Annotation;
 import java.util.*;
@@ -59,6 +59,11 @@ import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.patterns.JLazy;
 import com.helger.jcodemodel.components.statements.JBlock;
+import com.helger.jcodemodel.components.types.EClassType;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JErrorUse;
+import com.helger.jcodemodel.components.types.used.JClassUse;
+import com.helger.jcodemodel.components.types.used.JUseVar;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.writer.JFormatter;
@@ -73,7 +78,7 @@ import com.helger.jcodemodel.writer.JFormatter;
  * You'd want to generate fields and methods on a class. See
  * {@link #method(int, AJTypeUse, String)} and {@link #field(int, AJTypeUse, String)}.
  */
-public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> implements
+public class JClass extends AbstractJClassContainer <JClass> implements
                            IJGenerifiable,
                            IJAnnotatable,
                            IJDocCommentable
@@ -182,11 +187,11 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
     public JCodeModel owner ()
     {
       // The owner is same as the owner of this defined class's owner
-      return JDefinedClass.this.owner ();
+      return JClass.this.owner ();
     }
   };
 
-  public JDefinedClass (@NonNull final IJClassContainer <?> aParent,
+  public JClass (@NonNull final IJClassContainer <?> aParent,
                            final int nMods,
                            @Nullable final String sName,
                            @NonNull final EClassType eClassType)
@@ -204,7 +209,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @param sName
    *        Name of this class
    */
-  public JDefinedClass (@NonNull final JCodeModel aOwner, final int nMods, @Nullable final String sName)
+  public JClass (@NonNull final JCodeModel aOwner, final int nMods, @Nullable final String sName)
   {
     this (aOwner, null, nMods, EClassType.CLASS, sName);
   }
@@ -223,7 +228,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @param sName
    *        Name of this class
    */
-  private JDefinedClass (@NonNull final JCodeModel aOwner,
+  private JClass (@NonNull final JCodeModel aOwner,
                          @Nullable final IJClassContainer <?> aOuter,
                          final int nMods,
                          @NonNull final EClassType eClassType,
@@ -275,7 +280,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return This class
    */
   @NonNull
-  public JDefinedClass _extends (@NonNull final AReferenceUse aSuperClass)
+  public JClass _extends (@NonNull final AReferenceUse aSuperClass)
   {
     ValueEnforcer.notNull (aSuperClass, "SuperClass");
     if (isInterface ())
@@ -300,7 +305,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
   }
 
   @NonNull
-  public JDefinedClass _extends (@NonNull final Class <?> aSuperClass)
+  public JClass _extends (@NonNull final Class <?> aSuperClass)
   {
     return _extends (owner ().ref (aSuperClass));
   }
@@ -327,14 +332,14 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return This class
    */
   @NonNull
-  public JDefinedClass _implements (@NonNull final AReferenceUse aInterface)
+  public JClass _implements (@NonNull final AReferenceUse aInterface)
   {
     m_aInterfaces.add (aInterface);
     return this;
   }
 
   @NonNull
-  public JDefinedClass _implements (@NonNull final Class <?> aInterface)
+  public JClass _implements (@NonNull final Class <?> aInterface)
   {
     return _implements (owner ().ref (aInterface));
   }
@@ -357,26 +362,26 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
    * @return This class
    */
   @NonNull
-  public JDefinedClass permits (@NonNull final AReferenceUse @NonNull... aClasses)
+  public JClass permits (@NonNull final AReferenceUse @NonNull... aClasses)
   {
     if (aClasses != null)
     {
       for (final AReferenceUse ajc : aClasses)
       {
-        if (ajc instanceof final JDefinedClass jdc)
+        if (ajc instanceof final JClass jdc)
         {
           m_aPermited.add (jdc);
         }
         else
-          if (ajc instanceof final JReferencedClass jrc)
+          if (ajc instanceof final JClassUse jrc)
           {
             m_aPermited.add (jrc);
           }
           else
             throw new UnsupportedOperationException ("only " +
-                                                     JDefinedClass.class.getSimpleName () +
+                                                     JClass.class.getSimpleName () +
                                                      " and " +
-                                                     JReferencedClass.class.getSimpleName () +
+                                                     JClassUse.class.getSimpleName () +
                                                      " can be permitted");
       }
     }
@@ -1047,7 +1052,7 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
     // All inner classes
     if (m_aClasses != null)
     {
-      for (final JDefinedClass dc : m_aClasses.values ())
+      for (final JClass dc : m_aClasses.values ())
       {
         f.newline ().declaration (dc);
       }
@@ -1103,34 +1108,34 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
 
   @Override
   @NonNull
-  public JTypeVar generify (@NonNull final String sName)
+  public JUseVar generify (@NonNull final String sName)
   {
     return m_aGenerifiable.generify (sName);
   }
 
   @Override
   @NonNull
-  public JTypeVar generify (@NonNull final String sName, @NonNull final Class <?> aBoundClass)
+  public JUseVar generify (@NonNull final String sName, @NonNull final Class <?> aBoundClass)
   {
     return m_aGenerifiable.generify (sName, aBoundClass);
   }
 
   @Override
   @NonNull
-  public JTypeVar generify (@NonNull final String sName, @NonNull final AReferenceUse aBoundClass)
+  public JUseVar generify (@NonNull final String sName, @NonNull final AReferenceUse aBoundClass)
   {
     return m_aGenerifiable.generify (sName, aBoundClass);
   }
 
   @Override
   @NonNull
-  public JTypeVar [] typeParams ()
+  public JUseVar [] typeParams ()
   {
     return m_aGenerifiable.typeParams ();
   }
 
   @Override
-  protected AReferenceUse substituteParams (final JTypeVar [] aVariables,
+  protected AReferenceUse substituteParams (final JUseVar [] aVariables,
                                              final List <? extends AReferenceUse> aBindings)
   {
     return this;
@@ -1194,16 +1199,16 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
 
   @Override
   @NonNull
-  protected JDefinedClass createInnerClass (final int nMods, final EClassType eClassType, final String sName)
+  protected JClass createInnerClass (final int nMods, final EClassType eClassType, final String sName)
   {
-    return new JDefinedClass (this, nMods, sName, eClassType);
+    return new JClass (this, nMods, sName, eClassType);
   }
 
   /**
    * Returns true if this class or it's inner classes contains references to error-types.
    *
    * @return <code>true</code> if an error type is contained, <code>false</code> otherwise
-   * @see JErrorClass
+   * @see JErrorUse
    */
   public boolean containsErrorTypes ()
   {
@@ -1211,14 +1216,14 @@ public class JDefinedClass extends AbstractJClassContainer <JDefinedClass> imple
   }
 
   @Override
-  public JDefinedClass emod (final EMod emod, final EMod... emods)
+  public JClass emod (final EMod emod, final EMod... emods)
   {
     mods ().emod (isInterface () ? EMod.ALLOWED_INTERFACE : EMod.ALLOWED_CLASS, emod, emods);
     return this;
   }
 
   @Override
-  public JDefinedClass removeEMod (final EMod... emods)
+  public JClass removeEMod (final EMod... emods)
   {
     mods ().removeEMod (emods);
     return this;

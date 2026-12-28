@@ -38,53 +38,66 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.IJFormatter;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressionstatements.JInvocation;
+import com.helger.jcodemodel.components.types.defined.JClass;
 
 /**
- * Anonymous class quick hack.
+ * A special type variable that is used inside {@link JInvocation} objects if the parameter type is
+ * an {@link AReferenceUse}
  *
- * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
+ * @author Philip Helger
  */
-public class JAnonymousClass extends JDefinedClass
+public class JUseVarClass extends JUseVar
 {
-  /**
-   * Base interface/class from which this anonymous class is built.
-   */
-  private final AReferenceUse m_aBaseClass;
+  private final AReferenceUse m_aClass;
 
-  public JAnonymousClass (@NonNull final AReferenceUse aBaseClass)
+  public JUseVarClass (@NonNull final AReferenceUse aClass)
   {
-    super (aBaseClass.owner (), 0, null);
-    m_aBaseClass = aBaseClass;
+    super (aClass.owner (), aClass.name ());
+    m_aClass = aClass;
   }
 
-  /**
-   * @return The base class to be used.
-   */
-  @NonNull
-  public AReferenceUse base ()
+  public AReferenceUse getRefClass ()
   {
-    return m_aBaseClass;
+    return m_aClass;
+  }
+
+  @Override
+  @NonNull
+  public String name ()
+  {
+    // This method is used for the main printing
+    if (m_aClass instanceof JClass)
+    {
+      final JUseVar [] aTypeParams = ((JClass) m_aClass).typeParams ();
+      if (aTypeParams.length > 0)
+        // We need the type params here!
+        return new JNarrowedUse (m_aClass, aTypeParams).name ();
+    }
+    return m_aClass.name ();
   }
 
   @Override
   @NonNull
   public String fullName ()
   {
-    // TODO I think this is incorrect! Some "$1" or the like is missing
-    return m_aBaseClass.fullName ();
+    // This method is e.g. used for import statements
+    if (m_aClass instanceof JNarrowedUse)
+      // Avoid the type parameters
+      return ((JNarrowedUse) m_aClass).erasure ().fullName ();
+    return m_aClass.fullName ();
   }
 
   @Override
-  public void generate (final IJFormatter f)
+  @Nullable
+  public JPackage _package ()
   {
-    if (true)
-      m_aBaseClass.generate (f);
-    else
-      f.type (m_aBaseClass);
+    return m_aClass._package ();
   }
 }

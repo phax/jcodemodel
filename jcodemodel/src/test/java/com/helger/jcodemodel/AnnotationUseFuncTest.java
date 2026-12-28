@@ -52,7 +52,7 @@ import com.helger.jcodemodel.components.JAnnotationArrayMember;
 import com.helger.jcodemodel.components.JAnnotationUse;
 import com.helger.jcodemodel.components.JEnumConstant;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
@@ -119,7 +119,7 @@ public final class AnnotationUseFuncTest
   public void testMain () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cls = cm._class ("Test");
+    final JClass cls = cm._class ("Test");
     // JMethod m =
     cls.method (JMod.PUBLIC, cm.VOID, "foo");
 
@@ -128,7 +128,7 @@ public final class AnnotationUseFuncTest
     final JAnnotationUse use = cls.annotate (cm.ref (Retention.class));
 
     // declaring an enum class and an enumconstant as a membervaluepair
-    final JDefinedClass enumcls = cls._enum ("Iamenum");
+    final JClass enumcls = cls._enum ("Iamenum");
     final JEnumConstant ec = enumcls.enumConstant ("GOOD");
     final JEnumConstant ec1 = enumcls.enumConstant ("BAD");
     final JEnumConstant ec2 = enumcls.enumConstant ("BAD");

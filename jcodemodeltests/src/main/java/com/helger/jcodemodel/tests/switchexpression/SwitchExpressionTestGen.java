@@ -24,7 +24,7 @@ import com.helger.jcodemodel.components.expressions.JOp;
 import com.helger.jcodemodel.components.expressionstatements.JSwitchExpression;
 import com.helger.jcodemodel.components.expressionstatements.switchexpression.JCaseStatic;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
@@ -34,7 +34,7 @@ public class SwitchExpressionTestGen
 
   public void basicSwitch (JPackage root, JCodeModel jcm) throws JCodeModelException
   {
-    JDefinedClass cl = root._class ("BasicSwitch");
+    JClass cl = root._class ("BasicSwitch");
     JMethod m = cl.method (JMod.PUBLIC | JMod.STATIC, boolean.class, "isOdd");
     JVar i = m.param (jcm.INT, "i");
     JSwitchExpression sw = JExpr._switch (i);
@@ -73,7 +73,7 @@ public class SwitchExpressionTestGen
 
   public void switchEnum (JPackage root, JCodeModel jcm) throws JCodeModelException
   {
-    JDefinedClass cl = root._class ("ESwitch");
+    JClass cl = root._class ("ESwitch");
     JMethod m1 = cl.method (JMod.PUBLIC | JMod.STATIC, jcm.INT, "daysIn");
     JVar o = m1.param (jcm.ref (EnumMonths.class), "em");
     JSwitchExpression sw = JExpr._switch (o);
@@ -85,7 +85,7 @@ public class SwitchExpressionTestGen
     sw._case (jcm.ref (EnumMonths.JAN)).or (jcm.ref (EnumMonths.MAR)).yield (JExpr.lit (31));
     sw._case (jcm.ref (EnumMonths.FEB)).yield (JExpr.lit (28));
 
-    JDefinedClass ep = root._enum ("EPeriod");
+    JClass ep = root._enum ("EPeriod");
     JEnumConstant yearConstant = ep.enumConstant ("YEAR");
     JMethod m2 = cl.method (JMod.PUBLIC | JMod.STATIC, jcm.INT, "daysIn");
     o = m2.param (ep, "ep");
@@ -104,7 +104,7 @@ public class SwitchExpressionTestGen
    */
   public void throwVariable (JPackage root, JCodeModel jcm) throws JCodeModelException
   {
-    JDefinedClass cl = root._class ("ThrowSwitch");
+    JClass cl = root._class ("ThrowSwitch");
     JMethod m = cl.method (JMod.PUBLIC | JMod.STATIC, jcm.VOID, "check");
     JVar i = m.param (jcm.INT, "i");
     JVar e = m.param (jcm.ref (RuntimeException.class), "e");

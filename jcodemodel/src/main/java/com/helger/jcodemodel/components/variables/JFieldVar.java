@@ -55,7 +55,7 @@ import com.helger.jcodemodel.components.JDocComment;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;
 
 /**
@@ -64,7 +64,7 @@ import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;
  */
 public class JFieldVar extends JBlockVar implements IJDocCommentable
 {
-  private final JDefinedClass m_aOwnerClass;
+  private final JClass m_aOwnerClass;
 
   /**
    * javadoc comments for this JFieldVar
@@ -85,7 +85,7 @@ public class JFieldVar extends JBlockVar implements IJDocCommentable
    * @param aInit
    *        Value to initialize this variable to
    */
-  public JFieldVar (@NonNull final JDefinedClass aOwnerClass,
+  public JFieldVar (@NonNull final JClass aOwnerClass,
                     @NonNull final JMods aMods,
                     @NonNull final AJTypeUse aType,
                     @NonNull final String sName,
@@ -105,7 +105,7 @@ public class JFieldVar extends JBlockVar implements IJDocCommentable
    * @return The owning class. Never <code>null</code>.
    */
   @NonNull
-  public JDefinedClass owner ()
+  public JClass owner ()
   {
     return m_aOwnerClass;
   }

@@ -22,7 +22,7 @@ import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.statements.JTryBlock;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.writer.FormatterSettings;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping.EListWrapStrategy;
@@ -30,7 +30,7 @@ import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping.EListWrapStrategy
 @TestJCM
 public class CatchClauseTestGen {
 
-  public static void addCatchMethod(JDefinedClass jdc) {
+  public static void addCatchMethod(JClass jdc) {
     {
       JMethod m = jdc.method(JMod.PUBLIC_STATIC_FINAL, jdc.owner().VOID, "multiplecatch");
       JTryBlock tr = m.body()._try();

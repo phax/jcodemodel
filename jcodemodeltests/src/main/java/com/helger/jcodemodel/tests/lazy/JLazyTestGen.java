@@ -19,7 +19,7 @@ import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.patterns.JLazy;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM
@@ -34,7 +34,7 @@ public class JLazyTestGen {
   }
 
   public void testLazyClass(JPackage root) throws JCodeModelException {
-    JDefinedClass lazyClass = root._class("GeneratedLazyClass");
+    JClass lazyClass = root._class("GeneratedLazyClass");
 
     var syncinstance =
         new JLazy(lazyClass, Integer.class, "getSyncInstance")

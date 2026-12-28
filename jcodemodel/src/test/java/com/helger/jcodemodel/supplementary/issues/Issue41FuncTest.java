@@ -50,7 +50,7 @@ import com.helger.jcodemodel.components.JEnumConstant;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.statements.JSwitch;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
@@ -66,9 +66,9 @@ public final class Issue41FuncTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass c2 = cm._package ("issue41")._class ("Issue41Test");
+    final JClass c2 = cm._package ("issue41")._class ("Issue41Test");
 
-    final JDefinedClass jEnumClass = c2._enum ("MyEnum");
+    final JClass jEnumClass = c2._enum ("MyEnum");
     final JEnumConstant ca = jEnumClass.enumConstant ("A");
     final JEnumConstant cb = jEnumClass.enumConstant ("B");
     jEnumClass.enumConstant ("C");
@@ -89,9 +89,9 @@ public final class Issue41FuncTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass c2 = cm._package ("issue41")._class ("Issue41Test2");
+    final JClass c2 = cm._package ("issue41")._class ("Issue41Test2");
 
-    final JDefinedClass jEnumClass = c2._enum ("MyEnum");
+    final JClass jEnumClass = c2._enum ("MyEnum");
     final JEnumConstant ca = jEnumClass.enumConstant ("A");
     final JEnumConstant cb = jEnumClass.enumConstant ("B");
     jEnumClass.enumConstant ("C");
@@ -117,8 +117,8 @@ public final class Issue41FuncTest
 
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass c2 = cm._package ("issue41")._class ("Issue41Test3");
-    final JDefinedClass jEnumClass = c2._enum ("MyEnum");
+    final JClass c2 = cm._package ("issue41")._class ("Issue41Test3");
+    final JClass jEnumClass = c2._enum ("MyEnum");
 
     final JMethod m = c2.method (0, jEnumClass, "dummy");
     final JVar p = m.param (cm.INT, "val");

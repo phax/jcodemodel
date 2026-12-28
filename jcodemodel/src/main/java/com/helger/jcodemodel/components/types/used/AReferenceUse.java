@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
@@ -65,6 +65,8 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
+import com.helger.jcodemodel.components.types.defined.AbstractJClassContainer;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**
@@ -72,17 +74,17 @@ import com.helger.jcodemodel.components.variables.JVar;
  * parameterized type.
  * <p>
  * To be exact, this object represents an "use" of a reference type, not necessarily a declaration
- * of it, which is modeled as {@link JDefinedClass}.
+ * of it, which is modeled as {@link JClass}.
  */
 public abstract class AReferenceUse extends AJTypeUse
 {
   /**
    * Sometimes useful reusable empty array.
    */
-  public static final JTypeVar [] EMPTY_ARRAY = {};
+  public static final JUseVar [] EMPTY_ARRAY = {};
 
   private final JCodeModel m_aOwner;
-  private JArrayClass m_aArrayClass;
+  private JArrayUse m_aArrayClass;
 
   protected AReferenceUse (@NonNull final JCodeModel aOwner)
   {
@@ -108,7 +110,7 @@ public abstract class AReferenceUse extends AJTypeUse
    * Gets the package to which this class belongs. TODO: shall we move move this down?
    *
    * @return The {@link JPackage} this class belongs to. Is usually not <code>null</code> except for
-   *         the {@link JTypeVar} and the {@link JTypeWildcard} implementation.
+   *         the {@link JUseVar} and the {@link JUseWildcard} implementation.
    */
   public abstract JPackage _package ();
 
@@ -251,10 +253,10 @@ public abstract class AReferenceUse extends AJTypeUse
 
   @Override
   @NonNull
-  public JArrayClass array ()
+  public JArrayUse array ()
   {
     if (m_aArrayClass == null)
-      m_aArrayClass = new JArrayClass (owner (), this);
+      m_aArrayClass = new JArrayUse (owner (), this);
     return m_aArrayClass;
   }
 
@@ -267,7 +269,7 @@ public abstract class AReferenceUse extends AJTypeUse
    * @return Never <code>null</code>. Narrowed class.
    */
   @NonNull
-  public JNarrowedClass narrow (@NonNull final Class <?> aClazz)
+  public JNarrowedUse narrow (@NonNull final Class <?> aClazz)
   {
     return narrow (owner ().ref (aClazz));
   }
@@ -290,13 +292,13 @@ public abstract class AReferenceUse extends AJTypeUse
    * @return Never <code>null</code>. Narrowed class.
    */
   @NonNull
-  public JNarrowedClass narrow (@NonNull final AReferenceUse aClazz)
+  public JNarrowedUse narrow (@NonNull final AReferenceUse aClazz)
   {
-    return new JNarrowedClass (this, aClazz);
+    return new JNarrowedUse (this, aClazz);
   }
 
   @NonNull
-  public JNarrowedClass narrow (@NonNull final AJTypeUse aType)
+  public JNarrowedUse narrow (@NonNull final AJTypeUse aType)
   {
     return narrow (aType.boxify ());
   }
@@ -304,13 +306,13 @@ public abstract class AReferenceUse extends AJTypeUse
   @NonNull
   public AReferenceUse narrow (@NonNull final AReferenceUse... aClazz)
   {
-    return new JNarrowedClass (this, Arrays.asList (aClazz.clone ()));
+    return new JNarrowedUse (this, Arrays.asList (aClazz.clone ()));
   }
 
   @NonNull
   public AReferenceUse narrow (@NonNull final List <? extends AReferenceUse> aClazz)
   {
-    return new JNarrowedClass (this, new ArrayList <> (aClazz));
+    return new JNarrowedUse (this, new ArrayList <> (aClazz));
   }
 
   /**
@@ -319,7 +321,7 @@ public abstract class AReferenceUse extends AJTypeUse
   @NonNull
   public AReferenceUse narrowEmpty ()
   {
-    return new JNarrowedClass (this, new ArrayList <> ());
+    return new JNarrowedUse (this, new ArrayList <> ());
   }
 
   /**
@@ -362,12 +364,12 @@ public abstract class AReferenceUse extends AJTypeUse
    *
    * @param aClazz
    *        The annotation class to apply as a type-use annotation.
-   * @return A new {@link JAnnotatedClass} wrapping this class with the annotation.
+   * @return A new {@link JAnnotatedUse} wrapping this class with the annotation.
    * @since 4.2.0
    * @see IJAnnotatable#annotate(Class) for adding annotations to declarations
    */
   @NonNull
-  public JAnnotatedClass annotated (@NonNull final Class <? extends Annotation> aClazz)
+  public JAnnotatedUse annotated (@NonNull final Class <? extends Annotation> aClazz)
   {
     ValueEnforcer.notNull (aClazz, "Clazz");
     return annotated (owner ().ref (aClazz));
@@ -404,15 +406,15 @@ public abstract class AReferenceUse extends AJTypeUse
    *
    * @param aClazz
    *        The annotation class to apply as a type-use annotation.
-   * @return A new {@link JAnnotatedClass} wrapping this class with the annotation.
+   * @return A new {@link JAnnotatedUse} wrapping this class with the annotation.
    * @since 4.2.0
    * @see IJAnnotatable#annotate(AReferenceUse) for adding annotations to declarations
    */
   @NonNull
-  public JAnnotatedClass annotated (@NonNull final AReferenceUse aClazz)
+  public JAnnotatedUse annotated (@NonNull final AReferenceUse aClazz)
   {
     ValueEnforcer.notNull (aClazz, "Clazz");
-    return new JAnnotatedClass (this, new JAnnotationUse (aClazz));
+    return new JAnnotatedUse (this, new JAnnotationUse (aClazz));
   }
 
   /**
@@ -430,15 +432,15 @@ public abstract class AReferenceUse extends AJTypeUse
    *
    * @param aAnnotation
    *        The pre-configured annotation to apply as a type-use annotation.
-   * @return A new {@link JAnnotatedClass} wrapping this class with the annotation.
+   * @return A new {@link JAnnotatedUse} wrapping this class with the annotation.
    * @since 4.2.0
    * @see #annotated(Class) for simple annotations without parameters
    */
   @NonNull
-  public JAnnotatedClass annotated (@NonNull final JAnnotationUse aAnnotation)
+  public JAnnotatedUse annotated (@NonNull final JAnnotationUse aAnnotation)
   {
     ValueEnforcer.notNull (aAnnotation, "Annotation");
-    return new JAnnotatedClass (this, aAnnotation);
+    return new JAnnotatedUse (this, aAnnotation);
   }
 
   /**
@@ -453,12 +455,12 @@ public abstract class AReferenceUse extends AJTypeUse
   /**
    * Iterates all the type parameters of this class/interface. <br>
    * For example, if this {@link AReferenceUse} represents <code>Set&lt;T&gt;</code>, this method
-   * returns an array that contains single {@link JTypeVar} for 'T'.
+   * returns an array that contains single {@link JUseVar} for 'T'.
    *
    * @return All type parameters as array.
    */
   @NonNull
-  public JTypeVar [] typeParams ()
+  public JUseVar [] typeParams ()
   {
     return EMPTY_ARRAY;
   }
@@ -479,7 +481,7 @@ public abstract class AReferenceUse extends AJTypeUse
    */
   @NonNull
   @Deprecated
-  public final JTypeWildcard wildcard ()
+  public final JUseWildcard wildcard ()
   {
     return wildcardExtends ();
   }
@@ -491,7 +493,7 @@ public abstract class AReferenceUse extends AJTypeUse
    * @since 3.0.0
    */
   @NonNull
-  public final JTypeWildcard wildcardExtends ()
+  public final JUseWildcard wildcardExtends ()
   {
     return wildcard (EWildcardBoundMode.EXTENDS);
   }
@@ -502,7 +504,7 @@ public abstract class AReferenceUse extends AJTypeUse
    * @return never <code>null</code>
    */
   @NonNull
-  public final JTypeWildcard wildcardSuper ()
+  public final JUseWildcard wildcardSuper ()
   {
     return wildcard (EWildcardBoundMode.SUPER);
   }
@@ -515,9 +517,9 @@ public abstract class AReferenceUse extends AJTypeUse
    * @return never <code>null</code>
    */
   @NonNull
-  public final JTypeWildcard wildcard (@NonNull final EWildcardBoundMode eMode)
+  public final JUseWildcard wildcard (@NonNull final EWildcardBoundMode eMode)
   {
-    return new JTypeWildcard (this, eMode);
+    return new JUseWildcard (this, eMode);
   }
 
   /**
@@ -534,7 +536,7 @@ public abstract class AReferenceUse extends AJTypeUse
    * @return Never <code>null</code>.
    */
   @NonNull
-  protected abstract AReferenceUse substituteParams (@NonNull JTypeVar [] aVariables,
+  protected abstract AReferenceUse substituteParams (@NonNull JUseVar [] aVariables,
                                                       @NonNull List <? extends AReferenceUse> aBindings);
 
   /**

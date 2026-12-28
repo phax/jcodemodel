@@ -56,9 +56,9 @@ import org.jspecify.annotations.NonNull;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.JMethod;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JUseVar;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**
@@ -66,13 +66,13 @@ import com.helger.jcodemodel.components.variables.JVar;
  */
 class ClassFiller
 {
-  private final JDefinedClass m_aNewClass;
+  private final JClass m_aNewClass;
   private final JCodeModel m_aCodeModel;
   private final DecidedErrorTypesModelsAdapter m_aModelsAdapter;
 
   ClassFiller (final JCodeModel codeModel,
                final DecidedErrorTypesModelsAdapter modelsAdapter,
-               final JDefinedClass newClass)
+               final JClass newClass)
   {
     m_aCodeModel = codeModel;
     m_aModelsAdapter = modelsAdapter;
@@ -87,7 +87,7 @@ class ClassFiller
     classAnnotator.annotate (element.getAnnotationMirrors ());
     for (final TypeParameterElement parameter : element.getTypeParameters ())
     {
-      final JTypeVar typeVariable = m_aNewClass.generify (parameter.getSimpleName ().toString ());
+      final JUseVar typeVariable = m_aNewClass.generify (parameter.getSimpleName ().toString ());
       environment.put (typeVariable.name (), typeVariable);
       for (final TypeMirror type : parameter.getBounds ())
       {
@@ -123,7 +123,7 @@ class ClassFiller
           methodAnnotator.annotate (executable.getAnnotationMirrors ());
           for (final TypeParameterElement parameter : executable.getTypeParameters ())
           {
-            final JTypeVar typeVariable = method.generify (parameter.getSimpleName ().toString ());
+            final JUseVar typeVariable = method.generify (parameter.getSimpleName ().toString ());
             methodEnvironment.put (typeVariable.name (), typeVariable);
             for (final TypeMirror type : parameter.getBounds ())
             {

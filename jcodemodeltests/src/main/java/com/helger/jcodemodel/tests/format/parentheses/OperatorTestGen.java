@@ -22,7 +22,7 @@ import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.statements.JDoLoop;
 import com.helger.jcodemodel.components.statements.JForLoop;
 import com.helger.jcodemodel.components.statements.JSwitch;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JBlockVar;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
@@ -32,7 +32,7 @@ import com.helger.jcodemodel.writer.settings.Parentheses.EParenthesesStrategy;
 @TestJCM
 public class OperatorTestGen {
 
-  protected static void addMethods(JDefinedClass clazz) {
+  protected static void addMethods(JClass clazz) {
     {
       JMethod meth =
           clazz.method(JMod.PUBLIC | JMod.STATIC, clazz.owner().INT, "multIfSameOddityElseAdd");

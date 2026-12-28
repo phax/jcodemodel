@@ -19,7 +19,7 @@ import com.helger.jcodemodel.compile.annotation.TestJCM;
 import com.helger.jcodemodel.components.JMethod;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
@@ -36,7 +36,7 @@ public class ConciseTryTestGen {
   }
 
   public void basicTry(JPackage root, JCodeModel jcm) throws JCodeModelException {
-    JDefinedClass cl = root._class("BasicTry");
+    JClass cl = root._class("BasicTry");
     JMethod m = cl.method(JMod.PUBLIC, jcm.VOID, "close");
     JVar p = m.param(NoErrorCloseable.class, "p");
     m.body()._try().withResource(p);

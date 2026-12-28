@@ -48,8 +48,8 @@ import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.statements.JBlock;
-import com.helger.jcodemodel.components.types.JDefinedClass;
-import com.helger.jcodemodel.components.types.JDirectClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.JDirectUse;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 /**
@@ -65,20 +65,20 @@ public final class Issue30FuncTest
     final JCodeModel cm = JCodeModel.createUnified ();
 
     final JPackage aPkg1 = cm._package ("id.myapp");
-    final JDefinedClass aClass_R = aPkg1._class ("R");
-    final JDefinedClass aClass_id = aClass_R._class (JMod.PUBLIC | JMod.STATIC, "id");
+    final JClass aClass_R = aPkg1._class ("R");
+    final JClass aClass_id = aClass_R._class (JMod.PUBLIC | JMod.STATIC, "id");
     final JFieldVar aFieldItem = aClass_id.field (JMod.PUBLIC | JMod.STATIC | JMod.FINAL,
                                                   cm.INT,
                                                   "myItem",
                                                   JExpr.lit (1));
-    final JDefinedClass aClass_menu = aClass_R._class (JMod.PUBLIC | JMod.STATIC, "menu");
+    final JClass aClass_menu = aClass_R._class (JMod.PUBLIC | JMod.STATIC, "menu");
     final JFieldVar aFieldMenu = aClass_menu.field (JMod.PUBLIC | JMod.STATIC | JMod.FINAL,
                                                     cm.INT,
                                                     "myMenu",
                                                     JExpr.lit (2));
 
     final JPackage aPkg2 = cm._package ("demo");
-    final JDefinedClass aClassAct = aPkg2._class ("HelloAndroidActivity_");
+    final JClass aClassAct = aPkg2._class ("HelloAndroidActivity_");
     final JMethod aMethodCreate = aClassAct.method (JMod.PUBLIC, cm.BOOLEAN, "onCreateOptionsMenu");
     aMethodCreate.body ().add (JExpr.ref ("menuInflater").invoke ("inflate").arg (aFieldMenu.fieldRef ()));
     final JMethod aMethodSelected = aClassAct.method (JMod.PUBLIC, cm.BOOLEAN, "onOptionsItemSelected");
@@ -97,12 +97,12 @@ public final class Issue30FuncTest
 
     final JPackage aPkg1 = cm._package ("id.myapp.activity");
 
-    final JDefinedClass testClass = aPkg1._class ("TestClass");
+    final JClass testClass = aPkg1._class ("TestClass");
 
-    final JDirectClass androidR = cm.directClass ("android.R");
-    final JDirectClass androidRId = androidR._class ("id");
-    final JDirectClass myR = cm.directClass ("id.myapp.R");
-    final JDirectClass myRId = myR._class ("id");
+    final JDirectUse androidR = cm.directClass ("android.R");
+    final JDirectUse androidRId = androidR._class ("id");
+    final JDirectUse myR = cm.directClass ("id.myapp.R");
+    final JDirectUse myRId = myR._class ("id");
 
     final JBlock constructorBody = testClass.constructor (JMod.PUBLIC).body ();
     constructorBody.decl (cm.INT, "myInt", androidRId.staticRef ("someId"));
@@ -122,12 +122,12 @@ public final class Issue30FuncTest
     final JPackage aPkg1 = cm._package ("id.myapp.activity");
 
     // Class is named like imported class
-    final JDefinedClass testClass = aPkg1._class ("R");
+    final JClass testClass = aPkg1._class ("R");
 
-    final JDirectClass androidR = cm.directClass ("android.R");
-    final JDirectClass androidRId = androidR._class ("id");
-    final JDirectClass myR = cm.directClass ("id.myapp.R");
-    final JDirectClass myRId = myR._class ("id");
+    final JDirectUse androidR = cm.directClass ("android.R");
+    final JDirectUse androidRId = androidR._class ("id");
+    final JDirectUse myR = cm.directClass ("id.myapp.R");
+    final JDirectUse myRId = myR._class ("id");
 
     final JBlock constructorBody = testClass.constructor (JMod.PUBLIC).body ();
     constructorBody.decl (cm.INT, "myInt", androidRId.staticRef ("someId"));

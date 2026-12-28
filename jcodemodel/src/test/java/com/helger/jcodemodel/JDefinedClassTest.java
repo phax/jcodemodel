@@ -54,14 +54,14 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.modifiers.EMod;
 import com.helger.jcodemodel.components.modifiers.JMod;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
- * Test class for class {@link JDefinedClass}.
+ * Test class for class {@link JClass}.
  *
  * @author Philip Helger
  */
@@ -71,7 +71,7 @@ public final class JDefinedClassTest
   public void testSimpleClassWithGetterAndSetter () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass jClass = cm._package ("org.example")._class ("MyFirstClass");
+    final JClass jClass = cm._package ("org.example")._class ("MyFirstClass");
     final JFieldVar jField = jClass.field (JMod.PRIVATE, String.class, "text");
 
     // getter
@@ -91,7 +91,7 @@ public final class JDefinedClassTest
   public void testSimpleClassWithCtorGetterAndSetter () throws JCodeModelException
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass jClass = cm._package ("org.example")._class ("MySecondClass");
+    final JClass jClass = cm._package ("org.example")._class ("MySecondClass");
     jClass.javadoc ().add ("This is my second class comment");
     jClass.javadoc ().addAuthor ().add ("JCodeModel authors");
 
@@ -149,7 +149,7 @@ public final class JDefinedClassTest
      */
 
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass c = cm._package ("myPackage")._class (0, "MyClass");
+    final JClass c = cm._package ("myPackage")._class (0, "MyClass");
     c.headerComment ().add ("Line 1\nLine 2\nLine 3");
     final JFieldVar myField = c.field (JMod.PRIVATE, String.class, "myField");
     c.instanceInit ().assign (JExpr._this ().ref (myField), JExpr.lit ("myValue"));
@@ -168,14 +168,14 @@ public final class JDefinedClassTest
     final JCodeModel cm = JCodeModel.createUnified ();
 
     // Base class
-    final JDefinedClass c1 = cm._package ("myPackage")._class (0, "BaseClass");
+    final JClass c1 = cm._package ("myPackage")._class (0, "BaseClass");
     final JMethod con1 = c1.constructor (JMod.PUBLIC);
     final JVar p1 = con1.param (JMod.FINAL, cm.ref (String.class), "str");
     con1.body ()
         .add (new JFieldRef (cm.ref (System.class), "out").invoke ("println").arg (JExpr.lit ("Got ").plus (p1)));
 
     // Derived class
-    final JDefinedClass c2 = cm._package ("myPackage")._class (0, "DerivedClass");
+    final JClass c2 = cm._package ("myPackage")._class (0, "DerivedClass");
     c2._extends (c1);
     final JMethod con2 = c2.constructor (JMod.PUBLIC);
     con2.body ().add (JExpr.invokeSuper ().arg ("Test"));
@@ -188,7 +188,7 @@ public final class JDefinedClassTest
   public void testEMods () throws JCodeModelException
   {
     final JCodeModel jcm = new JCodeModel ();
-    final JDefinedClass jdc = jcm._class ("TestEModsClass");
+    final JClass jdc = jcm._class ("TestEModsClass");
 
     // basic set
     jdc.emod (EMod.SEALED, EMod.PUBLIC);
@@ -217,11 +217,11 @@ public final class JDefinedClassTest
   public void testTypeNameVar ()
   {
     final JCodeModel jcm = new JCodeModel ();
-    Assert.assertThrows (IllegalArgumentException.class, () -> new JDefinedClass (jcm, JMod.NONE, "double"));
-    Assert.assertThrows (IllegalArgumentException.class, () -> new JDefinedClass (jcm, JMod.NONE, "package"));
-    Assert.assertThrows (IllegalArgumentException.class, () -> new JDefinedClass (jcm, JMod.NONE, "var"));
-    new JDefinedClass (jcm, JMod.NONE, "Double");
-    new JDefinedClass (jcm, JMod.NONE, "Package");
-    new JDefinedClass (jcm, JMod.NONE, "Var");
+    Assert.assertThrows (IllegalArgumentException.class, () -> new JClass (jcm, JMod.NONE, "double"));
+    Assert.assertThrows (IllegalArgumentException.class, () -> new JClass (jcm, JMod.NONE, "package"));
+    Assert.assertThrows (IllegalArgumentException.class, () -> new JClass (jcm, JMod.NONE, "var"));
+    new JClass (jcm, JMod.NONE, "Double");
+    new JClass (jcm, JMod.NONE, "Package");
+    new JClass (jcm, JMod.NONE, "Var");
   }
 }

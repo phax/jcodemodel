@@ -61,8 +61,8 @@ import javax.lang.model.util.AbstractTypeVisitor14;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.components.AJTypeUse;
 import com.helger.jcodemodel.components.EWildcardBoundMode;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;
@@ -164,7 +164,7 @@ class TypeMirrorToJTypeVisitor extends AbstractTypeVisitor14 <AJTypeUse, Void>
   {
     final String typeName = t.asElement ().getSimpleName ().toString ();
     final String fullTypeName = m_aEnvironment.packageName () + "." + typeName;
-    final JDefinedClass jCodeModelClass = m_aCodeModel._getClass (fullTypeName);
+    final JClass jCodeModelClass = m_aCodeModel._getClass (fullTypeName);
     if (jCodeModelClass != null)
     {
       final List <? extends TypeMirror> typeArguments = t.getTypeArguments ();

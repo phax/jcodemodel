@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -62,19 +62,19 @@ import com.helger.jcodemodel.components.JPackage;
  * @see IJGenerifiable
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JTypeVar extends AReferenceUse implements IJDeclaration
+public class JUseVar extends AReferenceUse implements IJDeclaration
 {
   private final String m_sName;
   private final List <AReferenceUse> m_aBounds = new ArrayList <> ();
 
-  public JTypeVar (@NonNull final JCodeModel aOwner, @NonNull final String sName)
+  public JUseVar (@NonNull final JCodeModel aOwner, @NonNull final String sName)
   {
     super (aOwner);
     m_sName = ValueEnforcer.notEmpty (sName, "Name");
   }
 
   @Override
-  public boolean containsTypeVar (@Nullable final JTypeVar aVar)
+  public boolean containsTypeVar (@Nullable final JUseVar aVar)
   {
     return this == aVar;
   }
@@ -108,7 +108,7 @@ public class JTypeVar extends AReferenceUse implements IJDeclaration
    * @return this
    */
   @NonNull
-  public JTypeVar bound (@NonNull final AReferenceUse aBound)
+  public JUseVar bound (@NonNull final AReferenceUse aBound)
   {
     ValueEnforcer.notNull (aBound, "Bound");
     m_aBounds.add (aBound);
@@ -145,7 +145,7 @@ public class JTypeVar extends AReferenceUse implements IJDeclaration
    * @return this (for fluent method chaining)
    */
   @NonNull
-  public JTypeVar boundLike (@NonNull final JTypeVar aSourceTypeParameter)
+  public JUseVar boundLike (@NonNull final JUseVar aSourceTypeParameter)
   {
     ValueEnforcer.notNull (aSourceTypeParameter, "sourceTypeParameter");
 
@@ -197,7 +197,7 @@ public class JTypeVar extends AReferenceUse implements IJDeclaration
 
   @Override
   @NonNull
-  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
                                              @NonNull final List <? extends AReferenceUse> aBindings)
   {
     for (int i = 0; i < aVariables.length; i++)

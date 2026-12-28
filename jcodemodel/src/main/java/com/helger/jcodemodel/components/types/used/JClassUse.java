@@ -38,7 +38,7 @@
  * only if the new code is made subject to such option by the copyright
  * holder.
  */
-package com.helger.jcodemodel.components.types;
+package com.helger.jcodemodel.components.types.used;
 
 import java.lang.reflect.Modifier;
 import java.util.Iterator;
@@ -64,7 +64,7 @@ import com.helger.jcodemodel.util.JCNameUtilities;
  * <code>_package()</code> method, which obtains the owner {@link JPackage} object, which is scoped
  * to JCodeModel.
  */
-public class JReferencedClass extends AReferenceUse implements IJDeclaration
+public class JClassUse extends AReferenceUse implements IJDeclaration
 {
   private final Class <?> m_aClass;
 
@@ -72,7 +72,7 @@ public class JReferencedClass extends AReferenceUse implements IJDeclaration
   private transient boolean m_bResolvedPrimitive = false;
   private transient JPrimitiveUse m_aPrimitiveType;
 
-  public JReferencedClass (@NonNull final JCodeModel aOwner, @NonNull final Class <?> aClass)
+  public JClassUse (@NonNull final JCodeModel aOwner, @NonNull final Class <?> aClass)
   {
     super (aOwner);
     m_aClass = aClass;
@@ -214,7 +214,7 @@ public class JReferencedClass extends AReferenceUse implements IJDeclaration
 
   @Override
   @NonNull
-  public JTypeVar [] typeParams ()
+  public JUseVar [] typeParams ()
   {
     // TODO: does JDK 1.5 reflection provides these information?
     return super.typeParams ();
@@ -222,7 +222,7 @@ public class JReferencedClass extends AReferenceUse implements IJDeclaration
 
   @Override
   @NonNull
-  protected AReferenceUse substituteParams (@NonNull final JTypeVar [] aVariables,
+  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
                                              @NonNull final List <? extends AReferenceUse> aBindings)
   {
     // TODO: does JDK 1.5 reflection provides these information?

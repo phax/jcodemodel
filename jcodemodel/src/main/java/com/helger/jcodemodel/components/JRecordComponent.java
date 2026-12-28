@@ -51,8 +51,8 @@ import com.helger.annotation.Nonempty;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JJavaName;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
 
 /**
  * A record component in a Java record declaration.
@@ -71,7 +71,7 @@ public class JRecordComponent implements IJAnnotatable, IJGenerable
   /**
    * The record that owns this component.
    */
-  private final JDefinedClass m_aOwner;
+  private final JClass m_aOwner;
 
   /**
    * Type of this component.
@@ -105,7 +105,7 @@ public class JRecordComponent implements IJAnnotatable, IJGenerable
    * @param bVararg
    *        Whether this is a varargs component.
    */
-  public JRecordComponent (@NonNull final JDefinedClass aOwner,
+  public JRecordComponent (@NonNull final JClass aOwner,
                     @NonNull final AJTypeUse aType,
                     @NonNull @Nonempty final String sName,
                     final boolean bVararg)
@@ -124,7 +124,7 @@ public class JRecordComponent implements IJAnnotatable, IJGenerable
    * @return The record that owns this component. Never <code>null</code>.
    */
   @NonNull
-  public JDefinedClass owner ()
+  public JClass owner ()
   {
     return m_aOwner;
   }

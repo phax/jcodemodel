@@ -46,8 +46,8 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JTypeVar;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JUseVar;
 
 /**
  * Implementation of {@link IJGenerifiable}.
@@ -57,9 +57,9 @@ import com.helger.jcodemodel.components.types.JTypeVar;
 public abstract class AbstractJGenerifiableImpl implements IJGenerifiable
 {
   /**
-   * Lazily created list of {@link JTypeVar}s.
+   * Lazily created list of {@link JUseVar}s.
    */
-  private Map <String, JTypeVar> m_aTypeVariables;
+  private Map <String, JUseVar> m_aTypeVariables;
 
   public void declare (@NonNull final IJFormatter f)
   {
@@ -67,7 +67,7 @@ public abstract class AbstractJGenerifiableImpl implements IJGenerifiable
     {
       f.print ('<');
       int nIndex = 0;
-      for (final JTypeVar aTypeVar : m_aTypeVariables.values ())
+      for (final JUseVar aTypeVar : m_aTypeVariables.values ())
       {
         if (nIndex++ > 0)
           f.print (',');
@@ -78,9 +78,9 @@ public abstract class AbstractJGenerifiableImpl implements IJGenerifiable
   }
 
   @NonNull
-  public JTypeVar generify (@NonNull final String sName)
+  public JUseVar generify (@NonNull final String sName)
   {
-    final JTypeVar v = new JTypeVar (owner (), sName);
+    final JUseVar v = new JUseVar (owner (), sName);
     if (m_aTypeVariables == null)
       m_aTypeVariables = new LinkedHashMap <> (3);
     else
@@ -91,10 +91,10 @@ public abstract class AbstractJGenerifiableImpl implements IJGenerifiable
   }
 
   @NonNull
-  public JTypeVar [] typeParams ()
+  public JUseVar [] typeParams ()
   {
     if (m_aTypeVariables == null)
       return AReferenceUse.EMPTY_ARRAY;
-    return m_aTypeVariables.values ().toArray (new JTypeVar [m_aTypeVariables.size ()]);
+    return m_aTypeVariables.values ().toArray (new JUseVar [m_aTypeVariables.size ()]);
   }
 }

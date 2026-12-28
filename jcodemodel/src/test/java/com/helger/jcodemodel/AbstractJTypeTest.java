@@ -52,8 +52,8 @@ import org.junit.After;
 import org.junit.Test;
 
 import com.helger.jcodemodel.components.AJTypeUse;
-import com.helger.jcodemodel.components.types.AReferenceUse;
-import com.helger.jcodemodel.components.types.JNarrowedClass;
+import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.JNarrowedUse;
 
 /**
  * Test class for class {@link AJTypeUse}
@@ -218,7 +218,7 @@ public final class AbstractJTypeTest
   {
     final JCodeModel codeModel = JCodeModel.createUnified ();
     final AReferenceUse aList = codeModel.ref (List.class);
-    final JNarrowedClass cls = aList.narrow (aList.narrow (codeModel.ref (Integer.class)));
+    final JNarrowedUse cls = aList.narrow (aList.narrow (codeModel.ref (Integer.class)));
     assertEquals ("List<List<Integer>>", cls.name ());
   }
 }
