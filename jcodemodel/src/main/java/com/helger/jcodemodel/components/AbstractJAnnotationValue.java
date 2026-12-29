@@ -114,7 +114,7 @@ public abstract class AbstractJAnnotationValue implements IJGenerable
   }
 
   @NonNull
-  public static JAnnotationStringValue wrap (@NonNull final AJTypeUse aType)
+  public static JAnnotationStringValue wrap (@NonNull final AbstractJTypeUse aType)
   {
     return new JAnnotationStringValue (aType.boxify ().dotclass (), aType);
   }

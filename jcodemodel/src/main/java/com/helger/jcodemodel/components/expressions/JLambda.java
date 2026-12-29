@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 import com.helger.jcodemodel.components.statements.JLambdaBlock;
@@ -83,7 +83,7 @@ public class JLambda implements IJExpression
   @NonNull
   public JLambdaParam addParam (@NonNull final String sName)
   {
-    final JLambdaParam aParam = new JLambdaParam ((AJTypeUse) null, sName);
+    final JLambdaParam aParam = new JLambdaParam ((AbstractJTypeUse) null, sName);
     m_aParams.add (aParam);
     return aParam;
   }
@@ -98,7 +98,7 @@ public class JLambda implements IJExpression
    * @return The created {@link JLambdaParam} object.
    */
   @NonNull
-  public JLambdaParam addParam (@Nullable final AJTypeUse aType, @NonNull final String sName)
+  public JLambdaParam addParam (@Nullable final AbstractJTypeUse aType, @NonNull final String sName)
   {
     final JLambdaParam aParam = new JLambdaParam (aType, sName);
     m_aParams.add (aParam);

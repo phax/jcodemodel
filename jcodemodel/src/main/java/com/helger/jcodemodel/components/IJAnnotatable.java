@@ -47,7 +47,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJAnnotationWriter;
 import com.helger.jcodemodel.TypedAnnotationWriter;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 /**
  * Annotatable program elements.
@@ -64,7 +64,7 @@ public interface IJAnnotatable
    * @return Newly created {@link JAnnotationUse}
    */
   @NonNull
-  JAnnotationUse annotate (@NonNull AReferenceUse aClazz);
+  JAnnotationUse annotate (@NonNull AbstractReferenceUse aClazz);
 
   /**
    * Adds an annotation to this program element.

@@ -56,11 +56,11 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJAnnotatable;
 import com.helger.jcodemodel.components.JAnnotationArrayMember;
 import com.helger.jcodemodel.components.JAnnotationUse;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;
@@ -92,7 +92,7 @@ class Annotator
 
   private void _annotate (@NonNull final AnnotationMirror annotation) throws CodeModelBuildingException, IllegalStateException, ErrorTypeFound
   {
-    final JAnnotationUse annotationUse = m_aAnnotatable.annotate ((AReferenceUse) m_aModelsAdapter.toJType (annotation.getAnnotationType (),
+    final JAnnotationUse annotationUse = m_aAnnotatable.annotate ((AbstractReferenceUse) m_aModelsAdapter.toJType (annotation.getAnnotationType (),
                                                                                                              m_aTypeEnvironment));
     final ArgumentAdder reader = new ArgumentAdder (annotationUse);
     reader.addArguments (annotation);
@@ -170,7 +170,7 @@ class Annotator
                             else
                               if (value instanceof final AnnotationMirror annotation)
                               {
-                                final AReferenceUse annotationClass = (AReferenceUse) m_aModelsAdapter.toJType (annotation.getAnnotationType (),
+                                final AbstractReferenceUse annotationClass = (AbstractReferenceUse) m_aModelsAdapter.toJType (annotation.getAnnotationType (),
                                                                                                                   m_aTypeEnvironment);
                                 final JAnnotationUse annotationParam = m_aAnnotationUse.annotationParam (name,
                                                                                                          annotationClass);
@@ -309,7 +309,7 @@ class Annotator
                                                       else
                                                         if (element instanceof DeclaredType)
                                                         {
-                                                          final AJTypeUse [] elements = new AJTypeUse [list.size ()];
+                                                          final AbstractJTypeUse [] elements = new AbstractJTypeUse [list.size ()];
                                                           int i = 0;
                                                           for (final AnnotationValue elementValue : list)
                                                           {
@@ -348,7 +348,7 @@ class Annotator
                                                               for (final AnnotationValue elementValue : list)
                                                               {
                                                                 final AnnotationMirror annotation = (AnnotationMirror) elementValue.getValue ();
-                                                                final AReferenceUse annotationClass = (AReferenceUse) m_aModelsAdapter.toJType (annotation.getAnnotationType (),
+                                                                final AbstractReferenceUse annotationClass = (AbstractReferenceUse) m_aModelsAdapter.toJType (annotation.getAnnotationType (),
                                                                                                                                                   m_aTypeEnvironment);
                                                                 final JAnnotationUse annotationParam = paramArray.annotate (annotationClass);
                                                                 final ArgumentAdder adder = new ArgumentAdder (annotationParam);

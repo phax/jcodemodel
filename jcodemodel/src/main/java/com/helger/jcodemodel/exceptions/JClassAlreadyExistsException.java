@@ -44,7 +44,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.components.types.defined.JClass;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 /**
  * Indicates that the class is already created.<br>
@@ -54,9 +54,9 @@ import com.helger.jcodemodel.components.types.used.AReferenceUse;
  */
 public class JClassAlreadyExistsException extends JCodeModelException
 {
-  private final AReferenceUse m_aExisting;
+  private final AbstractReferenceUse m_aExisting;
 
-  public JClassAlreadyExistsException (@NonNull final AReferenceUse aExisting)
+  public JClassAlreadyExistsException (@NonNull final AbstractReferenceUse aExisting)
   {
     ValueEnforcer.notNull (aExisting, "ExistingClass");
     m_aExisting = aExisting;
@@ -68,7 +68,7 @@ public class JClassAlreadyExistsException extends JCodeModelException
    * @return This method always return non-null valid object.
    */
   @NonNull
-  public AReferenceUse getExistingClass ()
+  public AbstractReferenceUse getExistingClass ()
   {
     return m_aExisting;
   }

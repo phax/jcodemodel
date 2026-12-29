@@ -55,7 +55,7 @@ import com.helger.annotation.Nonnegative;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 /**
  * Represents an annotation on a program element.
@@ -72,20 +72,20 @@ public class JAnnotationUse extends AbstractJAnnotationValueOwned
   /**
    * The {@link Annotation} class
    */
-  private final AReferenceUse m_aAnnotationClass;
+  private final AbstractReferenceUse m_aAnnotationClass;
 
   /**
    * Map of member aValues.
    */
   private final Map <String, AbstractJAnnotationValue> m_aMemberValues = new LinkedHashMap <> ();
 
-  public JAnnotationUse (@NonNull final AReferenceUse aAnnotationClass)
+  public JAnnotationUse (@NonNull final AbstractReferenceUse aAnnotationClass)
   {
     m_aAnnotationClass = ValueEnforcer.notNull (aAnnotationClass, "AnnotationClass");
   }
 
   @NonNull
-  public AReferenceUse getAnnotationClass ()
+  public AbstractReferenceUse getAnnotationClass ()
   {
     return m_aAnnotationClass;
   }
@@ -664,14 +664,14 @@ public class JAnnotationUse extends AbstractJAnnotationValueOwned
    * @since 3.2.0
    */
   @NonNull
-  public JAnnotationUse param (@NonNull final AJTypeUse aValue)
+  public JAnnotationUse param (@NonNull final AbstractJTypeUse aValue)
   {
     return param (SPECIAL_KEY_VALUE, aValue);
   }
 
   /**
    * Adds a member value pair to this annotation based on the type represented by the given
-   * {@link AJTypeUse}
+   * {@link AbstractJTypeUse}
    *
    * @param sName
    *        The simple name for this annotation param
@@ -680,13 +680,13 @@ public class JAnnotationUse extends AbstractJAnnotationValueOwned
    * @return <code>this</code> for chaining
    */
   @NonNull
-  public JAnnotationUse param (@NonNull final String sName, @NonNull final AJTypeUse aValue)
+  public JAnnotationUse param (@NonNull final String sName, @NonNull final AbstractJTypeUse aValue)
   {
     return _addValue (sName, wrap (aValue));
   }
 
   @NonNull
-  public JAnnotationUse paramArray (@NonNull final String sName, @NonNull final AJTypeUse... aValues)
+  public JAnnotationUse paramArray (@NonNull final String sName, @NonNull final AbstractJTypeUse... aValues)
   {
     paramArray (sName).params (aValues);
     return this;
@@ -772,7 +772,7 @@ public class JAnnotationUse extends AbstractJAnnotationValueOwned
    * @return <code>this</code> for chaining
    */
   @NonNull
-  public JAnnotationUse annotationParam (@NonNull final String sName, @NonNull final AReferenceUse aValue)
+  public JAnnotationUse annotationParam (@NonNull final String sName, @NonNull final AbstractReferenceUse aValue)
   {
     final JAnnotationUse aAnnotationUse = new JAnnotationUse (aValue);
     _addValue (sName, aAnnotationUse);

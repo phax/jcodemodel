@@ -46,11 +46,11 @@ import java.util.Collection;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJDeclaration;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.IJStatement;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.writer.FormatterSettings;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;
@@ -178,13 +178,13 @@ public interface IJFormatter extends Closeable
    * @return this for chaining
    */
   @NonNull
-  IJFormatter type (@NonNull AReferenceUse aType);
+  IJFormatter type (@NonNull AbstractReferenceUse aType);
 
   @NonNull
-  default IJFormatter type (@NonNull final AJTypeUse aType)
+  default IJFormatter type (@NonNull final AbstractJTypeUse aType)
   {
     if (aType.isReference ())
-      return type ((AReferenceUse) aType);
+      return type ((AbstractReferenceUse) aType);
     return generable (aType);
   }
 

@@ -49,7 +49,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJGenerable;
 import com.helger.jcodemodel.components.IJOwnedMaybe;
@@ -112,7 +112,7 @@ public class JFieldRef implements IJAssignmentTarget, IJOwnedMaybe
    * @param sName
    *        Field name
    */
-  public JFieldRef (@NonNull final AJTypeUse aType, @NonNull final String sName)
+  public JFieldRef (@NonNull final AbstractJTypeUse aType, @NonNull final String sName)
   {
     this (aType.owner (), aType, sName, (JVar) null, false);
   }
@@ -125,7 +125,7 @@ public class JFieldRef implements IJAssignmentTarget, IJOwnedMaybe
    * @param aVar
    *        Referenced variable
    */
-  public JFieldRef (@NonNull final AJTypeUse aType, @NonNull final JVar aVar)
+  public JFieldRef (@NonNull final AbstractJTypeUse aType, @NonNull final JVar aVar)
   {
     this (aType.owner (), aType, (String) null, aVar, false);
   }
@@ -200,8 +200,8 @@ public class JFieldRef implements IJAssignmentTarget, IJOwnedMaybe
 
     if (m_aObject != null)
     {
-      if (m_aObject instanceof AJTypeUse)
-        f.type ((AJTypeUse) m_aObject);
+      if (m_aObject instanceof AbstractJTypeUse)
+        f.type ((AbstractJTypeUse) m_aObject);
       else
       {
         final boolean bParentheses = JOp.needsParentheses (f.settings ().parentheses.global,

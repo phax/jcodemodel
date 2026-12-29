@@ -47,12 +47,12 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.exceptions.JErrorClassUsedException;
 
 /**
- * A special {@link AReferenceUse} that represents an error class.
+ * A special {@link AbstractReferenceUse} that represents an error class.
  * <p>
  * Error-types represents holes or placeholders that can't be filled. {@code JErrorClass} differs
  * from {@code JDirectClass} class in that it should never be used in generated code. References to
@@ -64,14 +64,14 @@ import com.helger.jcodemodel.exceptions.JErrorClassUsedException;
  * method if you use any error-types.
  * <p>
  * Most of {@code JErrorClass} methods throws {@code JErrorClassUsedException} unchecked exceptions.
- * Be careful and use {@link AJTypeUse#isError() AbstractJType#isError} method to check for
+ * Be careful and use {@link AbstractJTypeUse#isError() AbstractJType#isError} method to check for
  * error-types before actually using it's methods.
  *
  * @see JCodeModel#buildsErrorTypeRefs()
  * @see JCodeModel#errorClass(String)
  * @author Victor Nazarov
  */
-public class JErrorUse extends AReferenceUse
+public class JErrorUse extends AbstractReferenceUse
 {
   private final String m_sMessage;
   private final String m_sName;
@@ -111,14 +111,14 @@ public class JErrorUse extends AReferenceUse
 
   @Override
   @NonNull
-  public AReferenceUse _extends ()
+  public AbstractReferenceUse _extends ()
   {
     throw new JErrorClassUsedException (m_sMessage);
   }
 
   @Override
   @NonNull
-  public Iterator <AReferenceUse> _implements ()
+  public Iterator <AbstractReferenceUse> _implements ()
   {
     throw new JErrorClassUsedException (m_sMessage);
   }
@@ -149,8 +149,8 @@ public class JErrorUse extends AReferenceUse
 
   @Override
   @NonNull
-  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
-                                             @NonNull final List <? extends AReferenceUse> aBindings)
+  protected AbstractReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
+                                             @NonNull final List <? extends AbstractReferenceUse> aBindings)
   {
     return this;
   }

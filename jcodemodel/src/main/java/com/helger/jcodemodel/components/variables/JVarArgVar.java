@@ -43,7 +43,7 @@ package com.helger.jcodemodel.components.variables;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 
 /// A variable last argument of a method signature, with variable length (array).
 ///
@@ -54,7 +54,7 @@ public class JVarArgVar extends JArgVar
 
   ///
   /// @param aType the array type that this variable has.
-  public JVarArgVar (boolean isFinal, AJTypeUse aType, @NonNull String sName)
+  public JVarArgVar (boolean isFinal, AbstractJTypeUse aType, @NonNull String sName)
   {
     super (isFinal, aType, sName);
   }

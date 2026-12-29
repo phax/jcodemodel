@@ -46,14 +46,14 @@ import java.util.TreeMap;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;
  */
 class TypeEnvironment
 {
-  private final Map <String, AJTypeUse> m_aMap = new TreeMap <> ();
+  private final Map <String, AbstractJTypeUse> m_aMap = new TreeMap <> ();
   private final TypeEnvironment m_aParent;
   private final String m_sPackageName;
 
@@ -76,15 +76,15 @@ class TypeEnvironment
   }
 
   @Nullable
-  public AJTypeUse get (@NonNull final String name)
+  public AbstractJTypeUse get (@NonNull final String name)
   {
-    final AJTypeUse result = m_aMap.get (name);
+    final AbstractJTypeUse result = m_aMap.get (name);
     if (result != null || m_aParent == null)
       return result;
     return m_aParent.get (name);
   }
 
-  public void put (@NonNull final String name, final AJTypeUse type)
+  public void put (@NonNull final String name, final AbstractJTypeUse type)
   {
     m_aMap.put (name, type);
   }

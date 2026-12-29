@@ -50,7 +50,7 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
 import com.helger.jcodemodel.components.expressionstatements.JInvocation;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.types.used.JArrayUse;
 import com.helger.jcodemodel.components.types.used.JErrorUse;
 import com.helger.jcodemodel.components.types.used.JNullUse;
@@ -61,11 +61,11 @@ import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * A representation of a type in codeModel. A type is always either primitive (
- * {@link JPrimitiveUse}) or a reference type ({@link AReferenceUse}).<br>
+ * {@link JPrimitiveUse}) or a reference type ({@link AbstractReferenceUse}).<br>
  * Note: up to version 2.7.6 this class implemented <code>Comparable &lt;AbstractJType&gt;</code>.
  * Since this was specific to import handling on emitting code, it was removed with 2.7.7!
  */
-public abstract class AJTypeUse implements IJGenerable, IJOwned
+public abstract class AbstractJTypeUse implements IJGenerable, IJOwned
 {
   /**
    * Obtains a reference to the primitive type object from a type name.
@@ -190,7 +190,7 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    * @return Never <code>null</code>
    */
   @NonNull
-  public abstract AReferenceUse boxify ();
+  public abstract AbstractReferenceUse boxify ();
 
   /**
    * If this class is a wrapper type for a primitive, return the primitive type. Otherwise return
@@ -201,7 +201,7 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    * @return Never <code>null</code>
    */
   @NonNull
-  public abstract AJTypeUse unboxify ();
+  public abstract AbstractJTypeUse unboxify ();
 
   /**
    * @return the erasure of this type. This is only relevant for narrowed classes like
@@ -209,7 +209,7 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    *         <code>List</code> without any generic type parameters.
    */
   @NonNull
-  public AJTypeUse erasure ()
+  public AbstractJTypeUse erasure ()
   {
     return this;
   }
@@ -220,7 +220,7 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    *         the bound of wildcard type.
    */
   @NonNull
-  public AJTypeUse declarable ()
+  public AbstractJTypeUse declarable ()
   {
     return this;
   }
@@ -234,7 +234,7 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    *         If this is not an array type
    */
   @NonNull
-  public AJTypeUse elementType ()
+  public AbstractJTypeUse elementType ()
   {
     throw new IllegalArgumentException ("Not an array type: " + fullName ());
   }
@@ -281,12 +281,12 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
    *        Type to check
    * @return <code>true</code> if assignable, <code>false</code> if not
    */
-  public boolean isAssignableFrom (@NonNull final AJTypeUse aThat)
+  public boolean isAssignableFrom (@NonNull final AbstractJTypeUse aThat)
   {
     return isAssignableFrom (aThat, true);
   }
 
-  protected boolean isAssignableFrom (@NonNull final AJTypeUse aThat,
+  protected boolean isAssignableFrom (@NonNull final AbstractJTypeUse aThat,
                                       final boolean bAllowsRawTypeUnchekedConversion)
   {
     if (isError () || aThat.isError ())
@@ -296,8 +296,8 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
 
     if (isReference () && aThat.isReference ())
     {
-      final AReferenceUse thisClass = (AReferenceUse) this;
-      final AReferenceUse thatClass = (AReferenceUse) aThat;
+      final AbstractReferenceUse thisClass = (AbstractReferenceUse) this;
+      final AbstractReferenceUse thatClass = (AbstractReferenceUse) aThat;
 
       // Bottom: Anything anything = null
       if (thatClass instanceof JNullUse)
@@ -323,8 +323,8 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
 
         for (int i = 0; i < thisClass.getTypeParameters ().size (); i++)
         {
-          final AReferenceUse thisParameter = thisClass.getTypeParameters ().get (i);
-          final AReferenceUse thatParameter = thatClass.getTypeParameters ().get (i);
+          final AbstractReferenceUse thisParameter = thisClass.getTypeParameters ().get (i);
+          final AbstractReferenceUse thatParameter = thatClass.getTypeParameters ().get (i);
 
           if (thisParameter instanceof JUseWildcard)
           {
@@ -355,14 +355,14 @@ public abstract class AJTypeUse implements IJGenerable, IJOwned
         return true;
       }
 
-      final AReferenceUse thatClassBase = thatClass._extends ();
+      final AbstractReferenceUse thatClassBase = thatClass._extends ();
       if (thatClassBase != null && this.isAssignableFrom (thatClassBase))
         return true;
 
-      final Iterator <AReferenceUse> i = thatClass._implements ();
+      final Iterator <AbstractReferenceUse> i = thatClass._implements ();
       while (i.hasNext ())
       {
-        final AReferenceUse thatClassInterface = i.next ();
+        final AbstractReferenceUse thatClassInterface = i.next ();
         if (this.isAssignableFrom (thatClassInterface))
           return true;
       }

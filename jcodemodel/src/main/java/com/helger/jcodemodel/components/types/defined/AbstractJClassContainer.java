@@ -54,21 +54,21 @@ import com.helger.jcodemodel.components.IJClassContainer;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.components.modifiers.IJModified;
 import com.helger.jcodemodel.components.types.EClassType;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 /**
  * A generated Java class/interface/enum/annotation<br>
  * This class models a declaration, and since a declaration can be always used as a reference, it
- * inherits {@link AReferenceUse}.
+ * inherits {@link AbstractReferenceUse}.
  *
  * @author Philip Helger
  * @param <CLASSTYPE>
  *        Implementation type
  */
 public abstract class AbstractJClassContainer <CLASSTYPE extends AbstractJClassContainer <CLASSTYPE>> extends
-                                              AReferenceUse implements
+                                              AbstractReferenceUse implements
                                               IJClassContainer <CLASSTYPE>,
                                               IJModified
 {
@@ -126,10 +126,10 @@ public abstract class AbstractJClassContainer <CLASSTYPE extends AbstractJClassC
 
   @Override
   @Nullable
-  public final AReferenceUse outer ()
+  public final AbstractReferenceUse outer ()
   {
     if (m_aOuter != null && m_aOuter.isClass ())
-      return (AReferenceUse) m_aOuter;
+      return (AbstractReferenceUse) m_aOuter;
     return null;
   }
 

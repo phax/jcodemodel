@@ -55,7 +55,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.components.types.defined.JClass;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.types.used.JAnnotatedUse;
 import com.helger.jcodemodel.components.types.used.JNarrowedUse;
 import com.helger.jcodemodel.components.types.used.JClassUse;
@@ -266,14 +266,14 @@ public enum EMod
   }
 
   /**
-   * test whether this mod is present. The {@link AReferenceUse} is tested as instance of defined,
+   * test whether this mod is present. The {@link AbstractReferenceUse} is tested as instance of defined,
    * referenced, annotated, narrowed class.
    *
    * @param ajc
    *        Abstract class
    * @return Otherwise returns false.
    */
-  public boolean isPresent (final @Nullable AReferenceUse ajc)
+  public boolean isPresent (final @Nullable AbstractReferenceUse ajc)
   {
     if (ajc instanceof final JClass jdc)
     {

@@ -60,7 +60,7 @@ import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.patterns.JLazy;
 import com.helger.jcodemodel.components.statements.JBlock;
 import com.helger.jcodemodel.components.types.EClassType;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.types.used.JErrorUse;
 import com.helger.jcodemodel.components.types.used.JClassUse;
 import com.helger.jcodemodel.components.types.used.JUseVar;
@@ -72,11 +72,11 @@ import com.helger.jcodemodel.writer.JFormatter;
  * A generated Java class/interface/enum/....
  * <p>
  * This class models a declaration, and since a declaration can be always used as a reference, it
- * inherits {@link AReferenceUse}.
+ * inherits {@link AbstractReferenceUse}.
  * <h2>Where to go from here?</h2>
  * <p>
  * You'd want to generate fields and methods on a class. See
- * {@link #method(int, AJTypeUse, String)} and {@link #field(int, AJTypeUse, String)}.
+ * {@link #method(int, AbstractJTypeUse, String)} and {@link #field(int, AbstractJTypeUse, String)}.
  */
 public class JClass extends AbstractJClassContainer <JClass> implements
                            IJGenerifiable,
@@ -96,17 +96,17 @@ public class JClass extends AbstractJClassContainer <JClass> implements
   /**
    * Name of the super class of this class.
    */
-  private AReferenceUse m_aSuperClass;
+  private AbstractReferenceUse m_aSuperClass;
 
   /**
    * List of interfaces that this class implements
    */
-  private final Set <AReferenceUse> m_aInterfaces = new TreeSet <> (ClassNameComparator.getInstance ());
+  private final Set <AbstractReferenceUse> m_aInterfaces = new TreeSet <> (ClassNameComparator.getInstance ());
 
   /**
    * Set of the classes/interfaces permitted to inherit
    */
-  private final LinkedHashSet <AReferenceUse> m_aPermited = new LinkedHashSet <> ();
+  private final LinkedHashSet <AbstractReferenceUse> m_aPermited = new LinkedHashSet <> ();
 
   /**
    * Fields keyed by their names.
@@ -280,7 +280,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    * @return This class
    */
   @NonNull
-  public JClass _extends (@NonNull final AReferenceUse aSuperClass)
+  public JClass _extends (@NonNull final AbstractReferenceUse aSuperClass)
   {
     ValueEnforcer.notNull (aSuperClass, "SuperClass");
     if (isInterface ())
@@ -290,7 +290,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
       throw new IllegalArgumentException ("unable to set the super class for an interface");
     }
 
-    for (AReferenceUse o = aSuperClass.outer (); o != null; o = o.outer ())
+    for (AbstractReferenceUse o = aSuperClass.outer (); o != null; o = o.outer ())
     {
       if (this == o)
         throw new IllegalArgumentException ("Illegal class inheritance loop." +
@@ -315,7 +315,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    */
   @Override
   @NonNull
-  public AReferenceUse _extends ()
+  public AbstractReferenceUse _extends ()
   {
     if (m_aSuperClass == null)
     {
@@ -332,7 +332,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    * @return This class
    */
   @NonNull
-  public JClass _implements (@NonNull final AReferenceUse aInterface)
+  public JClass _implements (@NonNull final AbstractReferenceUse aInterface)
   {
     m_aInterfaces.add (aInterface);
     return this;
@@ -349,7 +349,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    */
   @Override
   @NonNull
-  public Iterator <AReferenceUse> _implements ()
+  public Iterator <AbstractReferenceUse> _implements ()
   {
     return m_aInterfaces.iterator ();
   }
@@ -362,11 +362,11 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    * @return This class
    */
   @NonNull
-  public JClass permits (@NonNull final AReferenceUse @NonNull... aClasses)
+  public JClass permits (@NonNull final AbstractReferenceUse @NonNull... aClasses)
   {
     if (aClasses != null)
     {
-      for (final AReferenceUse ajc : aClasses)
+      for (final AbstractReferenceUse ajc : aClasses)
       {
         if (ajc instanceof final JClass jdc)
         {
@@ -427,7 +427,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    * @since 4.2.0
    */
   @NonNull
-  public JRecordComponent recordComponent (@NonNull final AJTypeUse aType, @NonNull final String sName)
+  public JRecordComponent recordComponent (@NonNull final AbstractJTypeUse aType, @NonNull final String sName)
   {
     ValueEnforcer.notNull (aType, "Type");
     ValueEnforcer.notNull (sName, "Name");
@@ -471,7 +471,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    * @since 4.2.0
    */
   @NonNull
-  public JRecordComponent recordComponentVararg (@NonNull final AJTypeUse aType, @NonNull final String sName)
+  public JRecordComponent recordComponentVararg (@NonNull final AbstractJTypeUse aType, @NonNull final String sName)
   {
     ValueEnforcer.notNull (aType, "Type");
     ValueEnforcer.notNull (sName, "Name");
@@ -580,7 +580,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    *        Name of this field
    * @return Newly generated field
    */
-  public JFieldVar field (final int nMods, final AJTypeUse aType, final String sName)
+  public JFieldVar field (final int nMods, final AbstractJTypeUse aType, final String sName)
   {
     return field (nMods, aType, sName, null);
   }
@@ -605,7 +605,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    */
   @NonNull
   public JFieldVar field (final int nMods,
-                          @NonNull final AJTypeUse aType,
+                          @NonNull final AbstractJTypeUse aType,
                           @NonNull final String sName,
                           @Nullable final IVariableInitializer aInit)
   {
@@ -684,7 +684,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
 
   /// @return a new lazy-initiliazed value.
   /// This will fail for non- [EClassType.CLASS] class.
-  public JLazy lazy (final AReferenceUse expressionType, final String methodName)
+  public JLazy lazy (final AbstractReferenceUse expressionType, final String methodName)
   {
     return new JLazy (this, expressionType, methodName);
   }
@@ -766,7 +766,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    * @return <code>null</code> if not found.
    */
   @Nullable
-  public JMethod getConstructor (@NonNull final AJTypeUse [] aArgTypes)
+  public JMethod getConstructor (@NonNull final AbstractJTypeUse [] aArgTypes)
   {
     for (final JMethod m : m_aConstructors)
     {
@@ -788,7 +788,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    * @return Newly generated {@link JMethod}
    */
   @NonNull
-  public JMethod method (final int nMods, @NonNull final AJTypeUse aType, @NonNull final String sName)
+  public JMethod method (final int nMods, @NonNull final AbstractJTypeUse aType, @NonNull final String sName)
   {
     // XXX problems caught in M constructor
     final JMethod m = new JMethod (this, nMods, aType, sName);
@@ -821,7 +821,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
    * @return <code>null</code> if not found.
    */
   @Nullable
-  public JMethod getMethod (final String sName, final AJTypeUse [] aArgTypes)
+  public JMethod getMethod (final String sName, final AbstractJTypeUse [] aArgTypes)
   {
     for (final JMethod m : m_aMethods)
     {
@@ -957,7 +957,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
     {
       f.print ("permits");
       boolean first = true;
-      for (final AReferenceUse ajc : m_aPermited)
+      for (final AbstractReferenceUse ajc : m_aPermited)
       {
         if (!first)
         {
@@ -1122,7 +1122,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
 
   @Override
   @NonNull
-  public JUseVar generify (@NonNull final String sName, @NonNull final AReferenceUse aBoundClass)
+  public JUseVar generify (@NonNull final String sName, @NonNull final AbstractReferenceUse aBoundClass)
   {
     return m_aGenerifiable.generify (sName, aBoundClass);
   }
@@ -1135,8 +1135,8 @@ public class JClass extends AbstractJClassContainer <JClass> implements
   }
 
   @Override
-  protected AReferenceUse substituteParams (final JUseVar [] aVariables,
-                                             final List <? extends AReferenceUse> aBindings)
+  protected AbstractReferenceUse substituteParams (final JUseVar [] aVariables,
+                                             final List <? extends AbstractReferenceUse> aBindings)
   {
     return this;
   }
@@ -1150,7 +1150,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
 
   @Override
   @NonNull
-  public JAnnotationUse annotate (@NonNull final AReferenceUse aClazz)
+  public JAnnotationUse annotate (@NonNull final AbstractReferenceUse aClazz)
   {
     if (m_aAnnotations == null)
     {
@@ -1185,7 +1185,7 @@ public class JClass extends AbstractJClassContainer <JClass> implements
     {
       for (final JAnnotationUse jannotation : m_aAnnotations)
       {
-        final AReferenceUse jannotationClass = jannotation.getAnnotationClass ();
+        final AbstractReferenceUse jannotationClass = jannotation.getAnnotationClass ();
         if (!jannotationClass.isError ())
         {
           final String sQualifiedName = jannotationClass.fullName ();

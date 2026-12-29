@@ -48,7 +48,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJExpressionStatement;
 import com.helger.jcodemodel.components.JEnumConstant;
@@ -130,7 +130,7 @@ public class JSwitchExpression implements IJExpressionStatement
 
   // requires j25
   @NonNull
-  public JCasePattern _case (AJTypeUse type, String varName)
+  public JCasePattern _case (AbstractJTypeUse type, String varName)
   {
     JCasePattern c = new JCasePattern (this, type, varName);
     m_aCases.add (c);

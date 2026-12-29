@@ -44,7 +44,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IVariableInitializer;
 
 /// vars that are the same as another one.
@@ -102,7 +102,7 @@ public class JSameVar extends JVar
   }
 
   @NonNull
-  static AJTypeUse typeArray (@NonNull final AJTypeUse type, @Nonnegative final int dim)
+  static AbstractJTypeUse typeArray (@NonNull final AbstractJTypeUse type, @Nonnegative final int dim)
   {
     var aCurType = type;
     int nRestDim = dim;

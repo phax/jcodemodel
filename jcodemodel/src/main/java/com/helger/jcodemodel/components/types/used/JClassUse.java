@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJDeclaration;
 import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.util.JCNameUtilities;
@@ -64,7 +64,7 @@ import com.helger.jcodemodel.util.JCNameUtilities;
  * <code>_package()</code> method, which obtains the owner {@link JPackage} object, which is scoped
  * to JCodeModel.
  */
-public class JClassUse extends AReferenceUse implements IJDeclaration
+public class JClassUse extends AbstractReferenceUse implements IJDeclaration
 {
   private final Class <?> m_aClass;
 
@@ -108,7 +108,7 @@ public class JClassUse extends AReferenceUse implements IJDeclaration
 
   @Override
   @Nullable
-  public AReferenceUse outer ()
+  public AbstractReferenceUse outer ()
   {
     final Class <?> p = m_aClass.getDeclaringClass ();
     if (p == null)
@@ -135,7 +135,7 @@ public class JClassUse extends AReferenceUse implements IJDeclaration
 
   @Override
   @Nullable
-  public AReferenceUse _extends ()
+  public AbstractReferenceUse _extends ()
   {
     final Class <?> sp = m_aClass.getSuperclass ();
     if (sp == null)
@@ -149,7 +149,7 @@ public class JClassUse extends AReferenceUse implements IJDeclaration
 
   @Override
   @NonNull
-  public Iterator <AReferenceUse> _implements ()
+  public Iterator <AbstractReferenceUse> _implements ()
   {
     final Class <?> [] aInterfaces = m_aClass.getInterfaces ();
     return new Iterator <> ()
@@ -164,7 +164,7 @@ public class JClassUse extends AReferenceUse implements IJDeclaration
 
       @Override
       @NonNull
-      public AReferenceUse next ()
+      public AbstractReferenceUse next ()
       {
         return owner ().ref (aInterfaces[m_nIdx++]);
       }
@@ -198,7 +198,7 @@ public class JClassUse extends AReferenceUse implements IJDeclaration
     {
       final Class <?> v = JCodeModel.boxToPrimitive (m_aClass);
       if (v != null)
-        m_aPrimitiveType = AJTypeUse.parse (owner (), v.getName ());
+        m_aPrimitiveType = AbstractJTypeUse.parse (owner (), v.getName ());
       else
         m_aPrimitiveType = null;
       m_bResolvedPrimitive = true;
@@ -222,8 +222,8 @@ public class JClassUse extends AReferenceUse implements IJDeclaration
 
   @Override
   @NonNull
-  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
-                                             @NonNull final List <? extends AReferenceUse> aBindings)
+  protected AbstractReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
+                                             @NonNull final List <? extends AbstractReferenceUse> aBindings)
   {
     // TODO: does JDK 1.5 reflection provides these information?
     return this;

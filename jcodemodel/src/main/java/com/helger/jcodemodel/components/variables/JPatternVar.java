@@ -44,7 +44,7 @@ package com.helger.jcodemodel.components.variables;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.modifiers.JMods;
@@ -64,7 +64,7 @@ import com.helger.jcodemodel.components.modifiers.JMods;
 ///
 public class JPatternVar extends JVar
 {
-  public JPatternVar (boolean isFinal, @NonNull AJTypeUse aType, @NonNull String sName)
+  public JPatternVar (boolean isFinal, @NonNull AbstractJTypeUse aType, @NonNull String sName)
   {
     super (JMods.forVar (isFinal ? JMod.FINAL : JMod.NONE), aType, sName, null);
   }

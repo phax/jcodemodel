@@ -59,7 +59,7 @@ import com.helger.jcodemodel.components.expressions.JOp.EPrecedence;
 import com.helger.jcodemodel.components.expressions.JOp.ESide;
 import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
 import com.helger.jcodemodel.components.types.defined.JClass;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.types.used.JUseVar;
 import com.helger.jcodemodel.components.types.used.JUseVarClass;
 
@@ -95,7 +95,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
   /**
    * If isConstructor==true, this field keeps the type to be created.
    */
-  private final AJTypeUse m_aConstructorType;
+  private final AbstractJTypeUse m_aConstructorType;
 
   /**
    * Lazily created list of {@link JUseVar}s.
@@ -138,7 +138,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
    *        treated as array initializer. Thus you can create an expression like
    *        <code>new int[]{1,2,3,4,5}</code>.
    */
-  public JInvocation (@NonNull final AJTypeUse aConstructorType)
+  public JInvocation (@NonNull final AbstractJTypeUse aConstructorType)
   {
     ValueEnforcer.notNull (aConstructorType, "ConstructorType");
     m_aOwner = aConstructorType.owner ();
@@ -350,7 +350,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
    * @return this for chaining
    */
   @NonNull
-  public JInvocation narrow (@NonNull final AReferenceUse aBound)
+  public JInvocation narrow (@NonNull final AbstractReferenceUse aBound)
   {
     final JUseVarClass v = new JUseVarClass (aBound);
     if (m_aTypeVariables == null)
@@ -418,7 +418,7 @@ public class JInvocation implements IJExpressionStatement, IJOwnedMaybe
       {
         // object.<generics> name (
         // A type may never be parenthesized, so a static invocation is left untouched
-        final boolean bParentheses = !(m_aObject instanceof AJTypeUse) &&
+        final boolean bParentheses = !(m_aObject instanceof AbstractJTypeUse) &&
                                      JOp.needsParentheses (f.settings ().parentheses.global,
                                                            EPrecedence.DEREF,
                                                            m_aObject.operatorPrecedence (),

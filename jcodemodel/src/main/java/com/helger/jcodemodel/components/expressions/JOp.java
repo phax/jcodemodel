@@ -43,7 +43,7 @@ package com.helger.jcodemodel.components.expressions;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.expressions.JOpBinary.EBinaryOp;
 import com.helger.jcodemodel.components.expressions.JOpTernary.ETernaryOp;
@@ -422,7 +422,7 @@ public final class JOp
   }
 
   @NonNull
-  public static JOpBinary _instanceof (@NonNull final IJExpression aLhs, @NonNull final AJTypeUse aRhs)
+  public static JOpBinary _instanceof (@NonNull final IJExpression aLhs, @NonNull final AbstractJTypeUse aRhs)
   {
     return new JOpBinary (aLhs, EBinaryOp.INSTANCE_OF, aRhs);
   }

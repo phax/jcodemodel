@@ -43,7 +43,7 @@ package com.helger.jcodemodel.components.types.defined;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 /**
  * Anonymous class quick hack.
@@ -55,9 +55,9 @@ public class JAnonymousClass extends JClass
   /**
    * Base interface/class from which this anonymous class is built.
    */
-  private final AReferenceUse m_aBaseClass;
+  private final AbstractReferenceUse m_aBaseClass;
 
-  public JAnonymousClass (@NonNull final AReferenceUse aBaseClass)
+  public JAnonymousClass (@NonNull final AbstractReferenceUse aBaseClass)
   {
     super (aBaseClass.owner (), 0, null);
     m_aBaseClass = aBaseClass;
@@ -67,7 +67,7 @@ public class JAnonymousClass extends JClass
    * @return The base class to be used.
    */
   @NonNull
-  public AReferenceUse base ()
+  public AbstractReferenceUse base ()
   {
     return m_aBaseClass;
   }

@@ -45,7 +45,7 @@ import org.jspecify.annotations.NonNull;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.expressions.JExpr;
 
@@ -53,14 +53,14 @@ import com.helger.jcodemodel.components.expressions.JExpr;
  * Java built-in primitive types. Instances of this class can be obtained as constants of
  * {@link JCodeModel}, such as {@link JCodeModel#BOOLEAN}.
  */
-public class JPrimitiveUse extends AJTypeUse
+public class JPrimitiveUse extends AbstractJTypeUse
 {
   private final JCodeModel m_aOwner;
   private final String m_sTypeName;
   /**
    * Corresponding wrapper class. For example, this would be "java.lang.Short" for short.
    */
-  private final AReferenceUse m_aWrapperClass;
+  private final AbstractReferenceUse m_aWrapperClass;
   private JArrayUse m_aArrayClass;
   private boolean m_bUseValueOf;
 
@@ -119,7 +119,7 @@ public class JPrimitiveUse extends AJTypeUse
    */
   @Override
   @NonNull
-  public final AReferenceUse boxify ()
+  public final AbstractReferenceUse boxify ()
   {
     return m_aWrapperClass;
   }
@@ -131,7 +131,7 @@ public class JPrimitiveUse extends AJTypeUse
   @Deprecated
   @Override
   @NonNull
-  public final AJTypeUse unboxify ()
+  public final AbstractJTypeUse unboxify ()
   {
     return this;
   }

@@ -48,26 +48,26 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.EWildcardBoundMode;
 import com.helger.jcodemodel.components.JPackage;
 
 /**
  * Represents a wildcard type like "? extends Foo" or "? super Foo".
  * <p>
- * Instances of this class can be obtained from {@link AReferenceUse#wildcard(EWildcardBoundMode)}
+ * Instances of this class can be obtained from {@link AbstractReferenceUse#wildcard(EWildcardBoundMode)}
  * <p>
  * Our modeling of types are starting to look really ugly. ideally it should have been done somewhat
  * like APT, but it's too late now.
  *
  * @author Kohsuke Kawaguchi
  */
-public class JUseWildcard extends AReferenceUse
+public class JUseWildcard extends AbstractReferenceUse
 {
-  private final AReferenceUse m_aBoundClass;
+  private final AbstractReferenceUse m_aBoundClass;
   private final EWildcardBoundMode m_eBoundMode;
 
-  protected JUseWildcard (@NonNull final AReferenceUse aBoundClass, @NonNull final EWildcardBoundMode eBoundMode)
+  protected JUseWildcard (@NonNull final AbstractReferenceUse aBoundClass, @NonNull final EWildcardBoundMode eBoundMode)
   {
     super (aBoundClass.owner ());
     ValueEnforcer.notNull (eBoundMode, "BoundMode");
@@ -76,14 +76,14 @@ public class JUseWildcard extends AReferenceUse
   }
 
   @NonNull
-  public AReferenceUse bound ()
+  public AbstractReferenceUse bound ()
   {
     return m_aBoundClass;
   }
 
   @NonNull
   @Override
-  public AJTypeUse declarable ()
+  public AbstractJTypeUse declarable ()
   {
     return m_aBoundClass;
   }
@@ -128,7 +128,7 @@ public class JUseWildcard extends AReferenceUse
    */
 
   @Override
-  public AReferenceUse _extends ()
+  public AbstractReferenceUse _extends ()
   {
     return m_eBoundMode == EWildcardBoundMode.EXTENDS ? m_aBoundClass : _package ().owner ().ref (Object.class);
   }
@@ -138,7 +138,7 @@ public class JUseWildcard extends AReferenceUse
    */
   @Override
   @NonNull
-  public Iterator <AReferenceUse> _implements ()
+  public Iterator <AbstractReferenceUse> _implements ()
   {
     return m_aBoundClass._implements ();
   }
@@ -163,10 +163,10 @@ public class JUseWildcard extends AReferenceUse
 
   @Override
   @NonNull
-  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
-                                             @NonNull final List <? extends AReferenceUse> aBindings)
+  protected AbstractReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
+                                             @NonNull final List <? extends AbstractReferenceUse> aBindings)
   {
-    final AReferenceUse nb = m_aBoundClass.substituteParams (aVariables, aBindings);
+    final AbstractReferenceUse nb = m_aBoundClass.substituteParams (aVariables, aBindings);
     if (nb == m_aBoundClass)
       return this;
     return new JUseWildcard (nb, EWildcardBoundMode.EXTENDS);

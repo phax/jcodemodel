@@ -51,7 +51,7 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.expressions.JFieldRef;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.types.defined.JClass;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.types.used.JDirectUse;
 import com.helger.jcodemodel.components.types.used.JNarrowedUse;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
@@ -98,7 +98,7 @@ public final class JDirectClassTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final AReferenceUse aNarrowedClass = (AReferenceUse) cm.parseType ("com.test.GenericFragmentArguments<S,P>");
+    final AbstractReferenceUse aNarrowedClass = (AbstractReferenceUse) cm.parseType ("com.test.GenericFragmentArguments<S,P>");
     assertTrue (aNarrowedClass instanceof JNarrowedUse);
     assertTrue (aNarrowedClass.erasure () instanceof JDirectUse);
     assertEquals ("com.test", aNarrowedClass._package ().name ());

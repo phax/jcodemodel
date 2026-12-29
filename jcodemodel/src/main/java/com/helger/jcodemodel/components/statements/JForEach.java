@@ -45,7 +45,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJStatement;
 import com.helger.jcodemodel.components.modifiers.JMods;
@@ -63,7 +63,7 @@ public class JForEach implements IJStatement
   private final JForEachVar m_aLoopVar;
 
   public JForEach (@NonNull final JMods aMods,
-                   @Nullable final AJTypeUse aVarType,
+                   @Nullable final AbstractJTypeUse aVarType,
                    @NonNull final String sVarName,
                    @NonNull final IJExpression aCollection)
   {
@@ -83,7 +83,7 @@ public class JForEach implements IJStatement
   }
 
   @NonNull
-  public AJTypeUse type ()
+  public AbstractJTypeUse type ()
   {
     return m_aLoopVar.type ();
   }

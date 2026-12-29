@@ -64,7 +64,7 @@ import com.helger.jcodemodel.JJavaName;
 import com.helger.jcodemodel.components.resources.JResourceDir;
 import com.helger.jcodemodel.components.types.EClassType;
 import com.helger.jcodemodel.components.types.defined.JClass;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JResourceAlreadyExistsException;
@@ -309,7 +309,7 @@ public class JPackage implements
    * @param aClass
    *        Class to be removed. May not be <code>null</code>.
    */
-  public void remove (@NonNull final AReferenceUse aClass)
+  public void remove (@NonNull final AbstractReferenceUse aClass)
   {
     ValueEnforcer.isTrue (aClass._package () == this,
                           () -> "the specified class (" +
@@ -334,7 +334,7 @@ public class JPackage implements
    *         If the provided class does not exist
    */
   @NonNull
-  public AReferenceUse ref (@NonNull final String sClassLocalName) throws ClassNotFoundException
+  public AbstractReferenceUse ref (@NonNull final String sClassLocalName) throws ClassNotFoundException
   {
     ValueEnforcer.isTrue (sClassLocalName.indexOf (SEPARATOR) < 0,
                           () -> "JClass name contains '.': " + sClassLocalName);
@@ -413,7 +413,7 @@ public class JPackage implements
   }
 
   @NonNull
-  public JAnnotationUse annotate (@NonNull final AReferenceUse aClazz)
+  public JAnnotationUse annotate (@NonNull final AbstractReferenceUse aClazz)
   {
     ValueEnforcer.isFalse (isUnnamed (), "the root package cannot be annotated");
 

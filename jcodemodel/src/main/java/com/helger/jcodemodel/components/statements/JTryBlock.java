@@ -46,11 +46,11 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.IJStatement;
 import com.helger.jcodemodel.components.statements.trycatch.JTryResource;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.variables.JVar;
 
 /**
@@ -96,7 +96,7 @@ public class JTryBlock implements IJStatement
    * @return the created variable.
    */
   @NonNull
-  public JVar withResource (@NonNull final AJTypeUse aType,
+  public JVar withResource (@NonNull final AbstractJTypeUse aType,
                             @NonNull final String sName,
                             @NonNull final IJExpression aInitExpr)
   {
@@ -112,7 +112,7 @@ public class JTryBlock implements IJStatement
    */
   @NonNull
   public JVar withResource (final int nMods,
-                            @NonNull final AJTypeUse aType,
+                            @NonNull final AbstractJTypeUse aType,
                             @NonNull final String sName,
                             @NonNull final IJExpression aInitExpr)
   {
@@ -140,7 +140,7 @@ public class JTryBlock implements IJStatement
    * @see #catches()
    */
   @NonNull
-  public JCatchBlock _catch (@NonNull final AReferenceUse aException)
+  public JCatchBlock _catch (@NonNull final AbstractReferenceUse aException)
   {
     final JCatchBlock cb = new JCatchBlock (aException);
     m_aCatches.add (cb);
@@ -149,7 +149,7 @@ public class JTryBlock implements IJStatement
 
   /// create a catch block with given name
   @NonNull
-  public JCatchBlock _catch (@NonNull final AReferenceUse aException, String name)
+  public JCatchBlock _catch (@NonNull final AbstractReferenceUse aException, String name)
   {
     final JCatchBlock cb = _catch (aException);
     cb.param (name);

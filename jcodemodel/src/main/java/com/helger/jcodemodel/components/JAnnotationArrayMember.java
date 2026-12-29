@@ -51,7 +51,7 @@ import com.helger.annotation.Nonnegative;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 /**
  * Represents an arrays as annotation members
@@ -378,16 +378,16 @@ public class JAnnotationArrayMember extends AbstractJAnnotationValueOwned implem
   }
 
   @NonNull
-  public JAnnotationArrayMember param (final AJTypeUse aType)
+  public JAnnotationArrayMember param (final AbstractJTypeUse aType)
   {
     m_aValues.add (wrap (aType));
     return this;
   }
 
   @NonNull
-  public JAnnotationArrayMember params (@NonNull final AJTypeUse... aValues)
+  public JAnnotationArrayMember params (@NonNull final AbstractJTypeUse... aValues)
   {
-    for (final AJTypeUse value : aValues)
+    for (final AbstractJTypeUse value : aValues)
       m_aValues.add (wrap (value));
     return this;
   }
@@ -405,7 +405,7 @@ public class JAnnotationArrayMember extends AbstractJAnnotationValueOwned implem
    * Adds a new annotation to the array.
    */
   @NonNull
-  public JAnnotationUse annotate (@NonNull final AReferenceUse aClazz)
+  public JAnnotationUse annotate (@NonNull final AbstractReferenceUse aClazz)
   {
     final JAnnotationUse a = new JAnnotationUse (aClazz);
     m_aValues.add (a);

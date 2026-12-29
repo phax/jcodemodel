@@ -57,7 +57,7 @@ import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.components.statements.JBlock;
 import com.helger.jcodemodel.components.types.EClassType;
 import com.helger.jcodemodel.components.types.defined.JClass;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.components.variables.JVar;
 
@@ -81,7 +81,7 @@ public class JLazy implements IJDeclaration, IJOwned
   /// the class this is inserted into.
   private final JClass m_aClazz;
 
-  private final AReferenceUse m_aExpressionType;
+  private final AbstractReferenceUse m_aExpressionType;
 
   /// the name of the method to call
   private final String m_sMethodName;
@@ -126,7 +126,7 @@ public class JLazy implements IJDeclaration, IJOwned
 
   private static final EnumSet <EClassType> ALLOWED_CLASS_TYPES = EnumSet.of (EClassType.CLASS, EClassType.ENUM);
 
-  public JLazy (final JClass clazz, final AReferenceUse expressionType, final String methodName)
+  public JLazy (final JClass clazz, final AbstractReferenceUse expressionType, final String methodName)
   {
     ValueEnforcer.isTrue (JJavaName.isJavaIdentifier (methodName), () -> "Illegal variable name '" + methodName + "'");
     ValueEnforcer.isTrue (ALLOWED_CLASS_TYPES.contains (clazz.getClassType ()),

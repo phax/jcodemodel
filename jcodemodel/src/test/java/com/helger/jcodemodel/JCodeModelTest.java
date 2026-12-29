@@ -58,7 +58,7 @@ import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.resources.JTextFile;
 import com.helger.jcodemodel.components.types.EClassType;
 import com.helger.jcodemodel.components.types.defined.JClass;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.exceptions.JCaseSensitivityChangeException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;
@@ -119,7 +119,7 @@ public final class JCodeModelTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
     final JClass jClass = cm._class ("EmptyNarrowed", EClassType.CLASS);
-    final AReferenceUse hashMap = cm.ref (java.util.HashMap.class).narrowEmpty ();
+    final AbstractReferenceUse hashMap = cm.ref (java.util.HashMap.class).narrowEmpty ();
     jClass.field (JMod.PRIVATE,
                   cm.ref (Map.class).narrow (String.class).narrow (String.class),
                   "strMap",

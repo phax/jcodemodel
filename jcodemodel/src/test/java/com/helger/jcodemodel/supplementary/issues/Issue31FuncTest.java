@@ -48,7 +48,7 @@ import com.helger.jcodemodel.components.expressions.JExpr;
 import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
 import com.helger.jcodemodel.components.types.defined.JClass;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl.ValueHolderInstanceImpl;
@@ -65,9 +65,9 @@ public final class Issue31FuncTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final AReferenceUse jtype = cm.ref (String.class);
-    final AReferenceUse aspect = cm.directClass (ValueHolderInstanceImpl.class.getSimpleName ());
-    final AReferenceUse abstractFieldClass = cm.ref (MockFieldInstanceImpl.class).narrow (jtype);
+    final AbstractReferenceUse jtype = cm.ref (String.class);
+    final AbstractReferenceUse aspect = cm.directClass (ValueHolderInstanceImpl.class.getSimpleName ());
+    final AbstractReferenceUse abstractFieldClass = cm.ref (MockFieldInstanceImpl.class).narrow (jtype);
     final JAnonymousClass basefield = cm.anonymousClass (abstractFieldClass);
     final JFieldVar apectfield = basefield.field (JMod.PRIVATE, aspect, "valueHolder");
     final JMethod initfield = basefield.method (JMod.PROTECTED, cm.VOID, "initialize");

@@ -46,8 +46,8 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 ///
 ///  A variable that is declared in a catch block
@@ -66,15 +66,15 @@ public class JCatchFormalParameter extends JArgVar
 {
 
   /// list of types for the variable
-  private List <AJTypeUse> m_lTypes = new ArrayList <> ();
+  private List <AbstractJTypeUse> m_lTypes = new ArrayList <> ();
 
-  public JCatchFormalParameter (boolean final_, @NonNull AReferenceUse aType, @NonNull String sName)
+  public JCatchFormalParameter (boolean final_, @NonNull AbstractReferenceUse aType, @NonNull String sName)
   {
     super (final_, aType, sName);
     m_lTypes.add (aType);
   }
 
-  public JCatchFormalParameter addType (AReferenceUse type)
+  public JCatchFormalParameter addType (AbstractReferenceUse type)
   {
     if (type != null)
     {
@@ -85,9 +85,9 @@ public class JCatchFormalParameter extends JArgVar
   }
 
   @Override
-  public AReferenceUse type ()
+  public AbstractReferenceUse type ()
   {
-    return (AReferenceUse) super.type ();
+    return (AbstractReferenceUse) super.type ();
   }
 
   @Override

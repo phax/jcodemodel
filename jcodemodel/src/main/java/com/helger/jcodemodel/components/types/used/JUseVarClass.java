@@ -49,21 +49,21 @@ import com.helger.jcodemodel.components.types.defined.JClass;
 
 /**
  * A special type variable that is used inside {@link JInvocation} objects if the parameter type is
- * an {@link AReferenceUse}
+ * an {@link AbstractReferenceUse}
  *
  * @author Philip Helger
  */
 public class JUseVarClass extends JUseVar
 {
-  private final AReferenceUse m_aClass;
+  private final AbstractReferenceUse m_aClass;
 
-  public JUseVarClass (@NonNull final AReferenceUse aClass)
+  public JUseVarClass (@NonNull final AbstractReferenceUse aClass)
   {
     super (aClass.owner (), aClass.name ());
     m_aClass = aClass;
   }
 
-  public AReferenceUse getRefClass ()
+  public AbstractReferenceUse getRefClass ()
   {
     return m_aClass;
   }

@@ -48,7 +48,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IVariableInitializer;
 import com.helger.jcodemodel.components.modifiers.JMods;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;
@@ -66,7 +66,7 @@ public class JBlockVar extends JVar
   private final List <JSameVar> m_aChildrenVar = new ArrayList <> ();
 
   public JBlockVar (@NonNull final JMods aMods,
-                    final AJTypeUse aType,
+                    final AbstractJTypeUse aType,
                     @NonNull final String sName,
                     @Nullable final IVariableInitializer aInitExpr)
   {

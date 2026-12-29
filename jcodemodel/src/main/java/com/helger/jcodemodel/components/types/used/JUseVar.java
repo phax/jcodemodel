@@ -62,10 +62,10 @@ import com.helger.jcodemodel.components.JPackage;
  * @see IJGenerifiable
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
  */
-public class JUseVar extends AReferenceUse implements IJDeclaration
+public class JUseVar extends AbstractReferenceUse implements IJDeclaration
 {
   private final String m_sName;
-  private final List <AReferenceUse> m_aBounds = new ArrayList <> ();
+  private final List <AbstractReferenceUse> m_aBounds = new ArrayList <> ();
 
   public JUseVar (@NonNull final JCodeModel aOwner, @NonNull final String sName)
   {
@@ -108,7 +108,7 @@ public class JUseVar extends AReferenceUse implements IJDeclaration
    * @return this
    */
   @NonNull
-  public JUseVar bound (@NonNull final AReferenceUse aBound)
+  public JUseVar bound (@NonNull final AbstractReferenceUse aBound)
   {
     ValueEnforcer.notNull (aBound, "Bound");
     m_aBounds.add (aBound);
@@ -121,7 +121,7 @@ public class JUseVar extends AReferenceUse implements IJDeclaration
    * @return this
    */
   @NonNull
-  public List <AReferenceUse> boundsMutable ()
+  public List <AbstractReferenceUse> boundsMutable ()
   {
     return m_aBounds;
   }
@@ -132,7 +132,7 @@ public class JUseVar extends AReferenceUse implements IJDeclaration
    * @return this
    */
   @NonNull
-  public Collection <? extends AReferenceUse> bounds ()
+  public Collection <? extends AbstractReferenceUse> bounds ()
   {
     return Collections.unmodifiableList (boundsMutable ());
   }
@@ -149,7 +149,7 @@ public class JUseVar extends AReferenceUse implements IJDeclaration
   {
     ValueEnforcer.notNull (aSourceTypeParameter, "sourceTypeParameter");
 
-    for (final AReferenceUse bound : aSourceTypeParameter.bounds ())
+    for (final AbstractReferenceUse bound : aSourceTypeParameter.bounds ())
       bound (bound);
     return this;
   }
@@ -161,7 +161,7 @@ public class JUseVar extends AReferenceUse implements IJDeclaration
    */
   @Override
   @NonNull
-  public AReferenceUse _extends ()
+  public AbstractReferenceUse _extends ()
   {
     if (m_aBounds.isEmpty () || m_aBounds.get (0).isInterface ())
     {
@@ -176,7 +176,7 @@ public class JUseVar extends AReferenceUse implements IJDeclaration
    */
   @Override
   @NonNull
-  public Iterator <AReferenceUse> _implements ()
+  public Iterator <AbstractReferenceUse> _implements ()
   {
     if (m_aBounds.isEmpty () || m_aBounds.get (0).isInterface ())
       return m_aBounds.iterator ();
@@ -197,8 +197,8 @@ public class JUseVar extends AReferenceUse implements IJDeclaration
 
   @Override
   @NonNull
-  protected AReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
-                                             @NonNull final List <? extends AReferenceUse> aBindings)
+  protected AbstractReferenceUse substituteParams (@NonNull final JUseVar [] aVariables,
+                                             @NonNull final List <? extends AbstractReferenceUse> aBindings)
   {
     for (int i = 0; i < aVariables.length; i++)
       if (aVariables[i] == this)
@@ -215,7 +215,7 @@ public class JUseVar extends AReferenceUse implements IJDeclaration
     if (!m_aBounds.isEmpty ())
     {
       f.print ("extends").generable (m_aBounds.get (0));
-      for (final AReferenceUse clazz : m_aBounds.subList (1, m_aBounds.size ()))
+      for (final AbstractReferenceUse clazz : m_aBounds.subList (1, m_aBounds.size ()))
       {
         f.print ("& ").generable (clazz);
       }

@@ -62,7 +62,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
 import com.helger.base.io.nonblocking.NonBlockingBufferedWriter;
 import com.helger.jcodemodel.components.JPackage;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.types.used.JUseVar;
 import com.helger.jcodemodel.util.JCSecureLoader;
 
@@ -75,11 +75,11 @@ import com.helger.jcodemodel.util.JCSecureLoader;
  * While copying a resource, we look for a package declaration and replace it with the target
  * package name. This allows the static Java source code to have an arbitrary package declaration.
  * <p>
- * You can also use the getJClass method to obtain a {@link AReferenceUse} object that represents
+ * You can also use the getJClass method to obtain a {@link AbstractReferenceUse} object that represents
  * the static file. This allows the client code to refer to the class from other CodeModel generated
  * code.
  * <p>
- * Note that because we don't parse the static Java source code, the returned {@link AReferenceUse}
+ * Note that because we don't parse the static Java source code, the returned {@link AbstractReferenceUse}
  * object doesn't respond to methods like "isInterface" or "_extends",
  *
  * @author Kohsuke Kawaguchi (kohsuke.kawaguchi@sun.com)
@@ -126,7 +126,7 @@ public class JStaticJavaFile extends AbstractJResourceFile
    * @return a class object that represents a statically generated code.
    */
   @NonNull
-  public final AReferenceUse getJClass ()
+  public final AbstractReferenceUse getJClass ()
   {
     return m_aClazz;
   }
@@ -199,7 +199,7 @@ public class JStaticJavaFile extends AbstractJResourceFile
     };
   }
 
-  private class JStaticClass extends AReferenceUse
+  private class JStaticClass extends AbstractReferenceUse
   {
     private final JUseVar [] typeParams;
 
@@ -233,13 +233,13 @@ public class JStaticJavaFile extends AbstractJResourceFile
     }
 
     @Override
-    public AReferenceUse _extends ()
+    public AbstractReferenceUse _extends ()
     {
       throw new UnsupportedOperationException ();
     }
 
     @Override
-    public Iterator <AReferenceUse> _implements ()
+    public Iterator <AbstractReferenceUse> _implements ()
     {
       throw new UnsupportedOperationException ();
     }
@@ -263,8 +263,8 @@ public class JStaticJavaFile extends AbstractJResourceFile
     }
 
     @Override
-    protected AReferenceUse substituteParams (final JUseVar [] variables,
-                                               final List <? extends AReferenceUse> bindings)
+    protected AbstractReferenceUse substituteParams (final JUseVar [] variables,
+                                               final List <? extends AbstractReferenceUse> bindings)
     {
       return this;
     }

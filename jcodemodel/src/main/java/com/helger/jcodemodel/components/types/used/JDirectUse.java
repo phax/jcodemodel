@@ -61,12 +61,12 @@ import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 /**
- * A special {@link AReferenceUse} that represents an unknown class (except its name.)
+ * A special {@link AbstractReferenceUse} that represents an unknown class (except its name.)
  *
  * @author Kohsuke Kawaguchi
  * @see JCodeModel#directClass(String)
  */
-public class JDirectUse extends AReferenceUse implements IJClassContainer <JDirectUse>
+public class JDirectUse extends AbstractReferenceUse implements IJClassContainer <JDirectUse>
 {
   private final String m_sFullName;
 
@@ -127,10 +127,10 @@ public class JDirectUse extends AReferenceUse implements IJClassContainer <JDire
 
   @Override
   @Nullable
-  public final AReferenceUse outer ()
+  public final AbstractReferenceUse outer ()
   {
     if (m_aOuter != null && m_aOuter.isClass ())
-      return (AReferenceUse) m_aOuter;
+      return (AbstractReferenceUse) m_aOuter;
     return null;
   }
 
@@ -170,7 +170,7 @@ public class JDirectUse extends AReferenceUse implements IJClassContainer <JDire
   @NonNull
   public String fullName ()
   {
-    if (parentContainer () instanceof AReferenceUse aru)
+    if (parentContainer () instanceof AbstractReferenceUse aru)
       return aru.fullName () + '.' + m_sFullName;
 
     // The fully qualified name was already provided in the ctor
@@ -182,7 +182,7 @@ public class JDirectUse extends AReferenceUse implements IJClassContainer <JDire
   public JPackage _package ()
   {
     final IJClassContainer <?> aOuter = parentContainer ();
-    if (aOuter instanceof AReferenceUse aru)
+    if (aOuter instanceof AbstractReferenceUse aru)
       return aru._package ();
     if (aOuter instanceof JPackage jp)
       return jp;
@@ -197,16 +197,16 @@ public class JDirectUse extends AReferenceUse implements IJClassContainer <JDire
 
   @Override
   @NonNull
-  public AReferenceUse _extends ()
+  public AbstractReferenceUse _extends ()
   {
     return owner ().ref (Object.class);
   }
 
   @Override
   @NonNull
-  public Iterator <AReferenceUse> _implements ()
+  public Iterator <AbstractReferenceUse> _implements ()
   {
-    return Collections.<AReferenceUse> emptyList ().iterator ();
+    return Collections.<AbstractReferenceUse> emptyList ().iterator ();
   }
 
   @Override
@@ -217,8 +217,8 @@ public class JDirectUse extends AReferenceUse implements IJClassContainer <JDire
 
   @Override
   @NonNull
-  protected AReferenceUse substituteParams (final JUseVar [] aVariables,
-                                             final List <? extends AReferenceUse> aBindings)
+  protected AbstractReferenceUse substituteParams (final JUseVar [] aVariables,
+                                             final List <? extends AbstractReferenceUse> aBindings)
   {
     return this;
   }

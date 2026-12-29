@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJDocCommentable;
 import com.helger.jcodemodel.components.IVariableInitializer;
 import com.helger.jcodemodel.components.JDocComment;
@@ -87,7 +87,7 @@ public class JFieldVar extends JBlockVar implements IJDocCommentable
    */
   public JFieldVar (@NonNull final JClass aOwnerClass,
                     @NonNull final JMods aMods,
-                    @NonNull final AJTypeUse aType,
+                    @NonNull final AbstractJTypeUse aType,
                     @NonNull final String sName,
                     @Nullable final IVariableInitializer aInit)
   {

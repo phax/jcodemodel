@@ -48,7 +48,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.IJExpression;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 /**
  * Enum Constant reference. When used as an {@link IJExpression}, this object represents a reference
@@ -61,14 +61,14 @@ public class JEnumConstantRef implements IJExpression
   /**
    * The enum class.
    */
-  private final AReferenceUse m_aType;
+  private final AbstractReferenceUse m_aType;
 
   /**
    * The constant.
    */
   private final String m_sName;
 
-  protected JEnumConstantRef (@NonNull final AReferenceUse aType, @NonNull final String sName)
+  protected JEnumConstantRef (@NonNull final AbstractReferenceUse aType, @NonNull final String sName)
   {
     ValueEnforcer.notNull (aType, "Type");
     ValueEnforcer.notNull (sName, "Name");
@@ -77,7 +77,7 @@ public class JEnumConstantRef implements IJExpression
   }
 
   @NonNull
-  public AReferenceUse type ()
+  public AbstractReferenceUse type ()
   {
     return m_aType;
   }

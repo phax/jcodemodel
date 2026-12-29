@@ -44,7 +44,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.AJTypeUse;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
 import com.helger.jcodemodel.components.IJExpression;
 import com.helger.jcodemodel.components.JAnnotationUse;
 import com.helger.jcodemodel.components.modifiers.JMod;
@@ -67,7 +67,7 @@ public class JForEachVar extends JVar
   protected IJExpression collection;
 
   public JForEachVar (boolean isFinal,
-                      @Nullable AJTypeUse aType,
+                      @Nullable AbstractJTypeUse aType,
                       @NonNull String sName,
                       @NonNull IJExpression aCollection)
   {

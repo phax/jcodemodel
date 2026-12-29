@@ -46,7 +46,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.types.used.JUseVar;
 
 /**
@@ -94,7 +94,7 @@ public abstract class AbstractJGenerifiableImpl implements IJGenerifiable
   public JUseVar [] typeParams ()
   {
     if (m_aTypeVariables == null)
-      return AReferenceUse.EMPTY_ARRAY;
+      return AbstractReferenceUse.EMPTY_ARRAY;
     return m_aTypeVariables.values ().toArray (new JUseVar [m_aTypeVariables.size ()]);
   }
 }

@@ -17,7 +17,7 @@ import com.helger.jcodemodel.IJFormatter;
 import com.helger.jcodemodel.components.expressions.JOp;
 import com.helger.jcodemodel.components.statements.JBlock;
 import com.helger.jcodemodel.components.statements.JCatchBlock;
-import com.helger.jcodemodel.components.types.used.AReferenceUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.components.variables.JCatchFormalParameter;
 
 public class Redirected {
@@ -66,7 +66,7 @@ public class Redirected {
         return jCatchBlock.body();
     }
 
-    public AReferenceUse exception() {
+    public AbstractReferenceUse exception() {
         return jCatchBlock.exception();
     }
 
