@@ -47,6 +47,10 @@ import static org.junit.Assert.fail;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
+
 /**
  * {@link JPackage} tests.
  */
@@ -59,7 +63,7 @@ public final class JPackageTest
     final JCodeModel aCM = JCodeModel.createUnified ();
 
     // Reflect into class
-    final AbstractJClass wClass = aCM.ref (JExpr.class);
+    final AbstractReferenceUse wClass = aCM.ref (JExpr.class);
 
     // Walk up to the root package
     JPackage wCurrentPackage = wClass._package ();

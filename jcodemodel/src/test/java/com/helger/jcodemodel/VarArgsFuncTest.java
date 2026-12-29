@@ -44,6 +44,12 @@ import static org.junit.Assert.assertNotNull;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.statements.JForLoop;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -67,7 +73,7 @@ public final class VarArgsFuncTest
   public void testBasic () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cls = cm._package ("org.example")._class ("TestVarArgs");
+    final JClass cls = cm._package ("org.example")._class ("TestVarArgs");
     final JMethod m = cls.method (JMod.PUBLIC | JMod.STATIC, cm.VOID, "foo");
     m.param (String.class, "param1");
     m.param (Integer.class, "param2");
@@ -101,7 +107,7 @@ public final class VarArgsFuncTest
   public void testExample () throws Exception
   {
     final JCodeModel cm = new JCodeModel ();
-    final JDefinedClass cls = cm._package ("org.example")._class ("TestVarArgs");
+    final JClass cls = cm._package ("org.example")._class ("TestVarArgs");
     final JMethod m = cls.method (JMod.PUBLIC, cm.VOID, "foo");
     m.param (String.class, "param1");
     m.param (Integer.class, "param2");

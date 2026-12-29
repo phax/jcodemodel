@@ -72,6 +72,22 @@ import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringReplace;
 import com.helger.io.file.FilenameHelper;
+import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.expressions.JEnumConstantRef;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.resources.JResourceDir;
+import com.helger.jcodemodel.components.types.*;
+import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
+import com.helger.jcodemodel.components.types.used.JArrayUse;
+import com.helger.jcodemodel.components.types.used.JDirectUse;
+import com.helger.jcodemodel.components.types.used.JErrorUse;
+import com.helger.jcodemodel.components.types.used.JNarrowedUse;
+import com.helger.jcodemodel.components.types.used.JNullUse;
+import com.helger.jcodemodel.components.types.used.JPrimitiveUse;
+import com.helger.jcodemodel.components.types.used.JClassUse;
 import com.helger.jcodemodel.exceptions.JCaseSensitivityChangeException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;
@@ -103,7 +119,7 @@ import com.helger.jcodemodel.util.JCSecureLoader;
  * Every CodeModel node is always owned by one {@link JCodeModel} object at any given time (which
  * can be often accessed by the <code>owner()</code> method.) As such, when you generate Java code,
  * most of the operation works in a top-down fashion. For example, you create a class from
- * {@link JCodeModel}, which gives you a {@link JDefinedClass}. Then you invoke a method on it to
+ * {@link JCodeModel}, which gives you a {@link JClass}. Then you invoke a method on it to
  * generate a new method, which gives you {@link JMethod}, and so on. There are a few exceptions to
  * this, most notably building {@link IJExpression}s, but generally you work with CodeModel in a
  * top-down fashion. Because of this design, most of the CodeModel classes aren't directly
@@ -151,6 +167,11 @@ public class JCodeModel implements Serializable
     PRIMITIVE_TO_BOX = Collections.unmodifiableMap (m2);
   }
 
+  public static Class <?> boxToPrimitive (Class <?> box)
+  {
+    return BOX_TO_PRIMITIVE.get (box);
+  }
+
   private IFileSystemConvention m_aFSConvention;
 
   /** The packages that this JCodeWriter contains. */
@@ -160,27 +181,27 @@ public class JCodeModel implements Serializable
   private final Map <FSName, JResourceDir> m_aResourceDirs = new HashMap <> ();
 
   /** All JReferencedClasses are pooled here. */
-  private final Map <Class <?>, JReferencedClass> m_aRefClassesCache = new HashMap <> ();
+  private final Map <Class <?>, JClassUse> m_aRefClassesCache = new HashMap <> ();
 
   /** Obtains a reference to the special "null" type. */
-  public final JNullType NULL = new JNullType (this);
+  public final JNullUse NULL = new JNullUse (this);
   // primitive types
-  public final JPrimitiveType BOOLEAN = new JPrimitiveType (this, "boolean", Boolean.class, true);
-  public final JPrimitiveType BYTE = new JPrimitiveType (this, "byte", Byte.class, true);
-  public final JPrimitiveType CHAR = new JPrimitiveType (this, "char", Character.class, true);
-  public final JPrimitiveType DOUBLE = new JPrimitiveType (this, "double", Double.class, true);
-  public final JPrimitiveType FLOAT = new JPrimitiveType (this, "float", Float.class, true);
-  public final JPrimitiveType INT = new JPrimitiveType (this, "int", Integer.class, true);
-  public final JPrimitiveType LONG = new JPrimitiveType (this, "long", Long.class, true);
-  public final JPrimitiveType SHORT = new JPrimitiveType (this, "short", Short.class, true);
-  public final JPrimitiveType VOID = new JPrimitiveType (this, "void", Void.class, false);
+  public final JPrimitiveUse BOOLEAN = new JPrimitiveUse (this, "boolean", Boolean.class, true);
+  public final JPrimitiveUse BYTE = new JPrimitiveUse (this, "byte", Byte.class, true);
+  public final JPrimitiveUse CHAR = new JPrimitiveUse (this, "char", Character.class, true);
+  public final JPrimitiveUse DOUBLE = new JPrimitiveUse (this, "double", Double.class, true);
+  public final JPrimitiveUse FLOAT = new JPrimitiveUse (this, "float", Float.class, true);
+  public final JPrimitiveUse INT = new JPrimitiveUse (this, "int", Integer.class, true);
+  public final JPrimitiveUse LONG = new JPrimitiveUse (this, "long", Long.class, true);
+  public final JPrimitiveUse SHORT = new JPrimitiveUse (this, "short", Short.class, true);
+  public final JPrimitiveUse VOID = new JPrimitiveUse (this, "void", Void.class, false);
 
   /**
    * Cached for {@link #wildcard()}.
    */
-  private AbstractJClass m_aWildcard;
+  private AbstractReferenceUse m_aWildcard;
 
-  private final Set <AbstractJClass> m_aDontImportClasses = new HashSet <> ();
+  private final Set <AbstractReferenceUse> m_aDontImportClasses = new HashSet <> ();
 
   /**
    * Default constructor using the system default file system convention.
@@ -462,12 +483,12 @@ public class JCodeModel implements Serializable
    *        FQCN
    * @param eClassType
    *        Class type to use (enum/class/interface/annotation)
-   * @return New {@link JDefinedClass}
+   * @return New {@link JClass}
    * @exception JCodeModelException
    *            When the specified class/interface was already created.
    */
   @NonNull
-  public JDefinedClass _class (final int nMods,
+  public JClass _class (final int nMods,
                                @NonNull final String sFullyQualifiedClassName,
                                @NonNull final EClassType eClassType) throws JCodeModelException
   {
@@ -485,12 +506,12 @@ public class JCodeModel implements Serializable
    *
    * @param sFullyQualifiedClassName
    *        FQCN
-   * @return New {@link JDefinedClass}
+   * @return New {@link JClass}
    * @exception JCodeModelException
    *            When the specified class/interface was already created.
    */
   @NonNull
-  public JDefinedClass _class (@NonNull final String sFullyQualifiedClassName) throws JCodeModelException
+  public JClass _class (@NonNull final String sFullyQualifiedClassName) throws JCodeModelException
   {
     return _class (sFullyQualifiedClassName, EClassType.CLASS);
   }
@@ -502,12 +523,12 @@ public class JCodeModel implements Serializable
    *        Modifiers to use
    * @param sFullyQualifiedClassName
    *        FQCN
-   * @return New {@link JDefinedClass}
+   * @return New {@link JClass}
    * @exception JCodeModelException
    *            When the specified class/interface was already created.
    */
   @NonNull
-  public JDefinedClass _class (final int nMods,
+  public JClass _class (final int nMods,
                                @NonNull final String sFullyQualifiedClassName) throws JCodeModelException
   {
     return _class (nMods, sFullyQualifiedClassName, EClassType.CLASS);
@@ -520,35 +541,35 @@ public class JCodeModel implements Serializable
    *        FQCN
    * @param eClassType
    *        Class type to use (enum/class/interface/annotation)
-   * @return New {@link JDefinedClass}
+   * @return New {@link JClass}
    * @exception JCodeModelException
    *            When the specified class/interface was already created.
    */
   @NonNull
-  public JDefinedClass _class (@NonNull final String sFullyQualifiedClassName,
+  public JClass _class (@NonNull final String sFullyQualifiedClassName,
                                @NonNull final EClassType eClassType) throws JCodeModelException
   {
     return _class (JMod.PUBLIC, sFullyQualifiedClassName, eClassType);
   }
 
   /**
-   * Creates a dummy, unknown {@link JDirectClass} that represents a given name. <br>
+   * Creates a dummy, unknown {@link JDirectUse} that represents a given name. <br>
    * This method is useful when the code generation needs to include the user-specified class that
    * may or may not exist, and only thing known about it is a class name.
    *
    * @param sName
    *        The fully qualified name of the class. When using type parameters please use
    *        {@link #parseType(String)} instead!
-   * @return New {@link JDirectClass}
+   * @return New {@link JDirectUse}
    */
   @NonNull
-  public JDirectClass directClass (@NonNull final String sName)
+  public JDirectUse directClass (@NonNull final String sName)
   {
     return directClass (EClassType.CLASS, sName);
   }
 
   /**
-   * Creates a dummy, unknown {@link JDirectClass} that represents a given name. <br>
+   * Creates a dummy, unknown {@link JDirectUse} that represents a given name. <br>
    * This method is useful when the code generation needs to include the user-specified class that
    * may or may not exist, and only thing known about it is a class name.
    *
@@ -557,16 +578,16 @@ public class JCodeModel implements Serializable
    * @param sName
    *        The fully qualified name of the class. When using type parameters please use
    *        {@link #parseType(String)} instead!
-   * @return New {@link JDirectClass}
+   * @return New {@link JDirectUse}
    */
   @NonNull
-  public JDirectClass directClass (@NonNull final EClassType eClassType, @NonNull final String sName)
+  public JDirectUse directClass (@NonNull final EClassType eClassType, @NonNull final String sName)
   {
-    return new JDirectClass (this, null, eClassType, sName);
+    return new JDirectUse (this, null, eClassType, sName);
   }
 
   /**
-   * Creates a dummy, error {@link AbstractJClass} that can only be referenced from hidden classes.
+   * Creates a dummy, error {@link AbstractReferenceUse} that can only be referenced from hidden classes.
    * <p>
    * This method is useful when the code generation needs to include some error class that should
    * never leak into actually written code.
@@ -580,23 +601,23 @@ public class JCodeModel implements Serializable
    * method if you use any error-types.
    * <p>
    * Most of error-types methods throws {@code JErrorClassUsedException} unchecked exceptions. Be
-   * careful and use {@link AbstractJType#isError() AbstractJType#isError} method to check for
+   * careful and use {@link AbstractJTypeUse#isError() AbstractJType#isError} method to check for
    * error-types before actually using it's methods.
    *
    * @param sMessage
    *        some free form text message to identify source of error
-   * @return New {@link JErrorClass}
+   * @return New {@link JErrorUse}
    * @see JCodeModel#buildsErrorTypeRefs()
-   * @see JErrorClass
+   * @see JErrorUse
    */
   @NonNull
-  public JErrorClass errorClass (@NonNull final String sMessage)
+  public JErrorUse errorClass (@NonNull final String sMessage)
   {
     return errorClass (sMessage, null);
   }
 
   /**
-   * Creates a dummy, error {@link AbstractJClass} that can only be referenced from hidden classes.
+   * Creates a dummy, error {@link AbstractReferenceUse} that can only be referenced from hidden classes.
    * <p>
    * This method is useful when the code generation needs to include some error class that should
    * never leak into actually written code.
@@ -610,21 +631,21 @@ public class JCodeModel implements Serializable
    * method if you use any error-types.
    * <p>
    * Most of error-types methods throws {@code JErrorClassUsedException} unchecked exceptions. Be
-   * careful and use {@link AbstractJType#isError() AbstractJType#isError} method to check for
+   * careful and use {@link AbstractJTypeUse#isError() AbstractJType#isError} method to check for
    * error-types before actually using it's methods.
    *
    * @param sName
    *        name of missing class if it is known
    * @param sMessage
    *        some free form text message to identify source of error
-   * @return New {@link JErrorClass}
+   * @return New {@link JErrorUse}
    * @see JCodeModel#buildsErrorTypeRefs()
-   * @see JErrorClass
+   * @see JErrorUse
    */
   @NonNull
-  public JErrorClass errorClass (@NonNull final String sMessage, @Nullable final String sName)
+  public JErrorUse errorClass (@NonNull final String sMessage, @Nullable final String sName)
   {
-    return new JErrorClass (this, sMessage, sName);
+    return new JErrorUse (this, sMessage, sName);
   }
 
   /**
@@ -651,7 +672,7 @@ public class JCodeModel implements Serializable
    * @see JPackage#_getClass(String)
    */
   @Nullable
-  public JDefinedClass _getClass (@NonNull final String sFullyQualifiedClassName)
+  public JClass _getClass (@NonNull final String sFullyQualifiedClassName)
   {
     final int nIndex = sFullyQualifiedClassName.lastIndexOf (JPackage.SEPARATOR);
     if (nIndex < 0)
@@ -669,7 +690,7 @@ public class JCodeModel implements Serializable
    * @return New {@link JAnonymousClass}
    */
   @NonNull
-  public JAnonymousClass anonymousClass (@NonNull final AbstractJClass aBaseClass)
+  public JAnonymousClass anonymousClass (@NonNull final AbstractReferenceUse aBaseClass)
   {
     return new JAnonymousClass (aBaseClass);
   }
@@ -705,7 +726,7 @@ public class JCodeModel implements Serializable
   /// reference a reflect type. Useful for example when copying an existing method's return type
   /// that is parameterized.
   @NonNull
-  public AbstractJClass ref (@NonNull Type type)
+  public AbstractReferenceUse ref (@NonNull Type type)
   {
     // TODO switch to switch j21
     if (type instanceof Class <?> cl)
@@ -740,13 +761,13 @@ public class JCodeModel implements Serializable
    * @param aClazz
    *        Existing class to reference
    * @return Singleton reference to this class. Might be a <code>JReferencedClass</code> or a
-   *         {@link JArrayClass}
+   *         {@link JArrayUse}
    * @see #_ref(Class) for the version that handles more cases.
    */
   @NonNull
-  public AbstractJClass ref (@NonNull final Class <?> aClazz)
+  public AbstractReferenceUse ref (@NonNull final Class <?> aClazz)
   {
-    JReferencedClass aRefClass = m_aRefClassesCache.get (aClazz);
+    JClassUse aRefClass = m_aRefClassesCache.get (aClazz);
     if (aRefClass == null)
     {
       if (aClazz.isPrimitive ())
@@ -757,10 +778,10 @@ public class JCodeModel implements Serializable
       {
         final Class <?> aComponentType = aClazz.getComponentType ();
         // Component type may be a primitive!
-        return new JArrayClass (this, _ref (aComponentType));
+        return new JArrayUse (this, _ref (aComponentType));
       }
 
-      aRefClass = new JReferencedClass (this, aClazz);
+      aRefClass = new JClassUse (this, aClazz);
       m_aRefClassesCache.put (aClazz, aRefClass);
     }
     return aRefClass;
@@ -768,16 +789,16 @@ public class JCodeModel implements Serializable
 
   // T[], String[]
   @NonNull
-  protected AbstractJClass ref (@NonNull GenericArrayType gat)
+  protected AbstractReferenceUse ref (@NonNull GenericArrayType gat)
   {
     return ref (gat.getGenericComponentType ()).array ();
   }
 
   // Map<K, Integer> for example.
   @NonNull
-  protected AbstractJClass ref (@NonNull ParameterizedType pt)
+  protected AbstractReferenceUse ref (@NonNull ParameterizedType pt)
   {
-    List <AbstractJClass> narrows = new ArrayList <> ();
+    List <AbstractReferenceUse> narrows = new ArrayList <> ();
     for (Type t : pt.getActualTypeArguments ())
     {
       narrows.add (ref (t));
@@ -788,14 +809,14 @@ public class JCodeModel implements Serializable
   // a reference to a Type declared somewhere else, like class, or method level ; thus can't resolve
   // it outside of context. We keep it as is.
   @NonNull
-  protected AbstractJClass ref (@NonNull TypeVariable <?> tv)
+  protected AbstractReferenceUse ref (@NonNull TypeVariable <?> tv)
   {
-    return new JDirectClass (this, null, EClassType.CLASS, tv.getName ());
+    return new JDirectUse (this, null, EClassType.CLASS, tv.getName ());
   }
 
   // ?, ? extends X, or ? super Y
   @NonNull
-  protected AbstractJClass ref (@NonNull WildcardType wt)
+  protected AbstractReferenceUse ref (@NonNull WildcardType wt)
   {
     // only one of super/extends at most in java specs.
     for (Type o : wt.getLowerBounds ())
@@ -841,7 +862,7 @@ public class JCodeModel implements Serializable
    * @see #refWithErrorTypes(TypeElement,Elements)
    */
   @NonNull
-  public JDefinedClass ref (@NonNull final TypeElement aElement,
+  public JClass ref (@NonNull final TypeElement aElement,
                             @NonNull final Elements aElementUtils) throws ErrorTypeFound, CodeModelBuildingException
   {
     final JCodeModelJavaxLangModelAdapter adapter = new JCodeModelJavaxLangModelAdapter (this, aElementUtils);
@@ -858,7 +879,7 @@ public class JCodeModel implements Serializable
    * during annotation processing when something is not fully defined.
    * <p>
    * Sometimes direct treatment of error-types is required. You can use
-   * {@link AbstractJType#isError()} and {@link JCodeModel#buildsErrorTypeRefs()} methods to handle
+   * {@link AbstractJTypeUse#isError()} and {@link JCodeModel#buildsErrorTypeRefs()} methods to handle
    * error-types and to prevent error-types to leak into generated code.
    *
    * @param aElement
@@ -870,11 +891,11 @@ public class JCodeModel implements Serializable
    *         In case of an internal error (?)
    * @see JCodeModelJavaxLangModelAdapter
    * @see #ref(TypeElement, Elements)
-   * @see JErrorClass
+   * @see JErrorUse
    * @see #buildsErrorTypeRefs()
    */
   @NonNull
-  public JDefinedClass refWithErrorTypes (@NonNull final TypeElement aElement,
+  public JClass refWithErrorTypes (@NonNull final TypeElement aElement,
                                           @NonNull final Elements aElementUtils) throws CodeModelBuildingException
   {
     final JCodeModelJavaxLangModelAdapter adapter = new JCodeModelJavaxLangModelAdapter (this, aElementUtils);
@@ -886,30 +907,30 @@ public class JCodeModel implements Serializable
    *
    * @param aClass
    *        Class to be referenced
-   * @return Might be a <code>JReferencedClass</code> or a {@link JArrayClass} or a
-   *         {@link JPrimitiveType}
+   * @return Might be a <code>JReferencedClass</code> or a {@link JArrayUse} or a
+   *         {@link JPrimitiveUse}
    * @see #ref(Class)
    */
   @NonNull
-  public AbstractJType _ref (@NonNull final Class <?> aClass)
+  public AbstractJTypeUse _ref (@NonNull final Class <?> aClass)
   {
     if (aClass.isPrimitive ())
-      return AbstractJType.parse (this, aClass.getName ());
+      return AbstractJTypeUse.parse (this, aClass.getName ());
     return ref (aClass);
   }
 
   /**
    * Obtains a reference to an existing class from its fully-qualified class name. <br>
    * First, this method attempts to load the class of the given name. If that fails, we assume that
-   * the class is derived straight from {@link Object}, and return a {@link AbstractJClass}.
+   * the class is derived straight from {@link Object}, and return a {@link AbstractReferenceUse}.
    *
    * @param sFullyQualifiedClassName
    *        FQCN
    * @return Singleton reference to this class. Might be a <code>JReferencedClass</code> or a
-   *         {@link JArrayClass} or a {@link JDirectClass}
+   *         {@link JArrayUse} or a {@link JDirectUse}
    */
   @NonNull
-  public AbstractJClass ref (@NonNull final String sFullyQualifiedClassName)
+  public AbstractReferenceUse ref (@NonNull final String sFullyQualifiedClassName)
   {
     try
     {
@@ -932,15 +953,15 @@ public class JCodeModel implements Serializable
     }
 
     // assume it's not visible to us.
-    return new JDirectClass (this, null, EClassType.CLASS, sFullyQualifiedClassName);
+    return new JDirectUse (this, null, EClassType.CLASS, sFullyQualifiedClassName);
   }
 
   /**
-   * @return Singleton {@link AbstractJClass} representation for "?", which is equivalent to "?
+   * @return Singleton {@link AbstractReferenceUse} representation for "?", which is equivalent to "?
    *         extends Object".
    */
   @NonNull
-  public AbstractJClass wildcard ()
+  public AbstractReferenceUse wildcard ()
   {
     if (m_aWildcard == null)
       // "Hack" if base class is "Object" it is omitted
@@ -955,11 +976,11 @@ public class JCodeModel implements Serializable
    *
    * @param sName
    *        Type name to parse
-   * @return The internal representation of the specified name. Might be a {@link JArrayClass}, a
-   *         {@link JPrimitiveType}, a <code>JReferencedClass</code>, a {@link JNarrowedClass}
+   * @return The internal representation of the specified name. Might be a {@link JArrayUse}, a
+   *         {@link JPrimitiveUse}, a <code>JReferencedClass</code>, a {@link JNarrowedUse}
    */
   @NonNull
-  public AbstractJType parseType (@NonNull final String sName)
+  public AbstractJTypeUse parseType (@NonNull final String sName)
   {
     // array
     if (sName.endsWith ("[]"))
@@ -969,7 +990,7 @@ public class JCodeModel implements Serializable
     // try primitive type
     try
     {
-      return AbstractJType.parse (this, sName);
+      return AbstractJTypeUse.parse (this, sName);
     }
     catch (final IllegalArgumentException e)
     {
@@ -998,7 +1019,7 @@ public class JCodeModel implements Serializable
      * @return The parsed type name
      */
     @NonNull
-    AbstractJClass parseTypeName ()
+    AbstractReferenceUse parseTypeName ()
     {
       final int nStart = m_nIdx;
 
@@ -1039,7 +1060,7 @@ public class JCodeModel implements Serializable
           break;
       }
 
-      final AbstractJClass aClazz = ref (m_sTypeName.substring (nStart, m_nIdx));
+      final AbstractReferenceUse aClazz = ref (m_sTypeName.substring (nStart, m_nIdx));
       return _parseSuffix (aClazz);
     }
 
@@ -1047,7 +1068,7 @@ public class JCodeModel implements Serializable
      * Parses additional left-associative suffixes, like type arguments and array specifiers.
      */
     @NonNull
-    private AbstractJClass _parseSuffix (@NonNull final AbstractJClass aClazz)
+    private AbstractReferenceUse _parseSuffix (@NonNull final AbstractReferenceUse aClazz)
     {
       if (m_nIdx == m_sTypeName.length ())
         // hit EOL
@@ -1086,12 +1107,12 @@ public class JCodeModel implements Serializable
      * @return the index of the character next to '>'
      */
     @NonNull
-    private AbstractJClass _parseArguments (@NonNull final AbstractJClass aRawType)
+    private AbstractReferenceUse _parseArguments (@NonNull final AbstractReferenceUse aRawType)
     {
       ValueEnforcer.isTrue (m_sTypeName.charAt (m_nIdx) == '<', "Expected '<' at current index");
       m_nIdx++;
 
-      final List <AbstractJClass> args = new ArrayList <> ();
+      final List <AbstractReferenceUse> args = new ArrayList <> ();
 
       while (true)
       {
@@ -1130,7 +1151,7 @@ public class JCodeModel implements Serializable
    * @return <code>true</code> if it was added, <code>false</code> if it was already contained.
    * @since 3.0.0
    */
-  public boolean addDontImportClass (@NonNull final AbstractJClass aClass)
+  public boolean addDontImportClass (@NonNull final AbstractReferenceUse aClass)
   {
     ValueEnforcer.notNull (aClass, "Class");
     return m_aDontImportClasses.add (aClass);
@@ -1142,7 +1163,7 @@ public class JCodeModel implements Serializable
    * @since 3.0.0
    */
   @NonNull
-  public Set <AbstractJClass> getAllDontImportClasses ()
+  public Set <AbstractReferenceUse> getAllDontImportClasses ()
   {
     return new HashSet <> (m_aDontImportClasses);
   }

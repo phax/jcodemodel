@@ -53,10 +53,15 @@ import java.util.Map;
 import org.junit.Assert;
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.resources.JTextFile;
+import com.helger.jcodemodel.components.types.EClassType;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.exceptions.JCaseSensitivityChangeException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JInvalidFileNameException;
-import com.helger.jcodemodel.fmt.JTextFile;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 import com.helger.jcodemodel.util.EFileSystemConvention;
 import com.helger.jcodemodel.util.IFileSystemConvention;
@@ -81,7 +86,7 @@ public final class JCodeModelTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass aEnumClass = cm._package ("com.helger.issue28")._enum ("DummyEnum");
+    final JClass aEnumClass = cm._package ("com.helger.issue28")._enum ("DummyEnum");
     aEnumClass.enumConstant ("CONSTANT");
 
     cm._package ("com.helger.issue28.other")
@@ -104,7 +109,7 @@ public final class JCodeModelTest
   public void testCODEMODEL24 () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass jClass = cm._class ("dummy", EClassType.INTERFACE);
+    final JClass jClass = cm._class ("dummy", EClassType.INTERFACE);
     assertEquals ("dummy", jClass.name ());
     assertEquals (EClassType.INTERFACE, jClass.getClassType ());
   }
@@ -113,8 +118,8 @@ public final class JCodeModelTest
   public void testEmptyNarrowed () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass jClass = cm._class ("EmptyNarrowed", EClassType.CLASS);
-    final AbstractJClass hashMap = cm.ref (java.util.HashMap.class).narrowEmpty ();
+    final JClass jClass = cm._class ("EmptyNarrowed", EClassType.CLASS);
+    final AbstractReferenceUse hashMap = cm.ref (java.util.HashMap.class).narrowEmpty ();
     jClass.field (JMod.PRIVATE,
                   cm.ref (Map.class).narrow (String.class).narrow (String.class),
                   "strMap",
@@ -128,9 +133,9 @@ public final class JCodeModelTest
   public void testIssue71 () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass aOtherByteClass = cm._package ("com.helger.issue71")._class ("Byte");
-    final JDefinedClass aFooClass = cm._package ("com.helger.issue71")._class ("Foo");
-    final JDefinedClass aClass2 = cm._package ("com.helger.issue71.second")._class ("Class2");
+    final JClass aOtherByteClass = cm._package ("com.helger.issue71")._class ("Byte");
+    final JClass aFooClass = cm._package ("com.helger.issue71")._class ("Foo");
+    final JClass aClass2 = cm._package ("com.helger.issue71.second")._class ("Class2");
     // The reference in the second class may not be imported:
     aClass2.method (JMod.PUBLIC, aOtherByteClass, "testByte").body ()._return (JExpr._null ());
     // Whereas the Foo class may be imported
@@ -144,11 +149,11 @@ public final class JCodeModelTest
   public void testIssue71v2 () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cl = cm._package ("jcodemodel")._class ("MyClass");
-    final JDefinedClass clo = cl._class (JMod.PUBLIC | JMod.STATIC, "Object");
+    final JClass cl = cm._package ("jcodemodel")._class ("MyClass");
+    final JClass clo = cl._class (JMod.PUBLIC | JMod.STATIC, "Object");
     cl.method (JMod.PUBLIC, cm.VOID, "call").param (cm.ref (Object.class), "obj");
     cl.method (JMod.PUBLIC, cm.VOID, "call").param (clo, "obj");
-    final JDefinedClass cln = cl._class (JMod.PUBLIC | JMod.STATIC, "Number");
+    final JClass cln = cl._class (JMod.PUBLIC | JMod.STATIC, "Number");
     cl.method (JMod.PUBLIC, cm.VOID, "call").param (cm.ref (Number.class), "obj");
     cl.method (JMod.PUBLIC, cm.VOID, "call").param (cln, "obj");
     cl.method (JMod.PUBLIC, cm.VOID, "call").param (cm.ref (Byte.class), "obj");

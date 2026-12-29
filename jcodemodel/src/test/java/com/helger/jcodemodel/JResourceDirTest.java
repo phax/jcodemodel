@@ -49,10 +49,13 @@ import java.nio.charset.StandardCharsets;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.resources.JResourceDir;
+import com.helger.jcodemodel.components.resources.JTextFile;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JResourceAlreadyExistsException;
-import com.helger.jcodemodel.fmt.JTextFile;
 import com.helger.jcodemodel.util.EFileSystemConvention;
 
 /**
@@ -444,7 +447,7 @@ public final class JResourceDirTest
     assertEquals ("my/dir.has.Dots.java", rd.name ());
 
     // A dot can never be part of the package name
-    final JDefinedClass dc = cm._package ("my.dir.has")._class ("Dots");
+    final JClass dc = cm._package ("my.dir.has")._class ("Dots");
     assertNotNull (dc);
     assertEquals ("my.dir.has.Dots", dc.fullName ());
   }

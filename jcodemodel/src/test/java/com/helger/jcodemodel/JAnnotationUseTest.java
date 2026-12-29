@@ -49,9 +49,13 @@ import java.lang.annotation.Target;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JAnnotationUse;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
-import com.helger.jcodemodel.vars.JFieldVar;
 import com.helger.jcodemodel.writer.JCMWriter;
 /**
  * Unit test for class {@link JAnnotationUse}.
@@ -64,7 +68,7 @@ public final class JAnnotationUseTest
   public void generatesGenericParam () throws JCodeModelException
   {
     final JCodeModel codeModel = JCodeModel.createUnified ();
-    final JDefinedClass testClass = codeModel._class ("Test");
+    final JClass testClass = codeModel._class ("Test");
     final JAnnotationUse suppressWarningAnnotation = testClass.annotate (SuppressWarnings.class);
     suppressWarningAnnotation.param (JAnnotationUse.SPECIAL_KEY_VALUE, "unused");
 
@@ -75,7 +79,7 @@ public final class JAnnotationUseTest
   public void generatesGenericParam2 () throws JCodeModelException
   {
     final JCodeModel codeModel = JCodeModel.createUnified ();
-    final JDefinedClass testClass = codeModel._class ("Test");
+    final JClass testClass = codeModel._class ("Test");
     final JAnnotationUse suppressWarningAnnotation = testClass.annotate (SuppressWarnings.class);
     suppressWarningAnnotation.paramArray (JAnnotationUse.SPECIAL_KEY_VALUE, "unused", "deprecation");
 
@@ -94,7 +98,7 @@ public final class JAnnotationUseTest
   public void testOnMethodAndField () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cls = cm._class ("Test");
+    final JClass cls = cm._class ("Test");
     final JMethod m = cls.method (JMod.PUBLIC, cm.VOID, "foo");
     m.annotate (Deprecated.class);
 
@@ -110,7 +114,7 @@ public final class JAnnotationUseTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass cl = cm._package ("com.bla")._annotationTypeDeclaration ("Generated");
+    final JClass cl = cm._package ("com.bla")._annotationTypeDeclaration ("Generated");
     cl.annotate (Retention.class).param (RetentionPolicy.SOURCE);
     cl.annotate (Target.class).param (ElementType.PACKAGE);
     cm._package ("foo").annotate (cl);

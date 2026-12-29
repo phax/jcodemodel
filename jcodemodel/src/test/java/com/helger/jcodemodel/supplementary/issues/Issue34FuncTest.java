@@ -43,10 +43,10 @@ package com.helger.jcodemodel.supplementary.issues;
 import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -61,7 +61,7 @@ public final class Issue34FuncTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass aInterface = cm._package ("issue34")._interface ("IDefaultMethod");
+    final JClass aInterface = cm._package ("issue34")._interface ("IDefaultMethod");
     final JMethod m = aInterface.method (JMod.DEFAULT, cm.ref (String.class), "testWithDefault");
     m.body ()._return (JExpr.lit ("foo"));
 

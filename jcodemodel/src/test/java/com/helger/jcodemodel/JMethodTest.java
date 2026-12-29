@@ -48,8 +48,13 @@ import java.util.Set;
 import org.junit.Assert;
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.EMod;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
-import com.helger.jcodemodel.modifiers.EMod;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -63,7 +68,7 @@ public final class JMethodTest
   public void testBasic () throws Exception
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cls = cm._class ("Test");
+    final JClass cls = cm._class ("Test");
     final JMethod m = cls.method (JMod.PUBLIC, cm.VOID, "foo");
     final JVar foo = m.param (String.class, "foo");
     m.body ().assign (foo, JExpr.lit ("bar"));
@@ -79,7 +84,7 @@ public final class JMethodTest
   public void testEmods () throws JCodeModelException
   {
     JCodeModel jcm = new JCodeModel ();
-    JDefinedClass jdc = jcm._class ("TestClass");
+    JClass jdc = jcm._class ("TestClass");
     JMethod jm = jdc.method (JMod.PUBLIC, jcm.VOID, "testmethod");
     Assert.assertTrue (jm.isEMod (EMod.PUBLIC));
     Assert.assertEquals (1, jm.emods ().size ());

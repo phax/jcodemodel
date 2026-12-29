@@ -14,20 +14,20 @@
  */
 package com.helger.jcodemodel.tests.arrayinit;
 
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JPackage;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
-import com.helger.jcodemodel.vars.JFieldVar;
 
 @TestJCM
 
 public class ArrayInitTestGen {
 
   public void simpleClass(final JPackage root) throws JCodeModelException {
-    final JDefinedClass cl = root._class("ArrayInitSimpleClass");
+    final JClass cl = root._class("ArrayInitSimpleClass");
 
     JFieldVar i = cl.field(JMod.PUBLIC_STATIC_FINAL, cl.owner().INT.array(), "i", JExpr.arrayInit(0, 1, 2, 3, 4, 5));
     JFieldVar i0 = cl.field(JMod.PUBLIC_STATIC_FINAL, cl.owner().INT.array(), "i0", JExpr.arrayInit());

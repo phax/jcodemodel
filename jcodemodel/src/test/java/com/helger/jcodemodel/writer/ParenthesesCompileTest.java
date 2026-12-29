@@ -66,21 +66,19 @@ import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringReplace;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
-import com.helger.jcodemodel.AbstractJType;
-import com.helger.jcodemodel.IJExpression;
-import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JLambda;
-import com.helger.jcodemodel.JLambdaParam;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JOp;
-import com.helger.jcodemodel.JVar;
+import com.helger.jcodemodel.*;
 import com.helger.jcodemodel.compile.DynamicClassLoader;
 import com.helger.jcodemodel.compile.MemoryCodeWriter;
+import com.helger.jcodemodel.components.*;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JLambda;
+import com.helger.jcodemodel.components.expressions.JLambdaParam;
+import com.helger.jcodemodel.components.expressions.JOp;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JBlockVar;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
-import com.helger.jcodemodel.vars.JBlockVar;
 import com.helger.jcodemodel.writer.settings.Parentheses.EParenthesesStrategy;
 
 /**
@@ -184,9 +182,9 @@ public final class ParenthesesCompileTest
    * @return The name of the created method
    */
   @NonNull
-  private static String _addMethod (@NonNull final JDefinedClass aClass,
-                                    @NonNull final AbstractJType aReturnType,
-                                    @NonNull final AbstractJType aParamType,
+  private static String _addMethod (@NonNull final JClass aClass,
+                                    @NonNull final AbstractJTypeUse aReturnType,
+                                    @NonNull final AbstractJTypeUse aParamType,
                                     @NonNull final String sName,
                                     @NonNull final ILeafFactory aBody)
   {
@@ -209,9 +207,9 @@ public final class ParenthesesCompileTest
    * @return The names of all created methods
    */
   @NonNull
-  private static ICommonsList <String> _addAllCombinations (@NonNull final JDefinedClass aClass,
-                                                            @NonNull final AbstractJType aReturnType,
-                                                            @NonNull final AbstractJType aParamType,
+  private static ICommonsList <String> _addAllCombinations (@NonNull final JClass aClass,
+                                                            @NonNull final AbstractJTypeUse aReturnType,
+                                                            @NonNull final AbstractJTypeUse aParamType,
                                                             @NonNull final Function <JVar [], IJExpression []> aBaseOperands,
                                                             @NonNull final List <NamedBinary> aBinaries,
                                                             @NonNull final List <NamedUnary> aUnaries,
@@ -292,7 +290,7 @@ public final class ParenthesesCompileTest
   @NonNull
   private static ICommonsList <String> _buildIntClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
-    final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_INT);
+    final JClass aClass = aCM._class (JMod.PUBLIC, CLASS_INT);
     aClass.field (JMod.PRIVATE | JMod.STATIC | JMod.FINAL,
                   aCM.INT.array (),
                   FIELD_ARRAY,
@@ -349,7 +347,7 @@ public final class ParenthesesCompileTest
   @NonNull
   private static ICommonsList <String> _buildBoolClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
-    final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_BOOL);
+    final JClass aClass = aCM._class (JMod.PUBLIC, CLASS_BOOL);
 
     final ICommonsList <NamedBinary> aBinaries = new CommonsArrayList <> ();
     aBinaries.add (new NamedBinary ("cand", JOp::cand));
@@ -389,8 +387,8 @@ public final class ParenthesesCompileTest
   @NonNull
   private static ICommonsList <String> _buildStringClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
-    final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_STRING);
-    final AbstractJType aString = aCM.ref (String.class);
+    final JClass aClass = aCM._class (JMod.PUBLIC, CLASS_STRING);
+    final AbstractJTypeUse aString = aCM.ref (String.class);
 
     final ICommonsList <NamedBinary> aBinaries = new CommonsArrayList <> ();
     aBinaries.add (new NamedBinary ("concat", JOp::plus));
@@ -425,8 +423,8 @@ public final class ParenthesesCompileTest
   @NonNull
   private static ICommonsList <String> _buildLambdaClass (@NonNull final JCodeModel aCM) throws JCodeModelException
   {
-    final JDefinedClass aClass = aCM._class (JMod.PUBLIC, CLASS_LAMBDA);
-    final AbstractJType aIntUnaryOperator = aCM.ref (java.util.function.IntUnaryOperator.class);
+    final JClass aClass = aCM._class (JMod.PUBLIC, CLASS_LAMBDA);
+    final AbstractJTypeUse aIntUnaryOperator = aCM.ref (java.util.function.IntUnaryOperator.class);
 
     final ICommonsList <String> ret = new CommonsArrayList <> ();
     {

@@ -50,8 +50,14 @@ import java.util.function.Consumer;
 import org.jspecify.annotations.NonNull;
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.EClassType;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JFieldVar;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
-import com.helger.jcodemodel.vars.JFieldVar;
 import com.helger.jcodemodel.writer.StringCodeWriter;
 /**
  * abstract method for a test of copying. Such a test consist in creating a source codemodel,
@@ -95,12 +101,12 @@ public class ModelCopyTest
       final JCodeModel ret = new JCodeModel ();
 
       // create an interface IMyClass with method default String string(){return "yes";}
-      final JDefinedClass itf = ret._class ("my.pckg.IMyClass", EClassType.INTERFACE);
+      final JClass itf = ret._class ("my.pckg.IMyClass", EClassType.INTERFACE);
       final JMethod methd = itf.method (JMod.PUBLIC | JMod.DEFAULT, ret.ref (String.class), "string");
       methd.body ()._return (JExpr.lit ("yes"));
 
       // create an implementation of that interface, for which toString() returns the string();
-      final JDefinedClass imp = itf._package ()._class (JMod.PUBLIC, "Impl")._implements (itf);
+      final JClass imp = itf._package ()._class (JMod.PUBLIC, "Impl")._implements (itf);
       imp.method (JMod.PUBLIC, ret.ref (String.class), "toString").body ()._return (JExpr.invoke (methd));
       return ret;
     }
@@ -135,13 +141,13 @@ public class ModelCopyTest
         throw new UnsupportedOperationException (e);
       }
     }, cm -> {
-      final JDefinedClass cl = cm._getClass ("my.pckg.IMyClass");
+      final JClass cl = cm._getClass ("my.pckg.IMyClass");
       cl.method (JMod.DEFAULT, cm.BOOLEAN, "yes").body ()._return (JExpr.TRUE);
     }, cm -> {
       try
       {
-        final JDefinedClass cl = cm._getClass ("my.pckg.IMyClass");
-        final JDefinedClass newcl = cl._class (JMod.STATIC | JMod.PUBLIC, "InternalIntClass");
+        final JClass cl = cm._getClass ("my.pckg.IMyClass");
+        final JClass newcl = cl._class (JMod.STATIC | JMod.PUBLIC, "InternalIntClass");
         final JFieldVar fld = newcl.field (JMod.PRIVATE, cm.INT, "intField");
         final JMethod cons = newcl.constructor (JMod.PUBLIC);
         final JVar consParam = cons.param (cm.INT, "number");

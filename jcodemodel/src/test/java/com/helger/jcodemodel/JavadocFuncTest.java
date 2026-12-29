@@ -42,6 +42,12 @@ package com.helger.jcodemodel;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JDocComment;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -70,7 +76,7 @@ public final class JavadocFuncTest
     final JCodeModel cm = JCodeModel.createUnified ();
     final JPackage pkg = cm._package ("foo");
 
-    final JDefinedClass cls = pkg._class (JMod.PUBLIC | JMod.FINAL, "Dummy");
+    final JClass cls = pkg._class (JMod.PUBLIC | JMod.FINAL, "Dummy");
     cls.javadoc ().add ("Class comment");
     cls.javadoc ().addAuthor ().add ("JavadocFuncTest");
 

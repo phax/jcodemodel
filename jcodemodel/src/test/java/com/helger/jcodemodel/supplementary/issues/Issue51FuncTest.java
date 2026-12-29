@@ -46,10 +46,10 @@ import java.net.URL;
 import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -64,7 +64,7 @@ public final class Issue51FuncTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass aInterface = cm._package ("issue51")._class ("Test");
+    final JClass aInterface = cm._package ("issue51")._class ("Test");
     JMethod m = aInterface.method (JMod.PUBLIC, cm.ref (URI.class), "noURI");
     m.body ()._return (JExpr._null ());
 

@@ -42,17 +42,17 @@ package com.helger.jcodemodel.supplementary.issues;
 
 import org.junit.Test;
 
-import com.helger.jcodemodel.AbstractJClass;
-import com.helger.jcodemodel.JAnonymousClass;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
+import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl;
 import com.helger.jcodemodel.supplementary.issues.issue31.MockFieldInstanceImpl.ValueHolderInstanceImpl;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
-import com.helger.jcodemodel.vars.JFieldVar;
 /**
  * Test for https://github.com/phax/jcodemodel/issues/31
  *
@@ -65,15 +65,15 @@ public final class Issue31FuncTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final AbstractJClass jtype = cm.ref (String.class);
-    final AbstractJClass aspect = cm.directClass (ValueHolderInstanceImpl.class.getSimpleName ());
-    final AbstractJClass abstractFieldClass = cm.ref (MockFieldInstanceImpl.class).narrow (jtype);
+    final AbstractReferenceUse jtype = cm.ref (String.class);
+    final AbstractReferenceUse aspect = cm.directClass (ValueHolderInstanceImpl.class.getSimpleName ());
+    final AbstractReferenceUse abstractFieldClass = cm.ref (MockFieldInstanceImpl.class).narrow (jtype);
     final JAnonymousClass basefield = cm.anonymousClass (abstractFieldClass);
     final JFieldVar apectfield = basefield.field (JMod.PRIVATE, aspect, "valueHolder");
     final JMethod initfield = basefield.method (JMod.PROTECTED, cm.VOID, "initialize");
     initfield.body ().assign (apectfield, JExpr._new (aspect).arg (jtype.dotclass ()).arg (JExpr._null ()));
 
-    final JDefinedClass cls = cm._class (JMod.PUBLIC, "TestClass1Impl");
+    final JClass cls = cm._class (JMod.PUBLIC, "TestClass1Impl");
     final JMethod m = cls.method (JMod.PUBLIC, cm.VOID, "foo");
     m.body ().decl (abstractFieldClass, "_testField", JExpr._new (basefield));
 

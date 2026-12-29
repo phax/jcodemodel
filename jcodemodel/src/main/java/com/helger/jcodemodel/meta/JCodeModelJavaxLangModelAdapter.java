@@ -46,7 +46,7 @@ import javax.lang.model.util.Elements;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
 
 public class JCodeModelJavaxLangModelAdapter
 {
@@ -79,7 +79,7 @@ public class JCodeModelJavaxLangModelAdapter
    *         when operation can't be performed. For example, when given class already exists.
    */
   @NonNull
-  public JDefinedClass getClass (@NonNull final TypeElement element) throws ErrorTypeFound, CodeModelBuildingException
+  public JClass getClass (@NonNull final TypeElement element) throws ErrorTypeFound, CodeModelBuildingException
   {
     final ErrorTypePolicy policy = new ErrorTypePolicy (ErrorTypePolicy.EAction.THROW_EXCEPTION, true);
     return getClass (element, policy);
@@ -98,7 +98,7 @@ public class JCodeModelJavaxLangModelAdapter
    *         when operation can't be performed. For example, when given class already exists.
    */
   @NonNull
-  public JDefinedClass getClassWithErrorTypes (@NonNull final TypeElement element) throws CodeModelBuildingException
+  public JClass getClassWithErrorTypes (@NonNull final TypeElement element) throws CodeModelBuildingException
   {
     final ErrorTypePolicy policy = new ErrorTypePolicy (ErrorTypePolicy.EAction.CREATE_ERROR_TYPE, true);
     try
@@ -129,7 +129,7 @@ public class JCodeModelJavaxLangModelAdapter
    *         when operation can't be performed. For example, when given class already exists.
    */
   @NonNull
-  public JDefinedClass getClass (@NonNull final TypeElement element,
+  public JClass getClass (@NonNull final TypeElement element,
                                  @NonNull final ErrorTypePolicy policy) throws ErrorTypeFound, CodeModelBuildingException
   {
     final DecidedErrorTypesModelsAdapter errorTypeDecision = new DecidedErrorTypesModelsAdapter (m_aCodeModel,

@@ -48,6 +48,8 @@ import org.junit.Test;
 
 import com.helger.base.io.nonblocking.NonBlockingBufferedOutputStream;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
+import com.helger.jcodemodel.components.statements.JTryBlock;
+import com.helger.jcodemodel.components.statements.trycatch.JTryResource;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 import com.helger.jcodemodel.writer.JCMWriter;
 

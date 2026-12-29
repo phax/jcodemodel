@@ -53,26 +53,26 @@ import javax.lang.model.type.TypeMirror;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.jcodemodel.AbstractJClass;
-import com.helger.jcodemodel.AbstractJType;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JTypeVar;
-import com.helger.jcodemodel.JVar;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
+import com.helger.jcodemodel.components.types.used.JUseVar;
+import com.helger.jcodemodel.components.variables.JVar;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;
  */
 class ClassFiller
 {
-  private final JDefinedClass m_aNewClass;
+  private final JClass m_aNewClass;
   private final JCodeModel m_aCodeModel;
   private final DecidedErrorTypesModelsAdapter m_aModelsAdapter;
 
   ClassFiller (final JCodeModel codeModel,
                final DecidedErrorTypesModelsAdapter modelsAdapter,
-               final JDefinedClass newClass)
+               final JClass newClass)
   {
     m_aCodeModel = codeModel;
     m_aModelsAdapter = modelsAdapter;
@@ -87,21 +87,21 @@ class ClassFiller
     classAnnotator.annotate (element.getAnnotationMirrors ());
     for (final TypeParameterElement parameter : element.getTypeParameters ())
     {
-      final JTypeVar typeVariable = m_aNewClass.generify (parameter.getSimpleName ().toString ());
+      final JUseVar typeVariable = m_aNewClass.generify (parameter.getSimpleName ().toString ());
       environment.put (typeVariable.name (), typeVariable);
       for (final TypeMirror type : parameter.getBounds ())
       {
-        typeVariable.bound ((AbstractJClass) m_aModelsAdapter.toJType (type, environment));
+        typeVariable.bound ((AbstractReferenceUse) m_aModelsAdapter.toJType (type, environment));
       }
     }
     final TypeMirror superclass = element.getSuperclass ();
     if (superclass != null && superclass.getKind () != TypeKind.NONE)
     {
-      m_aNewClass._extends ((AbstractJClass) m_aModelsAdapter.toJType (superclass, environment));
+      m_aNewClass._extends ((AbstractReferenceUse) m_aModelsAdapter.toJType (superclass, environment));
     }
     for (final TypeMirror iface : element.getInterfaces ())
     {
-      m_aNewClass._implements ((AbstractJClass) m_aModelsAdapter.toJType (iface, environment));
+      m_aNewClass._implements ((AbstractReferenceUse) m_aModelsAdapter.toJType (iface, environment));
     }
     for (final Element enclosedElement : element.getEnclosedElements ())
     {
@@ -123,17 +123,17 @@ class ClassFiller
           methodAnnotator.annotate (executable.getAnnotationMirrors ());
           for (final TypeParameterElement parameter : executable.getTypeParameters ())
           {
-            final JTypeVar typeVariable = method.generify (parameter.getSimpleName ().toString ());
+            final JUseVar typeVariable = method.generify (parameter.getSimpleName ().toString ());
             methodEnvironment.put (typeVariable.name (), typeVariable);
             for (final TypeMirror type : parameter.getBounds ())
             {
-              typeVariable.bound ((AbstractJClass) m_aModelsAdapter.toJType (type, methodEnvironment));
+              typeVariable.bound ((AbstractReferenceUse) m_aModelsAdapter.toJType (type, methodEnvironment));
             }
           }
           method.type (m_aModelsAdapter.toJType (executable.getReturnType (), methodEnvironment));
           for (final TypeMirror type : executable.getThrownTypes ())
           {
-            final AbstractJClass throwable = (AbstractJClass) m_aModelsAdapter.toJType (type, methodEnvironment);
+            final AbstractReferenceUse throwable = (AbstractReferenceUse) m_aModelsAdapter.toJType (type, methodEnvironment);
             method._throws (throwable);
           }
           final List <? extends VariableElement> parameters = executable.getParameters ();
@@ -142,7 +142,7 @@ class ClassFiller
           {
             final String parameterName = variable.getSimpleName ().toString ();
             final TypeMirror parameterTypeMirror = variable.asType ();
-            final AbstractJType parameterType = m_aModelsAdapter.toJType (parameterTypeMirror, methodEnvironment);
+            final AbstractJTypeUse parameterType = m_aModelsAdapter.toJType (parameterTypeMirror, methodEnvironment);
             JVar param;
             if (executable.isVarArgs () && n == parameters.size () - 1)
             {

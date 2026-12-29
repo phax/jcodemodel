@@ -51,8 +51,12 @@ import org.jspecify.annotations.NonNull;
 import org.junit.After;
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.AbstractJTypeUse;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
+import com.helger.jcodemodel.components.types.used.JNarrowedUse;
+
 /**
- * Test class for class {@link AbstractJType}
+ * Test class for class {@link AbstractJTypeUse}
  *
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;
  */
@@ -60,28 +64,28 @@ public final class AbstractJTypeTest
 {
   private static final class AssignmentTypes
   {
-    private final AbstractJClass m_aVariable;
-    private final AbstractJClass m_aValue;
+    private final AbstractReferenceUse m_aVariable;
+    private final AbstractReferenceUse m_aValue;
 
-    public AssignmentTypes (final AbstractJClass aVariable, final AbstractJClass aValue)
+    public AssignmentTypes (final AbstractReferenceUse aVariable, final AbstractReferenceUse aValue)
     {
       m_aVariable = aVariable;
       m_aValue = aValue;
     }
   }
 
-  private List <AbstractJClass> freshTypes = new ArrayList <> ();
+  private List <AbstractReferenceUse> freshTypes = new ArrayList <> ();
   private List <AssignmentTypes> freshAssignableTypes = new ArrayList <> ();
 
-  private void _registerType (final AbstractJClass type)
+  private void _registerType (final AbstractReferenceUse type)
   {
     freshTypes.add (type);
   }
 
   @NonNull
-  private List <AbstractJClass> _refreshTypes ()
+  private List <AbstractReferenceUse> _refreshTypes ()
   {
-    final List <AbstractJClass> result = freshTypes;
+    final List <AbstractReferenceUse> result = freshTypes;
     freshTypes = new ArrayList <> ();
     return result;
   }
@@ -94,7 +98,7 @@ public final class AbstractJTypeTest
     return result;
   }
 
-  private void _assertIsAssignableInTopLevelPositionOnly (final AbstractJClass variable, final AbstractJClass value)
+  private void _assertIsAssignableInTopLevelPositionOnly (final AbstractReferenceUse variable, final AbstractReferenceUse value)
   {
     final boolean result = variable.isAssignableFrom (value);
     // System.out.println(variable + ".isAssignableFrom(" + value + ") == " +
@@ -102,13 +106,13 @@ public final class AbstractJTypeTest
     assertTrue ("Expecting " + variable + " to be assignable from " + value, result);
   }
 
-  private void _assertIsAssignable (final AbstractJClass variable, final AbstractJClass value)
+  private void _assertIsAssignable (final AbstractReferenceUse variable, final AbstractReferenceUse value)
   {
     freshAssignableTypes.add (new AssignmentTypes (variable, value));
     _assertIsAssignableInTopLevelPositionOnly (variable, value);
   }
 
-  private void _assertIsNotAssignable (final AbstractJClass variable, final AbstractJClass value)
+  private void _assertIsNotAssignable (final AbstractReferenceUse variable, final AbstractReferenceUse value)
   {
     final boolean result = variable.isAssignableFrom (value);
     // System.out.println(variable + ".isAssignableFrom (" + value + ") == " +
@@ -127,9 +131,9 @@ public final class AbstractJTypeTest
   public void testIsAssignableFromSmoke ()
   {
     final JCodeModel codeModel = JCodeModel.createUnified ();
-    final AbstractJClass _Object = codeModel.ref (Object.class);
-    final AbstractJClass _Integer = codeModel.ref (Integer.class);
-    final AbstractJClass _List = codeModel.ref (List.class);
+    final AbstractReferenceUse _Object = codeModel.ref (Object.class);
+    final AbstractReferenceUse _Integer = codeModel.ref (Integer.class);
+    final AbstractReferenceUse _List = codeModel.ref (List.class);
 
     _assertIsAssignable (_Object, _Integer);
     _assertIsNotAssignable (_Integer, _Object);
@@ -163,9 +167,9 @@ public final class AbstractJTypeTest
   public void testIsAssignableFromRandomized ()
   {
     final JCodeModel codeModel = JCodeModel.createUnified ();
-    final AbstractJClass _Object = codeModel.ref (Object.class);
-    final AbstractJClass _Integer = codeModel.ref (Integer.class);
-    final AbstractJClass _List = codeModel.ref (List.class);
+    final AbstractReferenceUse _Object = codeModel.ref (Object.class);
+    final AbstractReferenceUse _Integer = codeModel.ref (Integer.class);
+    final AbstractReferenceUse _List = codeModel.ref (List.class);
 
     _registerType (_Object);
     _registerType (_Integer);
@@ -173,7 +177,7 @@ public final class AbstractJTypeTest
 
     for (int i = 0; i < 2; i++)
     {
-      for (final AbstractJClass type : _refreshTypes ())
+      for (final AbstractReferenceUse type : _refreshTypes ())
       {
         _assertIsAssignable (_Object, type);
         _assertIsAssignable (type, type);
@@ -213,8 +217,8 @@ public final class AbstractJTypeTest
   public void testNarrowSimple ()
   {
     final JCodeModel codeModel = JCodeModel.createUnified ();
-    final AbstractJClass aList = codeModel.ref (List.class);
-    final JNarrowedClass cls = aList.narrow (aList.narrow (codeModel.ref (Integer.class)));
+    final AbstractReferenceUse aList = codeModel.ref (List.class);
+    final JNarrowedUse cls = aList.narrow (aList.narrow (codeModel.ref (Integer.class)));
     assertEquals ("List<List<Integer>>", cls.name ());
   }
 }

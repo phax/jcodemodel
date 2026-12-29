@@ -43,8 +43,8 @@ package com.helger.jcodemodel.exceptions;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.base.enforce.ValueEnforcer;
-import com.helger.jcodemodel.AbstractJClass;
-import com.helger.jcodemodel.JDefinedClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 
 /**
  * Indicates that the class is already created.<br>
@@ -54,21 +54,21 @@ import com.helger.jcodemodel.JDefinedClass;
  */
 public class JClassAlreadyExistsException extends JCodeModelException
 {
-  private final AbstractJClass m_aExisting;
+  private final AbstractReferenceUse m_aExisting;
 
-  public JClassAlreadyExistsException (@NonNull final AbstractJClass aExisting)
+  public JClassAlreadyExistsException (@NonNull final AbstractReferenceUse aExisting)
   {
     ValueEnforcer.notNull (aExisting, "ExistingClass");
     m_aExisting = aExisting;
   }
 
   /**
-   * Gets a reference to the existing {@link JDefinedClass}.
+   * Gets a reference to the existing {@link JClass}.
    *
    * @return This method always return non-null valid object.
    */
   @NonNull
-  public AbstractJClass getExistingClass ()
+  public AbstractReferenceUse getExistingClass ()
   {
     return m_aExisting;
   }

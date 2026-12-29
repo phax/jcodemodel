@@ -43,9 +43,9 @@ package com.helger.jcodemodel.supplementary.issues;
 import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JEnumConstant;
-import com.helger.jcodemodel.JExpr;
+import com.helger.jcodemodel.components.JEnumConstant;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -60,9 +60,9 @@ public final class Issue86FuncTest
   {
     final JCodeModel cm = new JCodeModel ();
 
-    final JDefinedClass c2 = cm._package ("issue86")._class ("Issue86Test");
+    final JClass c2 = cm._package ("issue86")._class ("Issue86Test");
 
-    final JDefinedClass jEnumClass = c2._enum ("MyEnum");
+    final JClass jEnumClass = c2._enum ("MyEnum");
     final JEnumConstant ca = jEnumClass.enumConstant ("A");
     ca.arg (cm.ref (String.class).dotclass ());
     jEnumClass.enumConstant ("C").arg (JExpr._null ());

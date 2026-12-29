@@ -55,13 +55,13 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonempty;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.JAnnotationUse;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JDocComment;
-import com.helger.jcodemodel.JPackage;
-import com.helger.jcodemodel.JResourceDir;
-import com.helger.jcodemodel.fmt.AbstractJResourceFile;
+import com.helger.jcodemodel.components.JAnnotationUse;
+import com.helger.jcodemodel.components.JDocComment;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.resources.AbstractJResourceFile;
+import com.helger.jcodemodel.components.resources.JResourceDir;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.writer.ProgressCodeWriter.IProgressTracker;
 
 /**
@@ -336,7 +336,7 @@ public class JCMWriter
     ValueEnforcer.notNull (aPackage, "Package");
 
     // write classes
-    for (final JDefinedClass c : aPackage.classes ())
+    for (final JClass c : aPackage.classes ())
     {
       if (c.isHidden ())
       {

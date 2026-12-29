@@ -14,11 +14,11 @@
  */
 package com.helger.jcodemodel.tests.textblocks;
 
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JPackage;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM
@@ -27,7 +27,7 @@ public class TextBlocksTestGen
 
   public void basicExamples (final JPackage root) throws JCodeModelException
   {
-    final JDefinedClass cl = root._class ("TextBlocksExample");
+    final JClass cl = root._class ("TextBlocksExample");
     cl.field (JMod.PUBLIC_STATIC_FINAL, String.class, "EMPTY", JExpr.textBlock ());
     cl.field (JMod.PUBLIC_STATIC_FINAL, String.class, "ONE_LINE", JExpr.textBlock ().add ("a"));
     cl.field (JMod.PUBLIC_STATIC_FINAL, String.class, "TWO_LINES", JExpr.textBlock ().add ("a\nb"));
@@ -56,7 +56,7 @@ public class TextBlocksTestGen
 
   public void keepWhiteSpaces (final JPackage root) throws JCodeModelException
   {
-    final JDefinedClass cl = root._class ("TextBlocksKeepWhiteSpaces");
+    final JClass cl = root._class ("TextBlocksKeepWhiteSpaces");
     cl.field (JMod.PUBLIC_STATIC_FINAL,
               String.class,
               "ONE_LINE_SPACES",

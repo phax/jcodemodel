@@ -42,8 +42,13 @@ package com.helger.jcodemodel;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JFieldRef;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
-import com.helger.jcodemodel.vars.JFieldVar;
 /**
  * Test class for class {@link JFieldRef}
  *
@@ -56,7 +61,7 @@ public final class JFieldRefTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass cls = cm._class (JMod.FINAL, "Test");
+    final JClass cls = cm._class (JMod.FINAL, "Test");
     final JFieldVar f1 = cls.field (JMod.PRIVATE, cm.ref (Integer.class), "field");
     final JFieldVar f2 = cls.field (JMod.PRIVATE, cm.ref (String.class), "field2");
     final JMethod m = cls.method (JMod.PUBLIC, cm.VOID, "foo");

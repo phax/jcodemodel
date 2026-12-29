@@ -40,14 +40,18 @@
  */
 package com.helger.jcodemodel;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
+import com.helger.jcodemodel.components.expressionstatements.JInvocation;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.statements.JBlock;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
@@ -76,7 +80,7 @@ public final class JLambdaMethodRefTest
   public void testStaticMethodRef_JMethod () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cl = cm._class ("com.helger.test.LambdaTest");
+    final JClass cl = cm._class ("com.helger.test.LambdaTest");
     final JMethod m = cl.method (JMod.PUBLIC | JMod.STATIC, cm.ref (String.class), "myToString");
     final JVar p = m.param (Object.class, "obj");
     m.body ()._return (cm.ref (String.class).staticInvoke ("valueOf").arg (p));
@@ -103,7 +107,7 @@ public final class JLambdaMethodRefTest
   public void testStaticMethodRef_New () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cl = cm._class ("com.helger.test.LambdaTest");
+    final JClass cl = cm._class ("com.helger.test.LambdaTest");
 
     final JLambdaMethodRef aLambda = JLambdaMethodRef.createForNew (cl);
     assertEquals ("com.helger.test.LambdaTest::new", CodeModelTestsHelper.toString (aLambda));
@@ -134,7 +138,7 @@ public final class JLambdaMethodRefTest
   public void testInstanceMethodRef_JMethod () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cl = cm._class ("com.helger.test.LambdaTest");
+    final JClass cl = cm._class ("com.helger.test.LambdaTest");
     final JMethod m = cl.method (JMod.PUBLIC, cm.ref (String.class), "myToString");
     final JVar p = m.param (Object.class, "obj");
     m.body ()._return (cm.ref (String.class).staticInvoke ("valueOf").arg (p));
@@ -155,7 +159,7 @@ public final class JLambdaMethodRefTest
   public void testInvocationMethodRef_Name () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cl = cm._class ("com.helger.test.LambdaInvocationMethodRefName");
+    final JClass cl = cm._class ("com.helger.test.LambdaInvocationMethodRefName");
 
     final JLambdaMethodRef lambdaMethod = new JLambdaMethodRef (cm.ref ("test.Person"), "getFirstName");
     final JInvocation jInvocation = JExpr._this ().invoke ("andThen").arg (lambdaMethod);
@@ -175,7 +179,7 @@ public final class JLambdaMethodRefTest
   public void testInvocationMethodRef_JMethod () throws JCodeModelException
   {
     final JCodeModel cm = JCodeModel.createUnified ();
-    final JDefinedClass cl = cm._class ("com.helger.test.LambdaInvocationMethodRefJMethod");
+    final JClass cl = cm._class ("com.helger.test.LambdaInvocationMethodRefJMethod");
 
     final JMethod m = cl.method (JMod.PUBLIC, cm.ref (String.class), "myToString");
     final JVar p = m.param (Object.class, "obj");

@@ -45,14 +45,14 @@ import java.util.function.Supplier;
 import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JLambda;
-import com.helger.jcodemodel.JLambdaMethodRef;
-import com.helger.jcodemodel.JLambdaParam;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JVar;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JLambda;
+import com.helger.jcodemodel.components.expressions.JLambdaMethodRef;
+import com.helger.jcodemodel.components.expressions.JLambdaParam;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**
@@ -67,7 +67,7 @@ public final class Issue53FuncTest
   {
     final JCodeModel cm = JCodeModel.createUnified ();
 
-    final JDefinedClass aInterface = cm._package ("issue53")._interface ("ITest");
+    final JClass aInterface = cm._package ("issue53")._interface ("ITest");
 
     final JLambdaMethodRef methodLambda = new JLambdaMethodRef (cm.ref (String.class), "toString");
 

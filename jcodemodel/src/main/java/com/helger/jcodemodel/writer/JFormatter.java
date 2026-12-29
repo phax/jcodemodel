@@ -59,16 +59,16 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
-import com.helger.jcodemodel.AbstractJClass;
-import com.helger.jcodemodel.IJDeclaration;
 import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.IJGenerable;
-import com.helger.jcodemodel.IJStatement;
-import com.helger.jcodemodel.JAnonymousClass;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JNarrowedClass;
-import com.helger.jcodemodel.JPackage;
-import com.helger.jcodemodel.JVar;
+import com.helger.jcodemodel.components.IJDeclaration;
+import com.helger.jcodemodel.components.IJGenerable;
+import com.helger.jcodemodel.components.IJStatement;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.types.defined.JAnonymousClass;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
+import com.helger.jcodemodel.components.types.used.JNarrowedUse;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.ClassNameComparator;
 import com.helger.jcodemodel.util.NullWriter;
 import com.helger.jcodemodel.writer.settings.Wrap.ListWrapping;
@@ -83,7 +83,7 @@ public class JFormatter implements IJFormatter
   private static final Logger LOGGER = LoggerFactory.getLogger (JFormatter.NameUsage.class);
 
   /**
-   * Used during the optimization of class imports. List of {@link AbstractJClass}es whose short
+   * Used during the optimization of class imports. List of {@link AbstractReferenceUse}es whose short
    * name is the same.
    *
    * @author Ryan.Shoemaker@Sun.COM
@@ -92,7 +92,7 @@ public class JFormatter implements IJFormatter
   {
     private final String m_sName;
 
-    private final List <AbstractJClass> m_aReferencedClasses = new ArrayList <> ();
+    private final List <AbstractReferenceUse> m_aReferencedClasses = new ArrayList <> ();
 
     /** true if this name is used as an identifier (like a variable name.) **/
     private boolean m_bIsVariableName;
@@ -108,7 +108,7 @@ public class JFormatter implements IJFormatter
      * @return <code>true</code> if the short name is ambiguous in context of enclosingClass and
      *         classes with this name can't be imported.
      */
-    public boolean isAmbiguousIn (@NonNull final JDefinedClass aEnclosingClass)
+    public boolean isAmbiguousIn (@NonNull final JClass aEnclosingClass)
     {
       // more than one type with the same name
       if (m_aReferencedClasses.size () > 1)
@@ -123,7 +123,7 @@ public class JFormatter implements IJFormatter
         return false;
 
       // we have exactly one reference
-      AbstractJClass aSingleRef = m_aReferencedClasses.get (0);
+      AbstractReferenceUse aSingleRef = m_aReferencedClasses.get (0);
       if (aSingleRef instanceof JAnonymousClass)
       {
         aSingleRef = ((JAnonymousClass) aSingleRef).base ();
@@ -135,7 +135,7 @@ public class JFormatter implements IJFormatter
       {
         // make sure that there's no other class with this name within the
         // same package
-        for (final JDefinedClass aClass : aEnclosingClass._package ().classes ())
+        for (final JClass aClass : aEnclosingClass._package ().classes ())
           // even if this is the only "String" class we use,
           // if the class called "String" is in the same package,
           // we still need to import it.
@@ -147,7 +147,7 @@ public class JFormatter implements IJFormatter
       return false;
     }
 
-    public boolean addReferencedType (@NonNull final AbstractJClass aClazz)
+    public boolean addReferencedType (@NonNull final AbstractReferenceUse aClazz)
     {
       if (false)
       {
@@ -158,20 +158,20 @@ public class JFormatter implements IJFormatter
       return m_aReferencedClasses.add (aClazz);
     }
 
-    public boolean containsReferencedType (@Nullable final AbstractJClass aClazz)
+    public boolean containsReferencedType (@Nullable final AbstractReferenceUse aClazz)
     {
       return m_aReferencedClasses.contains (aClazz);
     }
 
     @NonNull
-    public AbstractJClass getSingleReferencedType ()
+    public AbstractReferenceUse getSingleReferencedType ()
     {
       assert m_aReferencedClasses.size () == 1;
       return m_aReferencedClasses.get (0);
     }
 
     @NonNull
-    public List <AbstractJClass> getReferencedTypes ()
+    public List <AbstractReferenceUse> getReferencedTypes ()
     {
       return m_aReferencedClasses;
     }
@@ -179,7 +179,7 @@ public class JFormatter implements IJFormatter
     public void setVariableName ()
     {
       // Check if something can be a variable or a type
-      for (final AbstractJClass aRefedType : m_aReferencedClasses)
+      for (final AbstractReferenceUse aRefedType : m_aReferencedClasses)
         if (aRefedType.outer () != null)
         {
           m_bIsVariableName = false;
@@ -267,21 +267,21 @@ public class JFormatter implements IJFormatter
 
   private final class ImportedClasses
   {
-    private final Set <AbstractJClass> m_aDontImportClasses = new HashSet <> ();
-    private final Set <AbstractJClass> m_aClasses = new HashSet <> ();
+    private final Set <AbstractReferenceUse> m_aDontImportClasses = new HashSet <> ();
+    private final Set <AbstractReferenceUse> m_aClasses = new HashSet <> ();
     private final Set <String> m_aNames = new HashSet <> ();
 
     public ImportedClasses ()
     {}
 
     @Nullable
-    private AbstractJClass _getClassForImport (@Nullable final AbstractJClass aClass)
+    private AbstractReferenceUse _getClassForImport (@Nullable final AbstractReferenceUse aClass)
     {
-      AbstractJClass aRealClass = aClass;
+      AbstractReferenceUse aRealClass = aClass;
       if (aRealClass instanceof JAnonymousClass)
         // get the super class of the anonymous class
         return _getClassForImport (((JAnonymousClass) aRealClass).base ());
-      if (aRealClass instanceof JNarrowedClass)
+      if (aRealClass instanceof JNarrowedUse)
       {
         // Never imported narrowed class but the erasure only
         aRealClass = aRealClass.erasure ();
@@ -289,15 +289,15 @@ public class JFormatter implements IJFormatter
       return aRealClass;
     }
 
-    public void addDontImportClass (@NonNull final AbstractJClass aClass)
+    public void addDontImportClass (@NonNull final AbstractReferenceUse aClass)
     {
-      final AbstractJClass aRealClass = _getClassForImport (aClass);
+      final AbstractReferenceUse aRealClass = _getClassForImport (aClass);
       m_aDontImportClasses.add (aRealClass);
     }
 
-    public boolean add (@NonNull final AbstractJClass aClass)
+    public boolean add (@NonNull final AbstractReferenceUse aClass)
     {
-      final AbstractJClass aRealClass = _getClassForImport (aClass);
+      final AbstractReferenceUse aRealClass = _getClassForImport (aClass);
       final String sSimpleName = aRealClass.name ();
 
       if (m_aDontImportClasses.contains (aRealClass))
@@ -335,9 +335,9 @@ public class JFormatter implements IJFormatter
       return true;
     }
 
-    public boolean contains (@Nullable final AbstractJClass aClass)
+    public boolean contains (@Nullable final AbstractReferenceUse aClass)
     {
-      final AbstractJClass aRealClass = _getClassForImport (aClass);
+      final AbstractReferenceUse aRealClass = _getClassForImport (aClass);
 
       return m_aClasses.contains (aRealClass);
     }
@@ -349,10 +349,10 @@ public class JFormatter implements IJFormatter
     }
 
     @NonNull
-    public List <AbstractJClass> getAllSorted ()
+    public List <AbstractReferenceUse> getAllSorted ()
     {
       // Copy and sort
-      final List <AbstractJClass> aImports = new ArrayList <> (m_aClasses);
+      final List <AbstractReferenceUse> aImports = new ArrayList <> (m_aClasses);
       aImports.sort (ClassNameComparator.getInstance ());
       return aImports;
     }
@@ -360,7 +360,7 @@ public class JFormatter implements IJFormatter
 
   /**
    * all classes and ids encountered during the collection mode.<br>
-   * map from short type name to {@link NameUsage} (list of {@link AbstractJClass} and ids sharing
+   * map from short type name to {@link NameUsage} (list of {@link AbstractReferenceUse} and ids sharing
    * that name)
    **/
   private final Map <String, NameUsage> m_aCollectedReferences = new HashMap <> ();
@@ -458,7 +458,7 @@ public class JFormatter implements IJFormatter
   private JPackage m_aPckJavaLang;
 
   /**
-   * Only used by {@link IJFormatter#containsErrorTypes(JDefinedClass) containsErrorTypes} method
+   * Only used by {@link IJFormatter#containsErrorTypes(JClass) containsErrorTypes} method
    */
   private boolean m_bContainsErrorTypes;
 
@@ -675,7 +675,7 @@ public class JFormatter implements IJFormatter
 
   @Override
   @NonNull
-  public JFormatter type (@NonNull final AbstractJClass aType)
+  public JFormatter type (@NonNull final AbstractReferenceUse aType)
   {
     switch (m_eMode)
     {
@@ -718,7 +718,7 @@ public class JFormatter implements IJFormatter
           }
           else
           {
-            final AbstractJClass aOuter = aType.outer ();
+            final AbstractReferenceUse aOuter = aType.outer ();
             if (aOuter != null)
             {
               type (aOuter).print ('.').print (aType.name ());
@@ -977,8 +977,8 @@ public class JFormatter implements IJFormatter
     return this;
   }
 
-  private boolean _collectCausesNoAmbiguities (@NonNull final AbstractJClass aReference,
-                                               @NonNull final JDefinedClass aClassToBeWritten)
+  private boolean _collectCausesNoAmbiguities (@NonNull final AbstractReferenceUse aReference,
+                                               @NonNull final JClass aClassToBeWritten)
   {
     if (m_bDebugImport)
     {
@@ -1000,34 +1000,34 @@ public class JFormatter implements IJFormatter
    * convention
    *
    * @param aReference
-   *        {@link AbstractJClass} referenced class
+   *        {@link AbstractReferenceUse} referenced class
    * @param aClassToBeWritten
-   *        {@link AbstractJClass} currently generated class
+   *        {@link AbstractReferenceUse} currently generated class
    * @return <code>true</code> if an import statement can be used to shorten references to
    *         referenced class
    */
-  private boolean _collectShouldBeImported (@NonNull final AbstractJClass aReference,
-                                            @NonNull final JDefinedClass aClassToBeWritten)
+  private boolean _collectShouldBeImported (@NonNull final AbstractReferenceUse aReference,
+                                            @NonNull final JClass aClassToBeWritten)
   {
     if (m_bDebugImport)
     {
       LOGGER.info ("_collectShouldBeImported(" + aReference.fullName () + ", " + aClassToBeWritten.fullName () + ")");
     }
 
-    AbstractJClass aRealReference = aReference;
+    AbstractReferenceUse aRealReference = aReference;
     if (aRealReference instanceof JAnonymousClass)
     {
       // get the super class of the anonymous class
       aRealReference = ((JAnonymousClass) aRealReference).base ();
     }
-    if (aRealReference instanceof JNarrowedClass)
+    if (aRealReference instanceof JNarrowedUse)
     {
       // Remove the generic arguments
       aRealReference = aRealReference.erasure ();
     }
 
     // Is it an inner class?
-    final AbstractJClass aOuter = aRealReference.outer ();
+    final AbstractReferenceUse aOuter = aRealReference.outer ();
     if (aOuter != null)
     {
       // Import inner class only when it's name contain a name of enclosing
@@ -1050,12 +1050,12 @@ public class JFormatter implements IJFormatter
    * If reference is inner-class adds some outer class to the list of imported classes if it
    *
    * @param aClassToBeWritten
-   *        {@link AbstractJClass} that may or may not have an import
+   *        {@link AbstractReferenceUse} that may or may not have an import
    * @param aClassToBeWritten
-   *        {@link AbstractJClass} that is the current class being processed
+   *        {@link AbstractReferenceUse} that is the current class being processed
    */
-  private void _collectImportOuterClassIfCausesNoAmbiguities (@NonNull final AbstractJClass aReference,
-                                                              @NonNull final JDefinedClass aClassToBeWritten)
+  private void _collectImportOuterClassIfCausesNoAmbiguities (@NonNull final AbstractReferenceUse aReference,
+                                                              @NonNull final JClass aClassToBeWritten)
   {
     if (m_bDebugImport)
     {
@@ -1066,7 +1066,7 @@ public class JFormatter implements IJFormatter
                    ")");
     }
 
-    final AbstractJClass aOuter = aReference.outer ();
+    final AbstractReferenceUse aOuter = aReference.outer ();
     if (aOuter != null)
       if (_collectCausesNoAmbiguities (aOuter, aClassToBeWritten) &&
           _collectShouldBeImported (aOuter, aClassToBeWritten))
@@ -1081,12 +1081,12 @@ public class JFormatter implements IJFormatter
       }
   }
 
-  private boolean _isUnambiguousJavaLangImport (@NonNull final AbstractJClass aJavaLangReference)
+  private boolean _isUnambiguousJavaLangImport (@NonNull final AbstractReferenceUse aJavaLangReference)
   {
     final NameUsage aNU = m_aCollectedReferences.get (aJavaLangReference.name ());
     if (aNU == null)
       return true;
-    final List <AbstractJClass> aRefs = aNU.getReferencedTypes ();
+    final List <AbstractReferenceUse> aRefs = aNU.getReferencedTypes ();
     if (aRefs.size () > 1)
       return false;
     if (aRefs.isEmpty ())
@@ -1099,26 +1099,26 @@ public class JFormatter implements IJFormatter
    * determine if an import statement should be suppressed
    *
    * @param aReference
-   *        {@link AbstractJClass} that may or may not have an import
+   *        {@link AbstractReferenceUse} that may or may not have an import
    * @param aClassToBeWrittem
-   *        {@link AbstractJClass} that is the current class being processed
+   *        {@link AbstractReferenceUse} that is the current class being processed
    * @return true if an import statement should be suppressed, false otherwise
    */
-  private boolean _printIsImplicitlyImported (@NonNull final AbstractJClass aReference,
-                                              @NonNull final AbstractJClass aClassToBeWrittem)
+  private boolean _printIsImplicitlyImported (@NonNull final AbstractReferenceUse aReference,
+                                              @NonNull final AbstractReferenceUse aClassToBeWrittem)
   {
     if (m_bDebugImport)
     {
       LOGGER.info ("_printIsImplicitlyImported(" + aReference.fullName () + ", " + aClassToBeWrittem.fullName () + ")");
     }
 
-    AbstractJClass aRealReference = aReference;
+    AbstractReferenceUse aRealReference = aReference;
     if (aRealReference instanceof final JAnonymousClass jac)
     {
       // Get the super class of the anonymous class
       aRealReference = jac.base ();
     }
-    if (aRealReference instanceof JNarrowedClass)
+    if (aRealReference instanceof JNarrowedUse)
     {
       // Remove generic type arguments
       aRealReference = aRealReference.erasure ();
@@ -1141,13 +1141,13 @@ public class JFormatter implements IJFormatter
     // import stmt for ref, except for inner classes
     if (aPackage == aClassToBeWrittem._package ())
     {
-      AbstractJClass aOuter = aRealReference.outer ();
+      AbstractReferenceUse aOuter = aRealReference.outer ();
       if (aOuter == null)
         // top-level package-local class needs no explicit import
         return true;
 
       // inner-class
-      AbstractJClass aTopLevelClass = aOuter;
+      AbstractReferenceUse aTopLevelClass = aOuter;
       aOuter = aTopLevelClass.outer ();
       while (aOuter != null)
       {
@@ -1170,7 +1170,7 @@ public class JFormatter implements IJFormatter
    * @param aClassToBeWritten
    *        Class to be written
    */
-  void writeClassFull (@NonNull final JDefinedClass aClassToBeWritten)
+  void writeClassFull (@NonNull final JClass aClassToBeWritten)
   {
     m_aPckJavaLang = aClassToBeWritten.owner ()._package ("java.lang");
 
@@ -1194,7 +1194,7 @@ public class JFormatter implements IJFormatter
     for (final NameUsage aUsage : m_aCollectedReferences.values ())
       if (!aUsage.isAmbiguousIn (aClassToBeWritten) && !aUsage.isVariableName ())
       {
-        final AbstractJClass aReferencedClass = aUsage.getSingleReferencedType ();
+        final AbstractReferenceUse aReferencedClass = aUsage.getSingleReferencedType ();
 
         if (_collectShouldBeImported (aReferencedClass, aClassToBeWritten))
         {
@@ -1208,7 +1208,7 @@ public class JFormatter implements IJFormatter
       else
         if (aUsage.isTypeName ())
         {
-          for (final AbstractJClass reference : aUsage.getReferencedTypes ())
+          for (final AbstractReferenceUse reference : aUsage.getReferencedTypes ())
           {
             _collectImportOuterClassIfCausesNoAmbiguities (reference, aClassToBeWritten);
           }
@@ -1239,7 +1239,7 @@ public class JFormatter implements IJFormatter
 
     // generate import statements
     boolean bAnyImport = false;
-    for (final AbstractJClass aImportClass : m_aImportedClasses.getAllSorted ())
+    for (final AbstractReferenceUse aImportClass : m_aImportedClasses.getAllSorted ())
       // suppress import statements for primitive types, built-in types,
       // types in the root package, and types in
       // the same package as the current type
@@ -1268,18 +1268,18 @@ public class JFormatter implements IJFormatter
    * @param aClasses
    *        The classes to not be used in "import" statements. May be <code>null</code>.
    */
-  void addDontImportClasses (@Nullable final Iterable <? extends AbstractJClass> aClasses)
+  void addDontImportClasses (@Nullable final Iterable <? extends AbstractReferenceUse> aClasses)
   {
     if (aClasses != null)
     {
-      for (final AbstractJClass aClass : aClasses)
+      for (final AbstractReferenceUse aClass : aClasses)
       {
         m_aImportedClasses.addDontImportClass (aClass);
       }
     }
   }
 
-  public static boolean containsErrorTypes (@NonNull final JDefinedClass aClass)
+  public static boolean containsErrorTypes (@NonNull final JClass aClass)
   {
     try (final JFormatter aFormatter = new JFormatter (new SourcePrintWriter (NullWriter.getInstance (), "\n"),
                                                        new FormatterSettings ().configure (o -> o.indent.useTabs ())))

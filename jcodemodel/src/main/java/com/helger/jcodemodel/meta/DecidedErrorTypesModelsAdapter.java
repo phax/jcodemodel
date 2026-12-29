@@ -59,13 +59,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
-import com.helger.jcodemodel.AbstractJClass;
-import com.helger.jcodemodel.AbstractJType;
-import com.helger.jcodemodel.EClassType;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JPackage;
+import com.helger.jcodemodel.components.AbstractJTypeUse;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.EClassType;
+import com.helger.jcodemodel.components.types.defined.JClass;
+import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
@@ -159,18 +159,18 @@ class DecidedErrorTypesModelsAdapter
   }
 
   @NonNull
-  public JDefinedClass getClass (final TypeElement element) throws CodeModelBuildingException, ErrorTypeFound
+  public JClass getClass (final TypeElement element) throws CodeModelBuildingException, ErrorTypeFound
   {
     final Element enclosingElement = element.getEnclosingElement ();
     if (enclosingElement instanceof PackageElement)
     {
       final PackageElement packageElement = (PackageElement) enclosingElement;
       final JPackage jpackage = m_aCodeModel._package (packageElement.getQualifiedName ().toString ());
-      final JDefinedClass result = jpackage._getClass (element.getSimpleName ().toString ());
+      final JClass result = jpackage._getClass (element.getSimpleName ().toString ());
       if (result != null)
         return result;
 
-      final JDefinedClass jclass = _defineClass (element);
+      final JClass jclass = _defineClass (element);
       jclass.hide ();
       return jclass;
     }
@@ -178,8 +178,8 @@ class DecidedErrorTypesModelsAdapter
     if (enclosingElement instanceof TypeElement)
     {
       // Recursive call
-      final JDefinedClass enclosingClass = getClass ((TypeElement) enclosingElement);
-      for (final JDefinedClass innerClass : enclosingClass.classes ())
+      final JClass enclosingClass = getClass ((TypeElement) enclosingElement);
+      for (final JClass innerClass : enclosingClass.classes ())
       {
         final String fullName = innerClass.fullName ();
         if (fullName != null && fullName.equals (element.getQualifiedName ().toString ()))
@@ -200,7 +200,7 @@ class DecidedErrorTypesModelsAdapter
   }
 
   @NonNull
-  private JDefinedClass _defineClass (final TypeElement element) throws CodeModelBuildingException, ErrorTypeFound
+  private JClass _defineClass (final TypeElement element) throws CodeModelBuildingException, ErrorTypeFound
   {
     final Element enclosingElement = element.getEnclosingElement ();
     if (enclosingElement instanceof PackageElement)
@@ -214,7 +214,7 @@ class DecidedErrorTypesModelsAdapter
   }
 
   @NonNull
-  private JDefinedClass _defineTopLevelClass (final TypeElement element,
+  private JClass _defineTopLevelClass (final TypeElement element,
                                               final TypeEnvironment environment) throws CodeModelBuildingException, ErrorTypeFound
   {
     final EClassType classType = _toClassType (element.getKind ());
@@ -231,7 +231,7 @@ class DecidedErrorTypesModelsAdapter
     }
     final PackageElement packageElement = (PackageElement) enclosingElement;
     final JPackage _package = m_aCodeModel._package (packageElement.getQualifiedName ().toString ());
-    JDefinedClass newClass;
+    JClass newClass;
     try
     {
       newClass = _package._class (modifiers, element.getSimpleName ().toString (), classType);
@@ -246,7 +246,7 @@ class DecidedErrorTypesModelsAdapter
     return newClass;
   }
 
-  private void _declareInnerClasses (final JDefinedClass klass,
+  private void _declareInnerClasses (final JClass klass,
                                      final TypeElement element,
                                      final TypeEnvironment environment) throws CodeModelBuildingException
   {
@@ -279,7 +279,7 @@ class DecidedErrorTypesModelsAdapter
           // But explicit final modifier is not allowed in the code.
           modifiers &= ~JMod.FINAL;
         }
-        JDefinedClass enclosedClass;
+        JClass enclosedClass;
         try
         {
           enclosedClass = klass._class (modifiers, enclosedElement.getSimpleName ().toString (), classType);
@@ -293,11 +293,11 @@ class DecidedErrorTypesModelsAdapter
     }
   }
 
-  void defineInnerClass (final JDefinedClass enclosingClass,
+  void defineInnerClass (final JClass enclosingClass,
                          final TypeElement element,
                          final TypeEnvironment environment) throws CodeModelBuildingException, ErrorTypeFound
   {
-    for (final JDefinedClass innerClass : enclosingClass.classes ())
+    for (final JClass innerClass : enclosingClass.classes ())
     {
       final String innerClassName = innerClass.fullName ();
       if (innerClassName != null && innerClassName.equals (element.getQualifiedName ().toString ()))
@@ -314,13 +314,13 @@ class DecidedErrorTypesModelsAdapter
   }
 
   @NonNull
-  AbstractJClass ref (final TypeElement element) throws CodeModelBuildingException, ErrorTypeFound
+  AbstractReferenceUse ref (final TypeElement element) throws CodeModelBuildingException, ErrorTypeFound
   {
     try
     {
       final Class <?> klass = Class.forName (element.getQualifiedName ().toString ());
-      final AbstractJType declaredClass = m_aCodeModel.ref (klass);
-      return (AbstractJClass) declaredClass;
+      final AbstractJTypeUse declaredClass = m_aCodeModel.ref (klass);
+      return (AbstractReferenceUse) declaredClass;
     }
     catch (final ClassNotFoundException ex)
     {
@@ -328,7 +328,7 @@ class DecidedErrorTypesModelsAdapter
     }
   }
 
-  AbstractJType toJType (@NonNull final TypeMirror type,
+  AbstractJTypeUse toJType (@NonNull final TypeMirror type,
                          final TypeEnvironment environment) throws CodeModelBuildingException, ErrorTypeFound
   {
     try
