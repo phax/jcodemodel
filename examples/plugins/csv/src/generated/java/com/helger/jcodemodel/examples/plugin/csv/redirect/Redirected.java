@@ -13,16 +13,11 @@
  */
 package com.helger.jcodemodel.examples.plugin.csv.redirect;
 
-import com.helger.jcodemodel.IJFormatter;
-import com.helger.jcodemodel.components.expressions.JOp;
-import com.helger.jcodemodel.components.statements.JBlock;
-import com.helger.jcodemodel.components.statements.JCatchBlock;
-import com.helger.jcodemodel.components.types.used.AbstractReferenceUse;
-import com.helger.jcodemodel.components.variables.JCatchFormalParameter;
+import java.util.Optional;
 
 public class Redirected {
     private ABC abc;
-    private JCatchBlock jCatchBlock;
+    private Boolean b;
 
     /**
      * set the {@link #abc}
@@ -32,10 +27,10 @@ public class Redirected {
     }
 
     /**
-     * set the {@link #jCatchBlock}
+     * set the {@link #b}
      */
-    public void setJCatchBlock(JCatchBlock jCatchBlock) {
-        this.jCatchBlock = jCatchBlock;
+    public void setB(Boolean b) {
+        this.b = b;
     }
 
     public void setA(int a) {
@@ -62,27 +57,19 @@ public class Redirected {
         return abc.getC();
     }
 
-    public JBlock body() {
-        return jCatchBlock.body();
+    public boolean booleanValue() {
+        return b.booleanValue();
     }
 
-    public AbstractReferenceUse exception() {
-        return jCatchBlock.exception();
+    public int compareTo(Boolean arg0) {
+        return b.compareTo(arg0);
     }
 
-    public void generate(IJFormatter arg0) {
-        jCatchBlock.generate(arg0);
+    public Optional describeConstable() {
+        return b.describeConstable();
     }
 
-    public JOp.EPrecedence operatorPrecedence() {
-        return jCatchBlock.operatorPrecedence();
-    }
-
-    public JCatchFormalParameter param() {
-        return jCatchBlock.param();
-    }
-
-    public JCatchFormalParameter param(String arg0) {
-        return jCatchBlock.param(arg0);
+    public boolean equals(Object arg0) {
+        return b.equals(arg0);
     }
 }
