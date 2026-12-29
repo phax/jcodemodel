@@ -43,10 +43,10 @@ package com.helger.jcodemodel.supplementary.issues;
 import org.junit.Test;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

@@ -46,7 +46,7 @@ import javax.lang.model.util.Elements;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 
 public class JCodeModelJavaxLangModelAdapter
 {

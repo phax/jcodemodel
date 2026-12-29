@@ -45,6 +45,15 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JFieldRef;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.types.JDirectClass;
+import com.helger.jcodemodel.components.types.JNarrowedClass;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

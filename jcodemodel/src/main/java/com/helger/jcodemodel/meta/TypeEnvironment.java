@@ -46,7 +46,7 @@ import java.util.TreeMap;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.jcodemodel.AbstractJType;
+import com.helger.jcodemodel.components.AbstractJType;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;

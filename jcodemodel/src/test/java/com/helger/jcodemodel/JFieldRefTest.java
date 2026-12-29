@@ -42,8 +42,13 @@ package com.helger.jcodemodel;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JFieldRef;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
-import com.helger.jcodemodel.vars.JFieldVar;
 /**
  * Test class for class {@link JFieldRef}
  *

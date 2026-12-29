@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingBufferedWriter;
 import com.helger.base.string.StringReplace;
-import com.helger.jcodemodel.JPackage;
+import com.helger.jcodemodel.components.JPackage;
 import com.helger.jcodemodel.util.UnicodeEscapeWriter;
 
 /**

@@ -48,9 +48,14 @@ import java.lang.annotation.Target;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JAnnotationArrayMember;
+import com.helger.jcodemodel.components.JAnnotationUse;
+import com.helger.jcodemodel.components.JEnumConstant;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.variables.JFieldVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
-import com.helger.jcodemodel.vars.JFieldVar;
 
 /**
  * A test program for the annotation use features Note: Not all the generated code would make sense

@@ -15,12 +15,12 @@
 package com.helger.jcodemodel.tests.unnamed;
 
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMethod;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JPackage;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 @TestJCM

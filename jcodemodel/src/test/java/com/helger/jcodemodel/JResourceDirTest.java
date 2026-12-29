@@ -49,10 +49,13 @@ import java.nio.charset.StandardCharsets;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.resources.JResourceDir;
+import com.helger.jcodemodel.components.resources.JTextFile;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 import com.helger.jcodemodel.exceptions.JClassAlreadyExistsException;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 import com.helger.jcodemodel.exceptions.JResourceAlreadyExistsException;
-import com.helger.jcodemodel.fmt.JTextFile;
 import com.helger.jcodemodel.util.EFileSystemConvention;
 
 /**

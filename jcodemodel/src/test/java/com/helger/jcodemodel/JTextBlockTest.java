@@ -45,6 +45,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.expressions.literals.JTextBlock;
+
 public class JTextBlockTest
 {
 

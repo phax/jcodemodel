@@ -58,11 +58,11 @@ import javax.lang.model.type.UnionType;
 import javax.lang.model.type.WildcardType;
 import javax.lang.model.util.AbstractTypeVisitor14;
 
-import com.helger.jcodemodel.AbstractJClass;
-import com.helger.jcodemodel.AbstractJType;
-import com.helger.jcodemodel.EWildcardBoundMode;
 import com.helger.jcodemodel.JCodeModel;
-import com.helger.jcodemodel.JDefinedClass;
+import com.helger.jcodemodel.components.AbstractJType;
+import com.helger.jcodemodel.components.EWildcardBoundMode;
+import com.helger.jcodemodel.components.types.AbstractJClass;
+import com.helger.jcodemodel.components.types.JDefinedClass;
 
 /**
  * @author Victor Nazarov &lt;asviraspossible@gmail.com&gt;

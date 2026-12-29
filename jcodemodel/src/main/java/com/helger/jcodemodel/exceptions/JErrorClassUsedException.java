@@ -40,7 +40,7 @@
  */
 package com.helger.jcodemodel.exceptions;
 
-import com.helger.jcodemodel.JErrorClass;
+import com.helger.jcodemodel.components.types.JErrorClass;
 
 /**
  * This exception purely indicates, that the {@link JErrorClass} is used which is never intended.

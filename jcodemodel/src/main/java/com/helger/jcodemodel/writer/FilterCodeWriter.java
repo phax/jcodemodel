@@ -45,7 +45,7 @@ import java.io.OutputStream;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.jcodemodel.JPackage;
+import com.helger.jcodemodel.components.JPackage;
 
 /**
  * {@link AbstractCodeWriter} that delegates to another {@link AbstractCodeWriter}.

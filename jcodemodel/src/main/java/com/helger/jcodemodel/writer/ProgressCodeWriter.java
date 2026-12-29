@@ -48,7 +48,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
-import com.helger.jcodemodel.JPackage;
+import com.helger.jcodemodel.components.JPackage;
 
 /**
  * Filter CodeWriter that writes a progress message to the specified {@link IProgressTracker}.

@@ -16,8 +16,17 @@ package com.helger.jcodemodel.tests.switchexpression;
 
 import com.helger.jcodemodel.*;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.JEnumConstant;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressions.JOp;
+import com.helger.jcodemodel.components.expressionstatements.JSwitchExpression;
+import com.helger.jcodemodel.components.expressionstatements.switchexpression.JCaseStatic;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
-import com.helger.jcodemodel.switchexpression.JCaseStatic;
 
 @TestJCM
 public class SwitchExpressionTestGen

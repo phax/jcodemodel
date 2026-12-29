@@ -14,12 +14,12 @@
  */
 package com.helger.jcodemodel.tests.issues.issue201;
 
-import com.helger.jcodemodel.JAssignment;
-import com.helger.jcodemodel.JExpr;
-import com.helger.jcodemodel.JMod;
-import com.helger.jcodemodel.JPackage;
-import com.helger.jcodemodel.JSwitchExpression;
 import com.helger.jcodemodel.compile.annotation.TestJCM;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.expressions.JExpr;
+import com.helger.jcodemodel.components.expressionstatements.JAssignment;
+import com.helger.jcodemodel.components.expressionstatements.JSwitchExpression;
+import com.helger.jcodemodel.components.modifiers.JMod;
 import com.helger.jcodemodel.exceptions.JCodeModelException;
 
 /// https://github.com/phax/jcodemodel/issues/201

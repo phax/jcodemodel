@@ -42,6 +42,12 @@ package com.helger.jcodemodel;
 
 import org.junit.Test;
 
+import com.helger.jcodemodel.components.JDocComment;
+import com.helger.jcodemodel.components.JMethod;
+import com.helger.jcodemodel.components.JPackage;
+import com.helger.jcodemodel.components.modifiers.JMod;
+import com.helger.jcodemodel.components.types.JDefinedClass;
+import com.helger.jcodemodel.components.variables.JVar;
 import com.helger.jcodemodel.util.CodeModelTestsHelper;
 
 /**

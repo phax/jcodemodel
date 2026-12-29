@@ -42,6 +42,8 @@ package com.helger.jcodemodel;
 
 import java.lang.annotation.Annotation;
 
+import com.helger.jcodemodel.components.JAnnotationUse;
+
 /**
  * Base interface for typed annotation writer. <br>
  * Annotation compiler can generate a strongly typed annotation writer to assist applications to
